@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo năng suất lao động (NSLĐ) tổng hợp – SOC</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2433;--mute:#667085;--line:#e3e8ef;--pri:#f26522;--pri2:#0b5cab;--ok:#12805c;--warn:#b54708;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(90deg,#0b5cab,#0a3d75);color:#fff;padding:18px 24px}
+header h1{margin:0 0 4px;font-size:20px}
+header .sub{opacity:.85;font-size:13px}
+main{padding:16px 24px 40px;max-width:1600px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.toolbar label,.lbl{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+input[type=date],input[type=text],input[type=email],select,textarea{padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:13px;background:#fff;color:var(--ink);font-family:inherit}
+button{padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink);font-weight:600}
+button:hover{background:#f0f3f8}
+button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.pri:hover{background:#d9541a}
+.blue{background:var(--pri2);border-color:var(--pri2);color:#fff}.blue:hover{background:#094c8d}
+.spacer{flex:1}
+#sendbox{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+#sendbox .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+#sendbox input{min-width:260px}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:200px;background:#fbfcfe}
+.chip.off{opacity:.55;background:#fafafa}
+.chip b{font-size:20px;color:var(--pri2);display:block}
+.chip .t{font-weight:600}
+.chip .s{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.chip.total{background:#fff7f1;border-color:#f6c9ad}.chip.total b{color:var(--pri)}
+details summary{cursor:pointer;font-weight:600}
+details ul{margin:8px 0 0 18px;padding:0;line-height:1.6}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f8fafc;font-size:12px;color:var(--mute);position:sticky;top:0;cursor:pointer;user-select:none}
+td.num,th.num{text-align:right}
+tbody tr:hover{background:#fff7f1}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.bar{height:8px;background:#e8eef7;border-radius:4px;min-width:100px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:4px}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.t1{background:#e3f4ec;color:var(--ok)}.t2{background:#fdeede;color:var(--warn)}.t3{background:#e4eefb;color:var(--pri2)}.t4{background:#eef0f4;color:#475467}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;align-items:center}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
+h2{font-size:16px;margin:0 0 10px}
+.link{color:var(--pri2);cursor:pointer;font-weight:600}
+#msg{font-size:13px;margin-left:6px;color:var(--mute);max-width:520px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.warnbox{background:#fff8e6;border:1px solid #f3dc9b;border-radius:8px;padding:8px 12px;font-size:12.5px;margin-top:10px;display:none}
+textarea{width:100%;min-height:110px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.quick button{padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:#fff}
+.quick button.on{background:var(--pri2);border-color:var(--pri2);color:#fff}
+table.rpt th,table.rpt td{border-right:1px solid #eef1f6}
+table.rpt td.num{font-variant-numeric:tabular-nums}
+th.c-id,td.c-id{background:#f8fafc}
+td.c-id{font-weight:600}
+th.c-total{background:#1c2433!important;color:#fff!important}
+td.c-total{background:#eef0f4;font-weight:800;font-size:14px}
+td.c-total .bar{margin-top:3px;height:5px;background:#d9dde6}
+td.c-total .bar i{background:#1c2433}
+th.g-nonhtkt{background:#0b5cab!important;color:#fff!important}td.g-nonhtkt{background:#eaf2fb}
+th.g-nonshd{background:#d9a400!important;color:#1c2433!important}td.g-nonshd{background:#fdf6dc}
+th.g-htkt{background:#f26522!important;color:#fff!important}td.g-htkt{background:#fff0e7}
+th.g-gtd{background:#12805c!important;color:#fff!important}td.g-gtd{background:#e6f5ef}
+th.g-pa{background:#8a63d2!important;color:#fff!important}td.g-pa{background:#f1ebfb}
+th.g-gs{background:#0e7490!important;color:#fff!important}td.g-gs{background:#e3f3f7}
+td.c-sum{font-weight:800}
+th.c-kpi{background:#0f766e!important;color:#fff!important}
+th.c-ct{background:#7c3aed!important;color:#fff!important}
+td.c-ct{background:#f5f0ff;font-weight:700;text-align:right}
+.kbar{position:relative;height:10px;background:#dfe3ea;border-radius:5px}
+td.heat,td.c-kpi{text-align:center!important;font-weight:800}
+td.c-kpi{min-width:84px}
+td.drill,.chip.drill,#trendLegend span.drill{cursor:pointer}
+td.drill:hover{outline:2px solid #0b5cab;outline-offset:-2px;filter:brightness(.95)}
+.chip.drill:hover{box-shadow:0 0 0 2px #0b5cab inset}
+#trendLegend span.drill:hover{border-color:#0b5cab;background:#eef4fb}
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}
+.dr{background:#fff;border-radius:12px;width:100%;max-width:1180px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.drh{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;border-radius:12px 12px 0 0;z-index:2}
+.drt{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.drv{font-size:28px;font-weight:800;color:var(--pri2);line-height:1.2}
+.drv small{font-size:13px;color:var(--mute);font-weight:600;margin-left:8px}
+.drb{padding:14px 20px 8px}
+.drs{margin-bottom:14px}
+.drs h3{margin:0 0 6px;font-size:13px;color:#344054}
+.drbox{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6}
+.drbox.calc{background:#fff7f1;border-color:#f6c9ad}
+.drbox table{width:auto;margin:6px 0}
+.drbox td,.drbox th{padding:3px 10px;font-size:12.5px}
+.drtbl{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.drtbl table td,.drtbl table th{padding:4px 8px;font-size:12px}
+.drf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px 18px;border-top:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:4px 6px;font-size:12.5px}
+table.cmp th{white-space:normal;line-height:1.2;vertical-align:bottom}
+table.cmp .bar{min-width:0;height:5px}
+table.cmp td.c-kpi,table.cmp td.rate{min-width:0}
+table.cmp .tag{padding:1px 6px;font-size:11.5px}
+table.rz{table-layout:fixed}
+table.rz td,table.rz th{overflow:hidden;text-overflow:ellipsis}
+.rsz{position:absolute;right:0;top:0;bottom:0;width:8px;cursor:col-resize;user-select:none;z-index:6}
+.rsz:hover,.rsz.on{background:rgba(11,92,171,.4)}
+th.c-sub{filter:brightness(1.12)}
+td.c-sub{font-weight:500}
+tr.totrow td{font-weight:800;background:#eef0f4;border-top:2px solid #98a2b3;position:sticky;bottom:0;z-index:4}
+/* sticky header luôn nằm trên nội dung, nền đặc */
+table.rpt thead th{z-index:5;background-clip:padding-box;box-shadow:0 1px 0 #cfd6e0}
+table.rpt thead th.c-id{background:#f8fafc}
+/* căn giữa hai chiều */
+table.rpt th,table#detTable th{text-align:center!important;vertical-align:middle!important;white-space:normal;line-height:1.25}
+table.rpt td.num,table.rpt td.c-ct,table#detTable td.num{text-align:center!important;vertical-align:middle}
+table.rpt td{vertical-align:middle}
+table.rpt td.c-total .bar{margin:4px auto 0;width:70%;min-width:60px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.legend b{color:var(--ink)}.legend em{font-style:normal;color:var(--pri2);font-weight:600}
+.legend>span{background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#tip{position:absolute;pointer-events:none;background:#1c2433;color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;display:none;z-index:5;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pri2);border-radius:10px;padding:12px 14px}
+.kpi.up{border-left-color:var(--ok)}.kpi.down{border-left-color:var(--warn)}.kpi.acc{border-left-color:var(--pri)}
+.kpi .t{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi .v{font-size:26px;font-weight:700;margin:4px 0 2px;color:var(--ink)}
+.kpi .n{font-weight:600;color:var(--pri2);word-break:break-all}
+.kpi .s{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.45}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Báo cáo năng suất lao động (NSLĐ) tổng hợp – SOC</h1>
+  <div class="sub" id="subtitle">Đang tải dữ liệu… (nếu không tự có số liệu: bấm "Import file" và chọn một hoặc nhiều file (SR Non HTKT, SR Non SHĐ, SR HTKT, Ticket Giục tiến độ, Ticket Phản ánh, Ticket Giám sát))</div>
+</header>
+<main>
+  <div class="card">
+    <div class="toolbar">
+      <div>
+        <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv" multiple style="display:none">
+        <button class="pri" id="btnImport">📂 Import file (chọn nhiều file)</button>
+      </div>
+      <label>Ngày NSLĐ – từ<input type="date" id="dFrom"></label>
+      <label>đến<input type="date" id="dTo"></label>
+      <label>Phòng<select id="fPh"><option value="">Tất cả phòng</option></select></label>
+      <label>Nhân viên<input type="search" id="fEmp" list="empList" placeholder="Gõ hoặc chọn tên nhân viên…" style="min-width:220px" autocomplete="off"></label><datalist id="empList"></datalist>
+      <label>Hệ số năng suất<select id="fHs"><option value="0">NSLĐ không nhân hệ số</option><option value="1">NSLĐ đã nhân hệ số</option></select></label>
+      <div class="quick" id="quick">
+        <button data-q="all">Tất cả</button><button data-q="yday">Hôm qua</button><button data-q="month">Tháng này</button><button data-q="lastmonth">Tháng trước</button><button data-q="quarter">Quý này</button><button data-q="year">Năm nay</button>
+      </div>
+      <span id="msg"></span><span id="dataStamp" style="font-size:12px;color:#067647;font-weight:600;margin-left:8px"></span>
+      <div class="spacer"></div>
+      <button id="btnReload" title="Tải lại data.js mới nhất">🔄 Tải dữ liệu mới</button>
+      <button id="btnDataJs" class="blue" title="Dành cho người cập nhật: tạo file data.js để upload lên GitHub/Netlify">📤 Xuất data.js</button>
+      <button id="btnSave" class="blue">💾 Lưu báo cáo (HTML)</button>
+      <button id="btnExcel">📊 Xuất Excel</button>
+      <button id="btnSend" class="blue">✉️ Gửi</button>
+    </div>
+    <div class="hint">Ngày tính NSLĐ = ngày nhân sự cập nhật / thực hiện (nếu không có thì lấy ngày tạo SR). Ticket Giám sát là số liệu lũy kế tháng (cột Số lượng HT), thời gian lấy theo tên file (ví dụ Ticket giám sát_T11.26 = tháng 11/2026). Khi lọc ngày, số liệu Giám sát chỉ được tính nếu khoảng ngày bao trùm cả tháng đó; không hiển thị trên biểu đồ theo ngày.</div>
+    <div class="hint" id="staffInfo"></div>
+    <div class="hint" id="ctInfo" style="color:#6d28d9"></div>
+    <div class="hint" id="hsInfo" style="color:var(--warn);font-weight:600"></div>
+    <div id="sendbox">
+      <div class="row">
+        <label class="lbl">Gửi tới (email)<input type="email" id="mailTo" placeholder="vd: sep@fpt.com"></label>
+        <label class="lbl">Tiêu đề<input type="text" id="mailSubj"></label>
+        <button class="pri" id="btnSendGo">Gửi báo cáo</button>
+      </div>
+      <div class="hint">Máy hỗ trợ chia sẻ file: file HTML được đính kèm trực tiếp. Máy tính: file HTML được tải về và mở sẵn email nháp – anh đính kèm file vừa tải (trình duyệt không cho tự đính kèm).</div>
+    </div>
+    <div class="warnbox" id="warnbox"></div>
+  </div>
+
+  <div class="card"><div class="chips" id="chips"></div></div>
+  <div class="card" id="empProfile" style="display:none"><h2 id="profTitle"></h2><div class="chips" id="profChips"></div></div>
+  <div class="card">
+    <h2>NSLĐ tổng theo ngày <span class="hint" id="trendHint"></span></h2>
+    <div class="legend" id="trendLegend"></div>
+    <div style="position:relative"><div id="trend" style="overflow-x:auto;padding-bottom:4px"></div><div id="tip"></div></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Quy tắc tính NSLĐ từng nhóm</summary>
+      <ul>
+        <li><b>SR Non HTKT:</b> xét Ticket "Màn hình trung gian" khi Loại yêu cầu khác TechnicalSupport. Mỗi nhân sự tối đa 1 NSLĐ/SR. Người tạo = người cập nhật: 1 "Hoàn tất tại SOC". Khác nhau: người tạo "Chuyển tiếp", người cập nhật "Hoàn tất tại SOC". SR không có Ticket phù hợp: người tạo SR hợp lệ vẫn được 1 "Chuyển tiếp".</li>
+        <li><b>SR Non SHĐ:</b> người tạo SR được tính 1 NSLĐ cho mỗi mã SR (SR trùng mã chỉ tính 1 lần; tài khoản không phải nhân sự bị loại).</li>
+        <li><b>Hệ số năng suất:</b> áp dụng cho NSLĐ Thành công của SR (Non HTKT: Hoàn tất tại SOC; HTKT: Thành công). Hệ số ×2: BH thuê bao, CDV, CDD, CSH, KPDV, Thay đổi TTKH – CSH (ChangeCustomerInformation với Loại SR «Chuyển chủ sở hữu»), Thắc mắc Cước (Question với Loại SR «Cước phí»); các loại Thay đổi TTKH và Thắc mắc khác không nhân. Hệ số ×3: KNPN (Khiếu nại, phàn nàn), Thanh lý, Recare. Kênh Chat: mọi NSLĐ thuộc Kênh Chat nhân ×3, dù Thành công hay Chuyển tiếp, và chỉ nhân 3 (SR hỗ trợ thành công tại Kênh Chat chỉ nhân hệ số Kênh Chat, không nhân chồng với hệ số Loại YC); các kênh khác giữ nguyên. Ticket Giám sát ×2 cho nhân sự thuộc phòng HT*, phòng khác không nhân. Bộ lọc "Hệ số năng suất" chuyển giữa NSLĐ không nhân và đã nhân hệ số; mặc định không nhân.</li>
+        <li><b>Ngoại lệ hệ số 1:</b> NSLĐ có Trạng thái xử lý «Xử lý không thành công» (SR Non HTKT: cột <i>Trạng thái xử lý</i> của Ticket Màn hình trung gian; SR HTKT: <i>Kết quả hỗ trợ</i>, kể cả Thành công bị chuyển Chuyển tiếp do kết quả cuối của SR) và Kết quả liên lạc là «Không cần liên hệ», «Không liên lạc được», «Không gặp trực tiếp khách hàng», «Rớt phone» hoặc để trống (Blanks) thì chỉ tính NSLĐ hệ số 1, bất kể hệ số Loại YC / Loại kênh. Rule chỉ đổi hệ số, không đổi phân loại Thành công / Chuyển tiếp nên KPI 3 và các cột % TC không đổi. Cần có cột «Kết quả liên lạc» trong file SR; file không có cột này thì rule không áp dụng. Trạng thái «Đã xử lý không thành công» không thuộc rule.</li>
+        <li><b>SR HTKT:</b> xét SR có Ticket OnlineTechnicalSupportHandling; NSLĐ tính cho Người xử lý Ticket (mỗi người tối đa 1/SR); SR không có người xử lý hợp lệ thì tính cho Người tạo SR. Kết quả hỗ trợ phân loại: Thành công ("Đã xử lý hoàn tất") / Chuyển tiếp ("Xử lý không thành công, chuyển TINPNC", "Xử lý không thành công, chuyển CCO", "Đang xử lý", để trống, "KH không cần hỗ trợ"). Nếu Kết quả hỗ trợ cuối cùng của SR là "Đã xử lý hoàn tất" thì các lần hỗ trợ trước đó là "Đã xử lý đang theo dõi" (kể cả của nhân sự khác) cũng tính Thành công. Nếu Kết quả hỗ trợ cuối cùng của SR là "Xử lý không thành công, chuyển TINPNC" hoặc "…chuyển CCO" thì các lần hỗ trợ trước đó của SR (kể cả của nhân sự khác) cũng tính Chuyển tiếp. "Đã xử lý đang theo dõi" mà SR chưa có kết quả hoàn tất thì tính Chuyển tiếp.</li>
+        <li><b>Ticket Giục tiến độ (PushProgressV2):</b> mỗi lượt giục của Người thực hiện = 1 NSLĐ (cùng người giục 2 lần trên 1 ticket = 2 NSLĐ).</li>
+        <li><b>Ticket Phản ánh (ReflectionV2):</b> mỗi dòng (mỗi lần push) tính 1 NSLĐ cho Người tạo ticket (cùng người xuất hiện 2 lần trên 1 ticket = 2 NSLĐ).</li>
+        <li><b>Ticket Giám sát:</b> NSLĐ lấy theo cột "Số lượng HT" (Hoàn tất) của từng nhân sự trong file Giám sát theo Team. Đây là số liệu lũy kế theo tháng, không chia theo ngày: thời gian của số liệu lấy theo tên file (ví dụ «Ticket giám sát_T11.26» = tháng 11/2026). Khi lọc theo ngày, số liệu Giám sát chỉ được tính nếu khoảng ngày bao trùm cả tháng đó; không hiển thị trên biểu đồ theo ngày. Import nhiều file Giám sát của nhiều tháng thì cộng gộp, file cùng tháng thay thế nhau. Tài khoản không phải nhân sự bị loại. (File Giám sát dạng log theo ticket vẫn nhận diện được: NSLĐ tính cho Account được PC khi tình trạng ticket là "Đã đóng – Đã CSKH" hoặc "Đã đóng – Không cần CSKH".)</li>
+        <li><b>Dòng Tổng của phòng:</b> khi lọc theo một phòng, cuối bảng NSLĐ theo nhân sự có dòng Tổng: các cột số lượng (kể cả Công trực) cộng toàn phòng; các cột % (KPI 3, % thành công) lấy trung bình, không tính Trưởng phòng, Phó phòng và nhân sự không có số liệu.</li>
+        <li><b>Công trực:</b> lấy cột «Tổng» trong file Công trực (số liệu lũy kế theo tháng, tháng lấy theo tên file, ví dụ «Công_trực_T11_26» = tháng 11/2026), ghép nhân sự theo <b>Mã NV</b> (xem mục «Ghép Mã NV ↔ tài khoản»). Mã NV xuất hiện nhiều dòng thì cộng gộp. Là chỉ số hiển thị riêng (cột «Công trực» trong bảng NSLĐ theo nhân sự), <b>không cộng vào tổng NSLĐ</b>. Giống Ticket Giám sát: khi lọc ngày, công trực chỉ hiển thị nếu khoảng ngày bao trùm cả tháng; import file nhiều tháng thì mỗi tháng một cột số liệu gộp, file cùng tháng thay thế nhau.</li>
+        <li><b>Báo cáo NSLĐ kết hợp:</b> NSLĐ chưa x hệ số = tổng số lượng gốc của các nhóm; NSLĐ đã x hệ số = Σ (số lượng gốc × hệ số từng dòng). <b>NSLĐ TB/ca = NSLĐ chưa x hệ số ÷ Công trực</b> (làm tròn số nguyên; để trống nếu nhân sự chưa có công trực). Các cột nhóm SR Non HTKT / SR HTKT gồm Tổng, TC (Thành công), % TC, KTC (Chuyển tiếp) theo số lượng gốc.</li>
+        <li>Mỗi nhóm tính riêng, tổng NSLĐ = cộng các nhóm. Loại yêu cầu được map sang "Loại YC" theo bảng đã thống nhất.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <details id="hsDetails">
+      <summary>Hệ số năng suất (áp dụng khi chọn "NSLĐ đã nhân hệ số")</summary>
+      <div class="hint">Hệ số theo Loại YC chỉ áp dụng cho NSLĐ <b>Thành công</b> của SR Non HTKT (Hoàn tất tại SOC) và SR HTKT (Thành công). Mỗi dòng một cặp <b>Loại YC = hệ số</b>; Loại YC không có trong danh sách nhân hệ số 1.</div>
+      <textarea id="hsText"></textarea>
+      <div class="hint" style="margin-top:8px">Hệ số theo <b>Loại kênh</b> (Loại kênh sau khi nhóm, xem phần "Nhóm kênh tiếp nhận"): áp dụng cho mọi NSLĐ thuộc kênh đó dù Thành công hay Chuyển tiếp, ưu tiên hơn hệ số Loại YC (không nhân chồng). Kênh không có trong danh sách giữ nguyên.</div>
+      <textarea id="hsKenhText" style="min-height:60px"></textarea>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Ticket Giám sát: nhân sự thuộc phòng bắt đầu bằng <input type="text" id="gsHsPrefix" style="width:70px"> nhân hệ số <input type="text" id="gsHs" style="width:60px"> <button id="hsApply">Áp dụng</button> <button id="hsReset">Về mặc định</button></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details id="manvDetails">
+      <summary>Ghép Mã NV ↔ tài khoản (cho cột Công trực)</summary>
+      <div class="hint">File Công trực nhận diện nhân sự theo <b>Mã NV</b>. Mỗi dòng một nhân sự: <b>Mã NV = tài khoản</b> (có thể ghi nhiều tài khoản cách nhau dấu |, hệ thống gắn vào tài khoản có NSLĐ nhiều nhất). Phần sau dấu # chỉ là ghi chú tên. Dòng chưa có tài khoản là chưa ghép được – nhập tài khoản rồi bấm "Áp dụng". Nếu file Danh sách nhân sự import vào có thêm cột "Mã NV" thì bảng này tự cập nhật.</div>
+      <textarea id="manvText" style="min-height:160px;width:100%"></textarea>
+      <div style="margin-top:8px"><button id="manvApply">Áp dụng</button> <button id="manvReset">Về mặc định</button></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details id="excDetails">
+      <summary>Tài khoản không phải nhân sự (loại khỏi NSLĐ)</summary>
+      <div class="hint">Mỗi dòng một tài khoản (không phân biệt hoa thường). Tài khoản có chữ "system" luôn bị loại. Sửa danh sách rồi bấm "Áp dụng & tính lại".</div>
+      <textarea id="excText"></textarea>
+      <div style="margin-top:8px"><button id="excApply">Áp dụng & tính lại</button> <button id="excReset">Về mặc định</button></div>
+      <div class="hint" id="excSeen"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>NSLĐ theo nhân sự <span class="hint" id="empHint"></span></h2>
+    <div class="filters"><input type="text" id="empSearch" placeholder="Tìm nhân sự…"><button id="btnXlEmp" class="blue">📊 Xuất Excel bảng này</button>
+      <span class="hint">KPI 3 = (SR Non HTKT Thành công + SR HTKT Thành công + SR Non SHĐ) ÷ (SR Non HTKT Tổng + SR HTKT Tổng + SR Non SHĐ), tính theo số lượng chưa nhân hệ số. Các cột % hiển thị theo heatmap (đỏ thấp → vàng → xanh; xanh đậm là đạt). Kéo mép phải tiêu đề cột để chỉnh độ rộng, bấm đúp để về mặc định.</span></div>
+    <div class="scroll" style="max-height:420px"><table id="empTable" class="rpt"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card" id="cmpCard">
+    <h2>Báo cáo NSLĐ kết hợp theo nhân sự <span class="hint" id="cmpHint"></span></h2>
+    <div class="filters"><button id="btnXlCmp" class="blue">📊 Xuất Excel bảng này</button>
+      <span class="hint">Hiển thị song song NSLĐ <b>chưa x hệ số</b> và <b>đã x hệ số</b> (không phụ thuộc ô «Hệ số năng suất» phía trên). <b>NSLĐ TB/ca</b> = NSLĐ chưa x hệ số ÷ Công trực (cần import file Công trực). Các cột nhóm là số lượng gốc chưa nhân hệ số; <b>TC</b> = Thành công, <b>KTC</b> = Chuyển tiếp (không thành công). Lọc theo Phòng / ngày / ô tìm nhân sự ở trên; bấm tiêu đề cột để sắp xếp.</span></div>
+    <div class="scroll" style="max-height:640px"><table id="cmpTable" class="rpt"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>NSLĐ nhân sự theo Loại kênh tiếp nhận <span class="hint" id="kenhHint"></span></h2>
+    <div class="filters">
+      <label class="lbl" style="flex-direction:row;align-items:center;gap:6px">Hiển thị<select id="kTop"><option value="6">6 loại kênh nhiều nhất</option><option value="8" selected>8 loại kênh nhiều nhất</option><option value="12">12 loại kênh nhiều nhất</option><option value="0">Tất cả loại kênh</option></select></label>
+      <button id="btnXlKenh" class="blue">📊 Xuất Excel bảng này</button> <span class="hint">Lọc theo ô tìm nhân sự và bộ lọc Phòng / ngày ở trên</span>
+    </div>
+    <details style="margin-bottom:10px">
+      <summary>Nhóm kênh tiếp nhận (Tên kênh = Loại kênh)</summary>
+      <div class="hint">Mỗi dòng một cặp, ví dụ <b>Zalo = Kênh Chat</b>. Kênh không có trong danh sách giữ nguyên tên kênh.</div>
+      <textarea id="kmapText"></textarea>
+      <div style="margin-top:8px"><button id="kmapApply">Áp dụng</button> <button id="kmapReset">Về mặc định</button></div>
+    </details>
+    <div class="scroll" style="max-height:460px"><table id="kenhTable" class="rpt"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Chi tiết SR / ticket được tính NSLĐ</h2>
+    <div class="filters">
+      <select id="fGrp"><option value="">Tất cả nhóm</option></select>
+      <input type="text" id="fNv" placeholder="Nhân sự…" list="nvList">
+      <datalist id="nvList"></datalist>
+      <select id="fRole"><option value="">Tất cả loại NSLĐ</option></select>
+      <select id="fMod"><option value="">Tất cả Module</option></select>
+      <select id="fYc"><option value="">Tất cả Loại YC</option></select>
+      <input type="text" id="fSr" placeholder="Mã SR / mã ticket…">
+      <span class="link" id="fReset">Xoá bộ lọc</span>
+      <span class="hint" id="detCount"></span>
+    </div>
+    <div class="scroll"><table id="detTable"><thead></thead><tbody></tbody></table></div>
+    <div class="pager"><button id="pPrev">‹ Trước</button><span id="pInfo"></span><button id="pNext">Sau ›</button></div>
+  </div>
+</main>
+
+<div class="ov" id="drOv"><div class="dr">
+  <div class="drh"><div><div class="drt" id="drT"></div><div class="drv" id="drV"></div></div><button id="drX" title="Đóng (Esc)">✕ Đóng</button></div>
+  <div class="drb">
+    <div class="drs"><h3>Công thức tính</h3><div class="drbox" id="drF"></div></div>
+    <div class="drs"><h3>Phép tính với số liệu hiện tại</h3><div class="drbox calc" id="drC"></div></div>
+    <div class="drs" id="drHsWrap"><h3>Hệ số năng suất</h3><div class="drbox" id="drH"></div></div>
+    <div class="drs"><h3>Bộ lọc đang áp dụng</h3><div class="drbox" id="drFl"></div></div>
+    <div class="drs"><h3 id="drSh"></h3><div class="drtbl"><table id="drTbl"><thead></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="drf"><button class="pri" id="drCsv">⬇ Tải toàn bộ dữ liệu (CSV)</button><button class="blue" id="drXls">⬇ Tải Excel (gồm sheet Công thức)</button><button id="drFilter">Lọc bảng chi tiết theo nhân sự này</button><span class="hint" id="drNote"></span></div>
+</div></div>
+<script id="staffdata" type="application/json">{"phudv": "DHMN", "locndv": "DHMN", "huynv4": "HT8", "thanhhk": "HT6", "laint": "HT4", "giangnth9": "HT3", "lytd2": "DHMB", "hieunh7": "HT5", "tamtv6": "HT1", "dangpd": "HT7", "thongnmb": "DHMN", "pvbinh": "DHMB", "thonx3": "DHMN", "longna": "DHMB", "vanntc": "DHMN", "khact": "DHMN", "anhhn": "DHMB", "duongnv4": "DHMN", "phucdv": "DHMN", "quangtd9": "DHMN", "thanhnt13": "DHMN", "tuonglp": "DHMN", "hieunt54": "DHMB", "cuongnm30": "DHMB", "lamcd": "DHMN", "sonlq4": "DHMN", "baonnq": "DHMN", "huongntt60": "DHMB", "ninhth": "DHMB", "anhctm": "DHMB", "namnh81": "DHMB", "hantt130": "DHMB", "trieulh7": "DHMN", "linhtp12": "DHMB", "chungnv22": "DHMB", "huynq79": "DHMB", "khoapv4": "DHMN", "dungnd22": "DHMB", "tranght46": "DHMB", "hieubl2": "DHMB", "linhnc26": "DHMB", "dinhnd13": "DHMN", "hieuvn7": "DHMB", "nhanlt55": "DHMN", "ppthanh": "HT1", "nhungnh": "HT5", "huyenntm2": "HT4", "luongnt": "HT7", "thaonp1": "HT1", "anhdn8": "HT8", "luyenht": "HT5", "tiendm": "HT4", "thinhndv": "HT8", "phuocln": "HT8", "chauhb2": "HT4", "hoabx": "HT5", "vienthongtin_nhatdn": "HT5", "nhatdn": "HT5", "fpt_phuongnam.hats": "HT8", "hats": "HT8", "dunglq6": "HT4", "minhpa3": "HT4", "luanpc": "HT6", "fpt_phuongnam.tungct": "HT8", "tungct": "HT8", "quangcn": "HT8", "nhuthm": "HT4", "vienthongtin_hadt5": "HT5", "hadt5": "HT5", "vienthongtin_nghiahk": "HT5", "nghiahk": "HT5", "dunpv": "HT4", "vienthongtin_phongnx2": "HT3", "phongnx2": "HT3", "vienthongtin_duongdt6": "HT1", "duongdt6": "HT1", "ngantp3": "HT3", "giangnt1": "HT1", "haonh6": "HT5", "fpt_phuongnam.baoth": "HT6", "baoth": "HT6", "vienthongtin_linhtv2": "HT3", "linhtv2": "HT3", "vienthongtin_quynhntt": "HT5", "quynhntt": "HT5", "vienthongtin_yenhh": "HT7", "yenhh": "HT7", "vienthongtin_thangnh14": "HT3", "thangnh14": "HT3", "thaott83": "HT8", "phucth14": "HT4", "namnh178": "HT6", "fpt_phuongnam.thanhnh6": "HT4", "thanhnh6": "HT4", "fpt_phuongnam.thinhnt3": "HT6", "thinhnt3": "HT6", "vienthongtin_hoalt1": "HT1", "hoalt1": "HT1", "fpt_phuongnam.hungpt10": "HT6", "hungpt10": "HT6", "vienthongtin_hoanglv2": "HT5", "hoanglv2": "HT5", "vienthongtin_ducnm4": "HT7", "ducnm4": "HT7", "vienthongtin_tamnd": "HT5", "tamnd": "HT5", "fpt_phuongnam.cuongnm3": "HT4", "cuongnm3": "HT4", "hattn18": "HT1", "vienthongtin_lylt1": "HT5", "lylt1": "HT5", "vienthongtin_tuandm7": "HT3", "tuandm7": "HT3", "vienthongtin_hangdtt": "HT5", "hangdtt": "HT5", "ngantt140": "HT7", "vienthongtin_nhungpt2": "HT7", "nhungpt2": "HT7", "sondt46": "HT8", "vienthongtin_soint": "HT1", "soint": "HT1", "fpt_phuongnam.xoanntn": "HT6", "xoanntn": "HT6", "fpt_phuongnam.hoangln": "HT8", "hoangln": "HT8", "vienthongtin_maidt3": "HT7", "maidt3": "HT7", "vienthongtin_anhntm1": "HT3", "anhntm1": "HT3", "vienthongtin_thoadt1": "HT5", "thoadt1": "HT5", "vienthongtin_ngannt5": "HT7", "ngannt5": "HT7", "fpt_phuongnam.datlv1": "HT8", "datlv1": "HT8", "fpt_phuongnam.ngadtt1": "HT6", "ngadtt1": "HT6", "fpt_phuongnam.trinhvth": "HT8", "trinhvth": "HT8", "fpt_phuongnam.huyld3": "HT8", "huyld3": "HT8", "fpt_phuongnam.lilltt": "HT8", "lilltt": "HT8", "vienthongtin_nhungpc": "HT7", "nhungpc": "HT7", "vienthongtin_hieppd4": "HT5", "hieppd4": "HT5", "vienthongtin_linhnt12": "HT1", "linhnt12": "HT1", "fpt_phuongnam.truyenltl": "HT8", "truyenltl": "HT8", "vienthongtin_dunghm2": "HT1", "dunghm2": "HT1", "vienthongtin_hangntm1": "HT7", "hangntm1": "HT7", "vienthongtin_tuyetdt1": "HT1", "tuyetdt1": "HT1", "fpt_phuongnam.anhdnl": "HT8", "anhdnl": "HT8", "vienthongtin_hungnm20": "HT1", "hungnm20": "HT1", "vienthongtin_linhptt1": "HT3", "linhptt1": "HT3", "vienthongtin_hantt15": "HT3", "hantt15": "HT3", "fpt_phuongnam.cuonghk": "HT4", "cuonghk": "HT4", "fpt_phuongnam.minhpv": "HT8", "minhpv": "HT8", "vienthongtin_ngoantt": "HT3", "ngoantt": "HT3", "fpt_phuongnam.khoinhd": "HT8", "khoinhd": "HT8", "fpt_phuongnam.chuongnpn": "HT6", "chuongnpn": "HT6", "fpt_phuongnam.nhatpt1": "HT8", "nhatpt1": "HT8", "fpt_phuongnam.hieunht1": "HT8", "hieunht1": "HT8", "fpt_phuongnam.taipq1": "HT6", "taipq1": "HT6", "vienthongtin_hiepdt": "HT3", "hiepdt": "HT3", "fpt_phuongnam.longpn1": "HT4", "longpn1": "HT4", "vienthongtin_haont5": "HT3", "haont5": "HT3", "vienthongtin_tuannva": "HT5", "tuannva": "HT5", "vienthongtin_anhad": "HT5", "anhad": "HT5", "fpt_phuongnam.anmtt": "HT6", "anmtt": "HT6", "vienthongtin_hiepnt2": "HT7", "hiepnt2": "HT7", "fpt_phuongnam.trucnh": "HT8", "trucnh": "HT8", "vienthongtin_tamhtt": "HT1", "tamhtt": "HT1", "fpt_phuongnam.anhktv": "HT6", "anhktv": "HT6", "vienthongtin_ducnt9": "HT1", "ducnt9": "HT1", "vienthongtin_huongvm1": "HT3", "huongvm1": "HT3", "vienthongtin_phuongdt9": "HT7", "phuongdt9": "HT7", "fpt_phuongnam.phonglt8": "HT8", "phonglt8": "HT8", "vienthongtin_luadt": "HT3", "luadt": "HT3", "fpt_phuongnam.hainv6": "HT8", "hainv6": "HT8", "vienthongtin_hoangnp1": "HT7", "hoangnp1": "HT7", "fpt_phuongnam.caunh1": "HT6", "caunh1": "HT6", "fpt_phuongnam.linhtlg": "HT8", "linhtlg": "HT8", "fpt_phuongnam.duylnk1": "HT8", "duylnk1": "HT8", "fpt_phuongnam.dungdm": "HT4", "dungdm": "HT4", "vienthongtin_hoaht6": "HT1", "hoaht6": "HT1", "fpt_phuongnam.hieuhn2": "HT8", "hieuhn2": "HT8", "vienthongtin_thomlt1": "HT5", "thomlt1": "HT5", "vienthongtin_haptt3": "HT7", "haptt3": "HT7", "fpt_phuongnam.cond": "HT6", "cond": "HT6", "vienthongtin_linhntd": "HT5", "linhntd": "HT5", "vienthongtin_duyennt2": "HT3", "duyennt2": "HT3", "vienthongtin_diemnn": "HT7", "diemnn": "HT7", "vienthongtin_anhnc2": "HT7", "anhnc2": "HT7", "vienthongtin_phuongdl": "HT7", "phuongdl": "HT7", "vienthongtin_anhdh5": "HT3", "anhdh5": "HT3", "vienthongtin_thoantk4": "HT5", "thoantk4": "HT5", "vienthongtin_diemnt1": "HT1", "diemnt1": "HT1", "vienthongtin_hoadt4": "HT5", "hoadt4": "HT5", "vienthongtin_linhtt4": "HT5", "linhtt4": "HT5", "fpt_phuongnam.khanhnt3": "HT8", "khanhnt3": "HT8", "vienthongtin_huedtm": "HT1", "huedtm": "HT1", "vienthongtin_daoltb": "HT1", "daoltb": "HT1", "vienthongtin_hoavt5": "HT5", "hoavt5": "HT5", "vienthongtin_hoangtd4": "HT7", "hoangtd4": "HT7", "vienthongtin_linhdtt": "HT1", "linhdtt": "HT1", "fpt_phuongnam.nghiatq1": "HT6", "nghiatq1": "HT6", "vienthongtin_huyenntt12": "HT7", "huyenntt12": "HT7", "fpt_phuongnam.vinhtpb": "HT8", "vinhtpb": "HT8", "fpt_phuongnam.quangtn5": "HT8", "quangtn5": "HT8", "vienthongtin_phuongnam": "HT6", "phuongnam": "HT6", "fpt_phuongnam.tannm11": "HT6", "tannm11": "HT6", "vienthongtin_thangpv6": "HT5", "thangpv6": "HT5", "vienthongtin_linhln6": "HT5", "linhln6": "HT5", "vienthongtin_anhxtm": "HT5", "anhxtm": "HT5", "vietnb13": "HT7", "vienthongtin_trungvd1": "HT7", "trungvd1": "HT7", "vienthongtin_anhvh6": "HT7", "anhvh6": "HT7", "fpt_phuongnam.datpv": "HT8", "datpv": "HT8", "vienthongtin_namdm": "HT7", "namdm": "HT7", "vienthongtin_chinhtq1": "HT1", "chinhtq1": "HT1", "fpt_phuongnam.tanvm": "HT6", "tanvm": "HT6", "fpt_phuongnam.hieucm": "HT6", "hieucm": "HT6", "fpt_phuongnam.dienht": "HT4", "dienht": "HT4", "vienthongtin_hieunt34": "HT5", "hieunt34": "HT5", "vienthongtin_giangnt17": "HT3", "giangnt17": "HT3", "vienthongtin_quanna5": "HT3", "quanna5": "HT3", "fpt_phuongnam.huongltt1": "HT6", "huongltt1": "HT6", "fpt_phuongnam.cuongdt2": "HT6", "cuongdt2": "HT6", "vienthongtin_huongtt7": "HT7", "huongtt7": "HT7", "vienthongtin_vuongnt3": "HT3", "vuongnt3": "HT3", "fpt_phuongnam.huyth": "HT6", "huyth": "HT6", "vienthongtin_anhld9": "HT1", "anhld9": "HT1", "vienthongtin_hieunv35": "HT5", "hieunv35": "HT5", "vienthongtin_thuydt13": "HT1", "thuydt13": "HT1", "vienthongtin_dungnt30": "HT5", "dungnt30": "HT5", "fpt_phuongnam.tripv1": "HT6", "tripv1": "HT6", "fpt_phuongnam.nganptt": "HT8", "nganptt": "HT8", "fpt_phuongnam.huylht": "HT6", "huylht": "HT6", "fpt_phuongnam.tungnht": "HT6", "tungnht": "HT6", "fpt_phuongnam.ngocnm2": "HT6", "ngocnm2": "HT6", "fpt_phuongnam.nhattd3": "HT4", "nhattd3": "HT4", "fpt_phuongnam.khanhlhq": "HT6", "khanhlhq": "HT6", "fpt_phuongnam.hongnt4": "HT6", "hongnt4": "HT6", "fpt_phuongnam.nhudh": "HT4", "nhudh": "HT4", "vienthongtin_huonght8": "HT5", "huonght8": "HT5", "vienthongtin_longpc": "HT5", "longpc": "HT5", "fpt_phuongnam.nganntm": "HT4", "nganntm": "HT4", "fpt_phuongnam.conv1": "HT6", "conv1": "HT6", "vienthongtin_ngocbtb1": "HT1", "ngocbtb1": "HT1", "vienthongtin_phuongnt22": "HT1", "phuongnt22": "HT1", "vienthongtin_lettn": "HT1", "lettn": "HT1", "vienthongtin_benlt": "HT3", "benlt": "HT3", "vienthongtin_trangnl": "HT3", "trangnl": "HT3", "fpt_phuongnam.nhiblq": "HT6", "nhiblq": "HT6", "fpt_phuongnam.tramdtt1": "HT4", "tramdtt1": "HT4", "fpt_phuongnam.thuynt12": "HT4", "thuynt12": "HT4", "vienthongtin_anhdd7": "HT7", "anhdd7": "HT7", "fpt_phuongnam.loinh1": "HT4", "loinh1": "HT4", "fpt_phuongnam.sonnhh1": "HT4", "sonnhh1": "HT4", "vienthongtin_phuongntt3": "HT1", "phuongntt3": "HT1", "fpt_phuongnam.linhlv4": "HT6", "linhlv4": "HT6", "fpt_phuongnam.oanhntk2": "HT8", "oanhntk2": "HT8", "vienthongtin_anhnn11": "HT7", "anhnn11": "HT7", "fpt_phuongnam.phuongntt4": "HT8", "phuongntt4": "HT8", "fpt_phuongnam.quangnt12": "HT4", "quangnt12": "HT4", "fpt_phuongnam.minhvtn": "HT6", "minhvtn": "HT6", "fpt_phuongnam.maivth": "HT6", "maivth": "HT6", "fpt_phuongnam.anhntk1": "HT8", "anhntk1": "HT8", "vienthongtin_quyenbtl1": "HT5", "quyenbtl1": "HT5", "vienthongtin_anhttq1": "HT7", "anhttq1": "HT7", "vienthongtin_quyentth": "HT7", "quyentth": "HT7", "vienthongtin_anhht10": "HT7", "anhht10": "HT7", "fpt_phuongnam.phuocld4": "HT4", "phuocld4": "HT4", "vienthongtin_myttd": "HT1", "myttd": "HT1", "fpt_phuongnam.tramtn": "HT8", "tramtn": "HT8", "fpt_phuongnam.tuyenntt1": "HT8", "tuyenntt1": "HT8", "vienthongtin_dieptn2": "HT3", "dieptn2": "HT3", "vienthongtin_quynhnt6": "HT3", "quynhnt6": "HT3", "vienthongtin_duongnt18": "HT3", "duongnt18": "HT3", "vienthongtin_huongpth2": "HT7", "huongpth2": "HT7", "vienthongtin_thaontt7": "HT1", "thaontt7": "HT1", "vienthongtin_hongdt1": "HT1", "hongdt1": "HT1", "vienthongtin_phudv3": "HT7", "phudv3": "HT7", "vienthongtin_chinhdhq": "HT7", "chinhdhq": "HT7", "vienthongtin_nguyenhp": "HT3", "nguyenhp": "HT3", "fpt_phuongnam.kienlv": "HT6", "kienlv": "HT6", "fpt_phuongnam.oanhvty": "HT6", "oanhvty": "HT6", "fpt_phuongnam.thunna1": "HT6", "thunna1": "HT6", "fpt_phuongnam.vynnt": "HT8", "vynnt": "HT8", "vienthongtin_lynth1": "HT1", "lynth1": "HT1", "vienthongtin_giangdt1": "HT7", "giangdt1": "HT7", "fpt_phuongnam.linhttp": "HT4", "linhttp": "HT4", "fpt_phuongnam.nhulnh": "HT4", "nhulnh": "HT4", "fpt_phuongnam.namtc1": "HT4", "namtc1": "HT4", "fpt_phuongnam.gianglh1": "HT4", "gianglh1": "HT4", "vienthongtin_duongnt20": "HT1", "duongnt20": "HT1", "vienthongtin_khailh": "HT1", "khailh": "HT1", "vienthongtin_trangpdl": "HT1", "trangpdl": "HT1", "vienthongtin_thaipm": "HT1", "thaipm": "HT1", "vienthongtin_vanbt2": "HT1", "vanbt2": "HT1", "vienthongtin_vietnt7": "HT1", "vietnt7": "HT1", "vienthongtin_mihtt": "HT3", "mihtt": "HT3", "vienthongtin_chitp": "HT3", "chitp": "HT3", "vienthongtin_nhittt": "HT5", "nhittt": "HT5", "fpt_phuongnam.giangch1": "HT8", "giangch1": "HT8", "fpt_phuongnam.baonh8": "HT6", "baonh8": "HT6", "laint2": "HT4", "tamtv16": "HT1", "tungnm4": "DHMB", "binhpv2": "DHMB", "anhhn3": "DHMB", "phucdv10": "DHMN", "cuongnm74": "DHMB", "ninhth3": "DHMB", "vinhtk3": "DHMN", "thanhpp": "HT1", "nhungnh5": "HT5", "huyenntm6": "HT4", "thaonp6": "HT1", "hoabx3": "HT5", "phongnx4": "HT3", "vienthongtin_giangnt": "HT1", "giangnt": "HT1", "thangnh17": "HT3", "vienthongtin_anhdt17": "HT5", "anhdt17": "HT5", "fpt_phuongnam.tinhnht": "HT6", "tinhnht": "HT6", "fpt_phuongnam.thuongdt": "HT2", "thuongdt": "HT2", "fpt_phuongnam.hanlg": "HT2", "hanlg": "HT2", "fpt_phuongnam.thaontt": "HT2", "thaontt": "HT2", "fpt_phuongnam.hiendtt": "HT2", "hiendtt": "HT2", "fpt_phuongnam.anlth": "HT4", "anlth": "HT4", "tungnm": "DHMB", "vienthongtin_quocha": "HT7", "quocha": "HT7", "fpt_phuongnam.dunglq2": "HT4", "dunglq2": "HT4", "fpt_phuongnam.nhuthm2": "HT4", "nhuthm2": "HT4", "fpt_phuongnam.baolpt": "HT8", "baolpt": "HT8", "vienthongtin_thinhmt": "HT1", "thinhmt": "HT1", "vienthongtin_thangtv14": "HT3", "thangtv14": "HT3", "vienthongtin_duonght3": "HT3", "duonght3": "HT3", "vienthongtin_hoangld6": "HT3", "hoangld6": "HT3"}</script>
+<script id="staffhc" type="application/json">{"DHMB": 19, "DHMN": 18, "HT1": 38, "HT3": 30, "HT4": 28, "HT5": 33, "HT6": 37, "HT7": 33, "HT8": 40}</script>
+<script id="staffrole" type="application/json">["dangpd", "giangnth9", "hieunh7", "huynv4", "laint", "laint2", "locndv", "lytd2", "phudv", "tamtv16", "tamtv6", "thanhhk"]</script>
+<script id="manvmap" type="application/json">[["00006324", "Dương Văn Phú", ["phudv"]], ["00009178", "Nguyễn Đào Vĩnh Lộc", ["locndv"]], ["00009183", "Nguyễn Văn Huy", ["huynv4"]], ["00011566", "Hoàng Khắc Thành", ["thanhhk"]], ["00017644", "Nguyễn Tương Lai", ["laint", "laint2"]], ["00047024", "Nguyễn Thị Hồng Giang", ["giangnth9"]], ["00061633", "Trần Diệu Ly", ["lytd2"]], ["00062261", "Nguyễn Hữu Hiếu", ["hieunh7"]], ["00106582", "Tạ Văn Tâm", ["tamtv6", "tamtv16"]], ["00132931", "Phạm Danh Đăng", ["dangpd"]], ["00017269", "Nguyễn Minh Bảo Thông", ["thongnmb"]], ["00017577", "Phạm Văn Bình", ["pvbinh", "binhpv2"]], ["00017653", "Nguyễn Xuân Thọ", ["thonx3"]], ["00025225", "Nguyễn Anh Long", ["longna"]], ["00026323", "Nguyễn Thị Cẩm Vân", ["vanntc"]], ["00030210", "Cao Tuấn Kha", ["khact"]], ["00035281", "Hoàng Ngọc Anh", ["anhhn", "anhhn3"]], ["00041224", "Nguyễn Văn Dương", ["duongnv4"]], ["00043597", "Đoàn Văn Phúc", ["phucdv", "phucdv10"]], ["00060704", "Trần Đình Quang", ["quangtd9"]], ["00052516", "Nguyễn Tuấn Thanh", ["thanhnt13"]], ["00052530", "Lê Phú Tường", ["tuonglp"]], ["00069827", "Ngô Trọng Hiếu", ["hieunt54"]], ["00070820", "Nguyễn Mạnh Cường", ["cuongnm30", "cuongnm74"]], ["00071295", "Châu Duy Lâm", ["lamcd"]], ["00071297", "Lâm Quốc Sơn", ["sonlq4"]], ["00071899", "Nhan Nguyễn Quốc Bảo", ["baonnq"]], ["00074741", "Ngô Thị Thu Hường", ["huongntt60"]], ["00074790", "Trần Hải Ninh", ["ninhth", "ninhth3"]], ["00078870", "Cao Thị Mai Anh", ["anhctm"]], ["00078970", "Nguyễn Hà Nam", ["namnh81"]], ["00081603", "Nguyễn Thị Thu Hà", ["hantt130"]], ["00083687", "Lê Hải Triều", ["trieulh7"]], ["00084141", "Trần Phương Linh", ["linhtp12"]], ["00089880", "Nguyễn Văn Chung", ["chungnv22"]], ["00089882", "Nguyễn Quốc Huy", ["huynq79"]], ["00102268", "Phan Văn Khoa", ["khoapv4"]], ["00111306", "Nguyễn Duy Dũng", ["dungnd22"]], ["00111349", "Hoàng Thị Trang", ["tranght46"]], ["00146852", "Bùi Lai Hiếu", ["hieubl2"]], ["00151033", "Nguyễn Chí Linh", ["linhnc26"]], ["00194478", "Nguyễn Đức Dinh", ["dinhnd13"]], ["00211887", "Vũ Ngọc Hiếu", ["hieuvn7"]], ["00268556", "Lưu Thi Nhân", ["nhanlt55"]], ["00006102", "Phạm Phương Thanh", ["ppthanh", "thanhpp"]], ["00007975", "Nguyễn Huyền Nhung", ["nhungnh", "nhungnh5"]], ["00010649", "Nguyễn Thị Mai Huyền", ["huyenntm2", "huyenntm6"]], ["00018215", "Nguyễn Thanh Lượng", ["luongnt"]], ["00029634", "Nguyễn Phương Thảo", ["thaonp1", "thaonp6"]], ["00030512", "Hồng Đặng Ngọc Ân", ["anhdn8"]], ["00033389", "Hoàng Thị Luyện", ["luyenht"]], ["00038368", "Đoàn Mạnh Tiến", ["tiendm"]], ["00038371", "Nguyễn Đào Vĩnh Thịnh", ["thinhndv"]], ["00038372", "Lại Ngọc Phước", ["phuocln"]], ["00038383", "Hứa Bảo Châu", ["chauhb2"]], ["00046900", "Bùi Xuân Hòa", ["hoabx", "hoabx3"]], ["00047348", "Dương Ngọc Nhật", ["nhatdn"]], ["00054287", "Thái Sơn Hà", ["hats"]], ["00055668", "Lưu Quốc Dũng", ["dunglq2", "dunglq6"]], ["00060026", "Phạm Anh Minh", ["minhpa3"]], ["00061306", "Phạm Công Luận", ["luanpc"]], ["00067788", "Châu Thanh Tùng", ["tungct"]], ["00067979", "Châu Ngọc Quang", ["quangcn"]], ["00067980", "Huỳnh Minh Nhựt", ["nhuthm2", "nhuthm"]], ["00068949", "Đặng Thị Hà", ["hadt5"]], ["00071774", "Hoàng Khắc Nghĩa", ["nghiahk"]], ["00071891", "Nguyễn Phạm Vạn Du", ["dunpv"]], ["00073080", "Nguyễn Xuân Phong", ["phongnx2", "phongnx4"]], ["00073084", "Đặng Thùy Dương", ["duongdt6"]], ["00074774", "Nguyễn Thị Phương Nga", ["ngantp3"]], ["00078873", "Nguyễn Trường Giang", ["giangnt1", "giangnt"]], ["00079779", "Nguyễn Hữu Hảo", ["haonh6"]], ["00083696", "Trần Huỳnh Bảo", ["baoth"]], ["00087744", "Trần Văn Linh", ["linhtv2"]], ["00087745", "Nguyễn Thị Thu Quỳnh", ["quynhntt"]], ["00088727", "Hoàng Hải Yến", ["yenhh"]], ["00088892", "Nguyễn Hữu Thắng", ["thangnh14", "thangnh17"]], ["00091832", "Trương Thanh Thảo", ["thaott83"]], ["00095374", "Trần Hoàng Phúc", ["phucth14"]], ["00103895", "Nguyễn Hoàng Nam", ["namnh178"]], ["00106494", "Nguyễn Huy Thanh", ["thanhnh6"]], ["00108991", "Nguyễn Tiến Thịnh", ["thinhnt3"]], ["00118753", "Lê Thị Hòa", ["hoalt1"]], ["00125897", "Phạm Tấn Hùng", ["hungpt10"]], ["00125943", "Lê Văn Hoàng", ["hoanglv2"]], ["00128235", "Ngô Mạnh Đức", ["ducnm4"]], ["00128240", "Nguyễn Đức Tâm", ["tamnd"]], ["00128644", "Nguyễn Mạnh Cường", ["cuongnm3"]], ["00129634", "Trần Thị Ngọc Hà", ["hattn18"]], ["00132933", "Lê Thị Ly", ["lylt1"]], ["00136937", "Đàm Mạnh Tuấn", ["tuandm7"]], ["00138455", "Đoàn Thị Thúy Hằng", ["hangdtt"]], ["00139442", "Nguyễn Thị Thanh Nga", ["ngantt140"]], ["00139444", "Phan Thị Nhung", ["nhungpt2"]], ["00141035", "Đậu Trọng Sơn", ["sondt46"]], ["00141454", "Nguyễn Thị Sợi", ["soint"]], ["00141613", "Nguyễn Thị Ngọc Xoàn", ["xoanntn"]], ["00141615", "Lê Nguyên Hoàng", ["hoangln"]], ["00143853", "Đỗ Thị Mai", ["maidt3"]], ["00145810", "Nguyễn Thị Mai Anh", ["anhntm1"]], ["00148956", "Đinh Thị Thoa", ["thoadt1"]], ["00149204", "Nguyễn Thị Ngân", ["ngannt5"]], ["00151120", "Lê Văn Đạt", ["datlv1"]], ["00154436", "Đinh Thị Thanh Nga", ["ngadtt1"]], ["00155408", "Võ Thị Hoàng Trinh", ["trinhvth"]], ["00156062", "Lê Đức Huy", ["huyld3"]], ["00160713", "Lê Thị Trúc Lil", ["lilltt"]], ["00150000", "Phùng Cẩm Nhung", ["nhungpc"]], ["00160932", "Phan Duy Hiệp", ["hieppd4"]], ["00161054", "Nguyễn Thị Linh", ["linhnt12"]], ["00163083", "Lê Thị Linh Truyền", ["truyenltl"]], ["00166347", "Hoàng Minh Dũng", ["dunghm2"]], ["00167164", "Nguyễn Thị Minh Hằng", ["hangntm1"]], ["00169370", "Đỗ Thị Tuyết", ["tuyetdt1"]], ["00171001", "Dương Ngọc Lan Anh", ["anhdnl"]], ["00171123", "Nguyễn Mạnh Hùng", ["hungnm20"]], ["00171124", "Phạm Thị Thùy Linh", ["linhptt1"]], ["00171126", "Nguyễn Thị Thu Hà", ["hantt15"]], ["00172117", "Hồ Khắc Cường", ["cuonghk"]], ["00174059", "Phan Văn Minh", ["minhpv"]], ["00174065", "Trịnh Thị Ngoan", ["ngoantt"]], ["00177930", "Nguyễn Hồ Duy Khôi", ["khoinhd"]], ["00178419", "Nguyễn Phúc Nguyên Chương", ["chuongnpn"]], ["00178420", "Trương Phạm Tuấn Nhã", ["nhatpt1"]], ["00179415", "Nguyễn Huỳnh Trung Hiếu", ["hieunht1"]], ["00179417", "Phạm Quốc Tài", ["taipq1"]], ["00179678", "Đoàn Thế Hiệp", ["hiepdt"]], ["00180558", "Phan Nhật Long", ["longpn1"]], ["00188200", "Nguyễn Thị Hảo", ["haont5"]], ["00188246", "Nguyễn Vũ Anh Tuấn", ["tuannva"]], ["00193059", "An Duy Anh", ["anhad"]], ["00193620", "Mai Thị Thúy An", ["anmtt"]], ["00194898", "Nguyễn Thị Hiệp", ["hiepnt2"]], ["00196265", "Nguyễn Hữu Trực", ["trucnh"]], ["00196542", "Hoàng Thị Thanh Tâm", ["tamhtt"]], ["00199105", "Khiếu Thị Vân Anh", ["anhktv"]], ["00202927", "Nguyễn Tấn Đức", ["ducnt9"]], ["00211922", "Vũ Mai Hương", ["huongvm1"]], ["00214031", "Đỗ Thị Phương", ["phuongdt9"]], ["00215614", "Lê Thanh Phong", ["phonglt8"]], ["00216252", "Đỗ Thị Lụa", ["luadt"]], ["00218270", "Nguyễn Việt Hải", ["hainv6"]], ["00218543", "Nguyễn Phú Hoàng", ["hoangnp1"]], ["00223158", "Nguyễn Hữu Cầu", ["caunh1"]], ["00223162", "Trần Lâm Gia Linh", ["linhtlg"]], ["00223513", "Lê Nguyễn Khánh Duy", ["duylnk1"]], ["00224494", "Đỗ Minh Dũng", ["dungdm"]], ["00226887", "Hoàng Thanh Hoa", ["hoaht6"]], ["00228347", "Huỳnh Ngọc Hiếu", ["hieuhn2"]], ["00228693", "Lưu Thị Thơm", ["thomlt1"]], ["00228703", "Phạm Thị Thu Hà", ["haptt3"]], ["00229673", "Nguyễn Đình Cơ", ["cond"]], ["00232320", "Nguyễn Thị Diệu Linh", ["linhntd"]], ["00240638", "Ninh Thị Duyên", ["duyennt2"]], ["00242809", "Nguyễn Ngọc Diễm", ["diemnn"]], ["00242812", "Nguyễn Công Anh", ["anhnc2"]], ["00246591", "Dương Linh Phương", ["phuongdl"]], ["00246611", "Đinh Hoàng Anh", ["anhdh5"]], ["00246615", "Nguyễn Thị Kim Thoa", ["thoantk4"]], ["00246617", "Nguyễn Thị Diễm", ["diemnt1"]], ["00248276", "Đỗ Thị Hòa", ["hoadt4"]], ["00248301", "Trần Thùy Linh", ["linhtt4"]], ["00248949", "Nguyễn Tấn Khanh", ["khanhnt3"]], ["00252226", "Đinh Thị Minh Huệ", ["huedtm"]], ["00252231", "Lưu Thị Bích Đào", ["daoltb"]], ["00253815", "Vũ Thị Hoa", ["hoavt5"]], ["00253817", "Trần Duy Hoàng", ["hoangtd4"]], ["00253848", "Đặng Thị Thùy Linh", ["linhdtt"]], ["00253872", "Trần Quốc Nghĩa", ["nghiatq1"]], ["00257565", "Nguyễn Thị Thanh Huyền", ["huyenntt12"]], ["00258025", "Trương Phúc Bảo Vinh", ["vinhtpb"]], ["00258027", "Trần Nhật Quang", ["quangtn5"]], ["00259561", "Nguyễn Huỳnh Trung Tính", ["phuongnam", "tinhnht"]], ["00261113", "Nguyễn Minh Tấn", ["tannm11"]], ["00264230", "Phạm Văn Thắng", ["thangpv6"]], ["00265754", "Lý Ngọc Linh", ["linhln6"]], ["00265771", "Xa Thị Minh Anh", ["anhxtm"]], ["00266783", "Nguyễn Bá Việt", ["vietnb13"]], ["00266787", "Vũ Đức Trung", ["trungvd1"]], ["00268820", "Vũ Hồng Anh", ["anhvh6"]], ["00269288", "Phạm Văn Đạt", ["datpv"]], ["00269556", "Dương Mạnh Nam", ["namdm"]], ["00270496", "Trần Quốc Chỉnh", ["chinhtq1"]], ["00272083", "Võ Minh Tấn", ["tanvm"]], ["00276650", "Cao Minh Hiếu", ["hieucm"]], ["00276653", "Huỳnh Thanh Điền", ["dienht"]], ["00277832", "Nguyễn Trung Hiếu", ["hieunt34"]], ["00290308", "Nguyễn Trường Giang", ["giangnt17"]], ["00301552", "Nguyễn Anh Quân", ["quanna5"]], ["00306379", "Lê Thị Thanh Hương", ["huongltt1"]], ["00306491", "Đào Thanh Cường", ["cuongdt2"]], ["00308134", "Trần Thị Hường", ["huongtt7"]], ["00308139", "Nguyễn Thành Vương", ["vuongnt3"]], ["00320591", "Tạ Hữu Huy", ["huyth"]], ["00322902", "Lê Đức Anh", ["anhld9"]], ["00322907", "Nguyễn Văn Hiếu", ["hieunv35"]], ["00322916", "Đỗ Thu Thúy", ["thuydt13"]], ["00322923", "Ngô Thùy Dung", ["dungnt30"]], ["00330087", "Phạm Văn Trí", ["tripv1"]], ["00331874", "Phan Thị Thanh Ngân", ["nganptt"]], ["00332898", "Lê Hoài Thanh Huy", ["huylht"]], ["00333095", "Nguyễn Hoàng Thanh Tùng", ["tungnht"]], ["00345885", "Nguyễn Minh Ngọc", ["ngocnm2"]], ["00347898", "Trần Duy Nhật", ["nhattd3"]], ["00364052", "Lê Hoàng Quốc Khánh\t", ["khanhlhq"]], ["00056769", "Nguyễn Thị Hồng", ["hongnt4"]], ["00320146", "Đoàn Huỳnh Như", ["nhudh"]], ["00372047", "Hoàng Thị Hường", ["huonght8"]], ["00372051", "Phương Công Long", ["longpc"]], ["00372759", "Nguyễn Thị Mỹ Ngân", ["nganntm"]], ["00249047", "Nguyễn Văn Có", ["conv1"]], ["00375721", "Bùi Trần Bảo Ngọc", ["ngocbtb1"]], ["00375765", "Nguyễn Thị Phương", ["phuongnt22"]], ["00375766", "Trần Thị Nhật Lệ", ["lettn"]], ["00375837", "Lèng Thị Bền", ["benlt"]], ["00352044", "Nguyễn Linh Trang", ["trangnl"]], ["00377122", "Bạch Lê Quyên Nhi", ["nhiblq"]], ["00377111", "Đỗ Thạch Tuyết Trâm", ["tramdtt1"]], ["00144387", "Nguyễn Thanh Thúy", ["thuynt12"]], ["00345745", "Đào Duy Anh", ["anhdd7"]], ["00348230", "Nguyễn Hữu Lợi", ["loinh1"]], ["00173942", "Nguyễn Hà Hồng Sơn", ["sonnhh1"]], ["00379992", "Nguyễn Thị Thanh Phương", ["phuongntt3"]], ["00381250", "Lương Vân Linh", ["linhlv4"]], ["00381232", "Nguyễn Thị Kim Oanh", ["oanhntk2"]], ["00381794", "Nguyễn Ngọc Anh", ["anhnn11"]], ["00382692", "Nguyễn Thị Thanh Phương", ["phuongntt4"]], ["00384091", "Nguyễn Thiện Quang", ["quangnt12"]], ["00355319", "Võ Thị Ngọc Minh", ["minhvtn"]], ["00355320", "Võ Thị Huyền Mai", ["maivth"]], ["00112525", "Nguyễn Thị Kim Anh", ["anhntk1"]], ["00384361", "Bùi Thị Lệ Quyên", ["quyenbtl1"]], ["00385555", "Trần Thị Quỳnh Anh", ["anhttq1"]], ["00385556", "Trần Thị Hồng Quyên", ["quyentth"]], ["00385557", "Hà Tuấn Anh", ["anhht10"]], ["00385773", "Lê Duy Phước", ["phuocld4"]], ["00385974", "Trịnh Thị Diệu My", ["myttd"]], ["00387289", "Tiết Ngọc Trăm", ["tramtn"]], ["00387291", "Nguyễn Thị Thanh Tuyền", ["tuyenntt1"]], ["00116752", "Trần Ngọc Điệp", ["dieptn2"]], ["00387323", "Nguyễn Trúc Quỳnh", ["quynhnt6"]], ["00387321", "Nguyễn Thùy Dương", ["duongnt18"]], ["00135646", "Phạm Thị Hoài Hương", ["huongpth2"]], ["00389046", "Nguyễn Thị Thanh Thảo", ["thaontt7"]], ["00389049", "Đặng Thị Hồng", ["hongdt1"]], ["00389047", "Đèo Văn Phú", ["phudv3"]], ["00389048", "Đỗ Hoàng Quốc Chính", ["chinhdhq"]], ["00390171", "Hoàng Phúc Nguyên", ["nguyenhp"]], ["00390042", "Lâm Vĩnh Kiện", ["kienlv"]], ["00390043", "Võ Thị Yến Oanh", ["oanhvty"]], ["00391416", "Nguyễn Ngọc Anh Thư", ["thunna1"]], ["00391415", "Nguyễn Ngọc Thảo Vy", ["vynnt"]], ["00196534", "Nguyễn Thị Hương Ly", ["lynth1"]], ["00106419", "Đặng Thu Giang", ["giangdt1"]], ["00393646", "Trần Thiện Phương Linh", ["linhttp"]], ["00360372", "Lương Ngọc Huỳnh Như", ["nhulnh"]], ["00393596", "Triệu Cao Nam", ["namtc1"]], ["00349290", "Lương Hoàng Giang", ["gianglh1"]], ["00393772", "Nguyễn Thái Dương", ["duongnt20"]], ["00393710", "Lê Huy Khải", ["khailh"]], ["00393712", "Phạm Đặng Linh Trang", ["trangpdl"]], ["00393773", "Phạm Minh Thái", ["thaipm"]], ["00393711", "Bùi Thảo Vân", ["vanbt2"]], ["00350831", "Nguyễn Tiến Việt", ["vietnt7"]], ["00394109", "Hoàng Thị Trà Mi", ["mihtt"]], ["00394110", "Trần Phương Chi", ["chitp"]], ["00394111", "Trương Thị Tuyết Nhi", ["nhittt"]], ["00394937", "Châu Huỳnh Giang", ["giangch1"]], ["00394984", "Nguyễn Huy Bảo", ["baonh8"]], ["00159347", "Trần Khánh Vinh", ["vinhtk3"]], ["00391417", "Lê Thị Hoài Ân", ["anlth"]], ["00395396", "Lê Phan Trung Bảo", ["baolpt"]], ["00363712", "Mai Trường Thịnh", ["thinhmt"]], ["00181519", "Trần Việt Thắng", ["thangtv14"]], ["00396394", "Hoàng Thế Dương", ["duonght3"]], ["00396395", "Lê Duy Hoàng", ["hoangld6"]]]</script>
+<script id="snapshot" type="application/json" data-enc="">null</script>
+<script>
+/*CORE_START*/
+var GRP={nonhtkt:'SR Non HTKT',nonshd:'SR Non SHĐ',htkt:'SR HTKT',gtd:'Ticket Giục tiến độ',pa:'Ticket Phản ánh',gs:'Ticket Giám sát'};
+var ORDER=['nonhtkt','nonshd','htkt','gtd','pa','gs'];
+var EXC_DEFAULT=['daisy nextgen','khách hàng','khach hang','ivr','hifpt','hi fpt','srpa-zalo','autocall','srproactive','omniagent'];
+var EXC=EXC_DEFAULT.slice(), EXC_SEEN={}, UNMAP={};
+var YCMAP_SRC={'Báo hỏng':'BH thuê bao','Báo hỏng Sự cố':'BH Sự cố','Báo hỏng thuê bao':'BH thuê bao','CollectAtHome':'Thu tiền tại nhà','Complain':'KNPN','ChangeCustomerInformation':'Thay đổi TTKH','ChangePriceCommand':'CLG','Guide':'GDHD','Hướng dẫn SPDV':'Hướng dẫn SPDV','Hướng dẫn ứng dụng':'Hướng dẫn ứng dụng','LiquidationV1_2':'Thanh lý','PauseV1_2':'Tạm ngưng','Question':'Thắc mắc','ReCareV1_2':'Recare','RelocationV1_2':'CDD','RequestPaymentActivation':'Kích thanh toán','Restore':'KPDV','ServiceTransferV1_2':'CDV','Yêu cầu bảo trì khác':'YC bảo trì khác',
+  'SC FTEL':'BH Sự cố','Báo hỏng Sự cố - SC FTEL':'BH Sự cố','RequestServiceActivation':'Gia hạn','ChangePaymentDate':'Thay đổi ngày thanh toán','Refund':'Hoàn tiền','PreUsageLiquidation':'Hủy TSD','ServiceUpgrade':'CDV','PaymentIssue':'Báo hỏng thanh toán','LockAppFpl':'Khóa ứng dụng FPT Play',
+  'Chuyển sở hữu':'CSH','ChangeOwnership':'CSH',
+  'Chuyển địa điểm':'CDD','Chuyển dịch vụ':'CDV','Khôi phục dịch vụ':'KPDV','Khiếu nại, phàn nàn':'KNPN','Trả trước dịch vụ':'Recare','Thay đổi thông tin khách hàng':'Thay đổi TTKH'};
+var YCMAP={};Object.keys(YCMAP_SRC).forEach(function(k){YCMAP[k.toLowerCase()]=YCMAP_SRC[k];});
+
+function NORM(s){return String(s==null?'':s).trim();}
+function hdrKey(s){return NORM(s).toLowerCase().replace(/\s+/g,' ');}
+function isStaff(name,g){
+  var n=NORM(name).toLowerCase();
+  if(!n) return false;
+  if(n.indexOf('system')>-1||EXC.indexOf(n)>-1){
+    if(g){var m=EXC_SEEN[g]||(EXC_SEEN[g]={});var o=NORM(name);m[o]=(m[o]||0)+1;}
+    return false;
+  }
+  return true;
+}
+function mapYc(v,g){
+  var s=NORM(v); if(!s) return '(trống)';
+  var m=YCMAP[s.toLowerCase().replace(/\s+/g,' ')]; if(m) return m;
+  if(g){var u=UNMAP[g]||(UNMAP[g]={});u[s]=(u[s]||0)+1;}
+  return s;
+}
+var YC_PAIR=[{yc:'changecustomerinformation',ls:'chuyển chủ sở hữu',to:'Thay đổi TTKH – CSH'},{yc:'question',ls:'cước phí',to:'Thắc mắc Cước'}];
+function mapYcLs(yc,ls,g){
+  var a=NORM(yc).toLowerCase(),b=NORM(ls).toLowerCase().replace(/\s+/g,' ');
+  for(var i=0;i<YC_PAIR.length;i++)if(YC_PAIR[i].yc===a&&YC_PAIR[i].ls===b)return YC_PAIR[i].to;
+  return mapYc(yc,g);
+}
+function toTs(v){
+  if(v==null||v==='') return 0;
+  if(v instanceof Date) return v.getTime();
+  if(typeof v==='number') return Math.round((v-25569)*86400000)+new Date().getTimezoneOffset()*60000;
+  var s=String(v).trim(), m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if(m) return new Date(+m[3]<100?2000+(+m[3]):+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0)).getTime();
+  var t=new Date(s).getTime(); return isNaN(t)?0:t;
+}
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n;}
+
+/* ---------- chuẩn hoá zip (một số file xuất từ hệ thống làm SheetJS báo "Bad compressed size") ---------- */
+function fixZip(u8){
+  try{
+    var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),e=-1,i;
+    for(i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+    if(e<0)return u8;
+    var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),ents=[],k;
+    for(k=0;k<n;k++){
+      if(dv.getUint32(p,true)!==0x02014b50)return u8;
+      var x={flags:dv.getUint16(p+8,true),meth:dv.getUint16(p+10,true),time:dv.getUint16(p+12,true),date:dv.getUint16(p+14,true),crc:dv.getUint32(p+16,true),csz:dv.getUint32(p+20,true),usz:dv.getUint32(p+24,true),lo:dv.getUint32(p+42,true)};
+      var nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+      if(x.csz===0xFFFFFFFF||x.usz===0xFFFFFFFF||x.lo===0xFFFFFFFF)return u8;
+      x.name=u8.subarray(p+46,p+46+nl);ents.push(x);p+=46+nl+el+cl;
+    }
+    if(!ents.some(function(x){return x.flags&8;}))return u8;
+    var total=22;ents.forEach(function(x){total+=30+x.csz+46+2*x.name.length;});
+    var out=new Uint8Array(total),ov=new DataView(out.buffer),o=0;
+    ents.forEach(function(x){
+      if(dv.getUint32(x.lo,true)!==0x04034b50)throw new Error('zip');
+      var ds=x.lo+30+dv.getUint16(x.lo+26,true)+dv.getUint16(x.lo+28,true);
+      ov.setUint32(o,0x04034b50,true);ov.setUint16(o+4,20,true);ov.setUint16(o+6,x.flags&~8,true);ov.setUint16(o+8,x.meth,true);ov.setUint16(o+10,x.time,true);ov.setUint16(o+12,x.date,true);
+      ov.setUint32(o+14,x.crc,true);ov.setUint32(o+18,x.csz,true);ov.setUint32(o+22,x.usz,true);ov.setUint16(o+26,x.name.length,true);ov.setUint16(o+28,0,true);
+      out.set(x.name,o+30);out.set(u8.subarray(ds,ds+x.csz),o+30+x.name.length);x.no=o;o+=30+x.name.length+x.csz;
+    });
+    var cs=o;
+    ents.forEach(function(x){
+      ov.setUint32(o,0x02014b50,true);ov.setUint16(o+4,20,true);ov.setUint16(o+6,20,true);ov.setUint16(o+8,x.flags&~8,true);ov.setUint16(o+10,x.meth,true);ov.setUint16(o+12,x.time,true);ov.setUint16(o+14,x.date,true);
+      ov.setUint32(o+16,x.crc,true);ov.setUint32(o+20,x.csz,true);ov.setUint32(o+24,x.usz,true);ov.setUint16(o+28,x.name.length,true);
+      ov.setUint16(o+30,0,true);ov.setUint16(o+32,0,true);ov.setUint16(o+34,0,true);ov.setUint16(o+36,0,true);ov.setUint32(o+38,0,true);ov.setUint32(o+42,x.no,true);
+      out.set(x.name,o+46);o+=46+x.name.length;
+    });
+    ov.setUint32(o,0x06054b50,true);ov.setUint16(o+4,0,true);ov.setUint16(o+6,0,true);ov.setUint16(o+8,ents.length,true);ov.setUint16(o+10,ents.length,true);ov.setUint32(o+12,o-cs,true);ov.setUint32(o+16,cs,true);ov.setUint16(o+20,0,true);
+    return out.subarray(0,o+22);
+  }catch(err){return u8;}
+}
+
+/* ---------- bộ đọc xlsx nhẹ (streaming) – không dùng SheetJS cho file .xlsx ---------- */
+function xmlDecode(s){
+  if(s.indexOf('&')<0)return s;
+  return s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g,function(m,e){
+    if(e==='amp')return '&';if(e==='lt')return '<';if(e==='gt')return '>';if(e==='quot')return '"';if(e==='apos')return "'";
+    var c=e.charAt(1)==='x'?parseInt(e.slice(2),16):parseInt(e.slice(1),10);return String.fromCodePoint(c);});
+}
+function isZip(u8){return u8.length>4&&u8[0]===0x50&&u8[1]===0x4B&&u8[2]===3&&u8[3]===4;}
+function zipEntries(u8){
+  var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),e=-1,i,map={},dec=new TextDecoder('utf-8');
+  for(i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('Không phải file xlsx hợp lệ');
+  var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true);
+  for(var k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)throw new Error('Cấu trúc zip lỗi');
+    var nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    map[dec.decode(u8.subarray(p+46,p+46+nl))]={meth:dv.getUint16(p+10,true),csz:dv.getUint32(p+20,true),lo:dv.getUint32(p+42,true)};
+    p+=46+nl+el+cl;
+  }
+  return map;
+}
+async function streamText(u8,ent,onText){
+  var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  var ds=ent.lo+30+dv.getUint16(ent.lo+26,true)+dv.getUint16(ent.lo+28,true);
+  var rs=new Blob([u8.subarray(ds,ds+ent.csz)]).stream();
+  if(ent.meth===8)rs=rs.pipeThrough(new DecompressionStream('deflate-raw'));
+  else if(ent.meth!==0)throw new Error('Kiểu nén zip không hỗ trợ');
+  var rd=rs.getReader(),dec=new TextDecoder('utf-8'),r;
+  while(!(r=await rd.read()).done){await onText(dec.decode(r.value,{stream:true}));}
+  await onText(dec.decode());
+}
+async function entryText(u8,ent){var s='';await streamText(u8,ent,function(t){s+=t;});return s;}
+var NEED={
+  nonhtkt:['mã sr','mã ticket','loại ticket','loại yêu cầu','loại sr','module','kênh tiếp nhận','người tạo','người cập nhật','ngày tạo sr','ngày cập nhật','ngày tạo ticket','trạng thái xử lý','kết quả liên lạc','kq liên lạc','kết quả liên hệ'],
+  htkt:['mã sr','mã ticket','loại ticket','loại yêu cầu cấp 2','kênh tiếp nhận','người tạo sr','người xử lý so','kết quả hỗ trợ','kết quả liên lạc','kq liên lạc','kết quả liên hệ','ngày tạo sr','ngày kq liên lạc','ngày tạo ticket'],
+  gtd:['mã sr','mã ticket','người thực hiện','ngày thực hiện','lượt xử lý','loại yêu cầu','module','kênh tiếp nhận'],
+  pa:['mã sr','mã ticket','người tạo ticket','ngày tạo ticket','số lần push','loại yêu cầu','module','kênh tiếp nhận'],
+  nonshd:['mã sr','ngày tạo non shđ','ngày tạo','người tạo','lý do 1','kênh tiếp nhận'],
+  gs:['team','hoàn tất / số lượng ht','mã sr','mã ticket gs','loại sr cấp 1','loại sr cấp 2','tg tạo ticket','tg cập nhật','account được pc','tình trạng ticket gs','loại pc'],
+  ds:['account sr','account inside','phòng','mã nv','inside','chức vụ'],
+  ct:['mã nv','nhân viên','phòng','tổng','công chuẩn']
+};
+function needCols(aoa){
+  for(var d=0;d<DETECT.length;d++){
+    var h=findHdr(aoa,DETECT[d][1]);
+    if(h){var s=new Set();NEED[DETECT[d][0]].forEach(function(n){var i=h.ks.indexOf(n);if(i>-1)s.add(i);});return s;}
+  }
+  return null;
+}
+function mkPool(){
+  var m=new Map();
+  return function(s){
+    var c=m.get(s);
+    if(c===undefined){
+      if(s.length<13)c=s;else{try{c=decodeURIComponent(encodeURIComponent(s));}catch(e){c=s;}}
+      m.set(c,c);
+    }
+    return c;
+  };
+}
+function mkNs(){
+  var re=null,decided=false;
+  return function(s){
+    if(!decided){var m=/<(\w+):(?:worksheet|sst|row|si)\b/.exec(s);if(m){re=new RegExp('<(/?)'+m[1]+':','g');decided=true;}else if(s.length>3000)decided=true;}
+    return re?s.replace(re,'<$1'):s;
+  };
+}
+function attr(tag,name){var m=new RegExp('\\b'+name+'="([^"]*)"').exec(tag);return m?m[1]:null;}
+async function readSharedStrings(u8,ent,pool){
+  var out=[],buf='',ns=mkNs(),tre=/<t\b[^>]*?(?:\/>|>([\s\S]*?)<\/t>)/g;
+  await streamText(u8,ent,function(t){
+    buf=ns(buf+t);var pos=0,s,gt,e;
+    while((s=buf.indexOf('<si',pos))>=0){
+      if(s+3>=buf.length)break;var c=buf.charAt(s+3);if(c!=='>'&&c!==' '&&c!=='/'){pos=s+3;continue;}
+      gt=buf.indexOf('>',s);if(gt<0)break;
+      if(buf.charAt(gt-1)==='/'){out.push('');pos=gt+1;continue;}
+      e=buf.indexOf('</si>',gt);if(e<0)break;
+      var inner=buf.slice(gt+1,e).replace(/<rPh\b[\s\S]*?<\/rPh>/g,''),txt='',m;
+      tre.lastIndex=0;while((m=tre.exec(inner)))txt+=m[1]||'';
+      out.push(pool(xmlDecode(txt)));pos=e+5;
+    }
+    buf=buf.slice(pos);
+  });
+  return out;
+}
+function colIndex(letters){var n=0;for(var i=0;i<letters.length;i++)n=n*26+letters.charCodeAt(i)-64;return n-1;}
+async function readSheetAoa(u8,ent,shared,onProgress,pool){
+  var need=null,aoa=[],buf='',ns=mkNs(),cre=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,vre=/<v\b[^>]*>([\s\S]*?)<\/v>/,tre=/<t\b[^>]*?>([\s\S]*?)<\/t>/g,rowsSeen=0;
+  await streamText(u8,ent,async function(t){
+    buf=ns(buf+t);var pos=0,s,gt,e;
+    while((s=buf.indexOf('<row',pos))>=0){
+      if(s+4>=buf.length)break;var c=buf.charAt(s+4);if(c!==' '&&c!=='>'&&c!=='/'){pos=s+4;continue;}
+      gt=buf.indexOf('>',s);if(gt<0)break;
+      if(buf.charAt(gt-1)==='/'){pos=gt+1;continue;}
+      e=buf.indexOf('</row>',gt);if(e<0)break;
+      var inner=buf.slice(gt+1,e),row=[],has=false,m,last=-1;
+      cre.lastIndex=0;
+      while((m=cre.exec(inner))){
+        var a=m[1],body=m[2];
+        var rr=/\br="([A-Z]+)\d+"/.exec(a),col=rr?colIndex(rr[1]):last+1;last=col;
+        if(!body)continue;
+        if(need&&!need.has(col))continue;
+        var ty=/\bt="(\w+)"/.exec(a),tv=ty?ty[1]:'n',val=null,vm=vre.exec(body);
+        if(tv==='inlineStr'){var txt='',m2;tre.lastIndex=0;while((m2=tre.exec(body)))txt+=m2[1];val=pool(xmlDecode(txt));}
+        else if(vm){var raw=vm[1];
+          if(tv==='s')val=shared[+raw];
+          else if(tv==='str')val=pool(xmlDecode(raw));
+          else if(tv==='b')val=raw==='1';
+          else if(tv==='e')val=null;
+          else{val=parseFloat(raw);if(isNaN(val))val=null;}}
+        if(val!=null&&val!==''){row[col]=val;has=true;}
+      }
+      if(has){aoa.push(row);if(!need&&aoa.length<=30)need=needCols(aoa);}
+      rowsSeen++;pos=e+6;
+    }
+    buf=buf.slice(pos);
+    if(onProgress)onProgress(aoa.length);
+    if(rowsSeen>0&&(aoa.length%20000<rowsSeen))await new Promise(function(r){setTimeout(r,0);});
+  });
+  return aoa;
+}
+async function readXlsxLean(u8,onProgress){
+  var ents=zipEntries(u8);
+  if(!ents['xl/workbook.xml'])throw new Error('Thiếu xl/workbook.xml');
+  var wbx=await entryText(u8,ents['xl/workbook.xml']),rels={},rx=ents['xl/_rels/workbook.xml.rels']?await entryText(u8,ents['xl/_rels/workbook.xml.rels']):'';
+  rx.replace(/<Relationship\b[^>]*>/g,function(tag){var id=attr(tag,'Id'),tg=attr(tag,'Target');if(id&&tg)rels[id]=tg;return '';});
+  var pool=mkPool(),shared=ents['xl/sharedStrings.xml']?await readSharedStrings(u8,ents['xl/sharedStrings.xml'],pool):[],list=[];
+  var sheets=[];wbx.replace(/<(?:\w+:)?sheet\b[^>]*>/g,function(tag){sheets.push({name:xmlDecode(attr(tag,'name')||''),rid:attr(tag,'r:id')});return '';});
+  for(var i=0;i<sheets.length;i++){
+    var tg=rels[sheets[i].rid]||('worksheets/sheet'+(i+1)+'.xml');
+    var path=tg.charAt(0)==='/'?tg.slice(1):'xl/'+tg,ent=ents[path];
+    if(!ent)continue;
+    list.push({name:sheets[i].name,aoa:await readSheetAoa(u8,ent,shared,onProgress,pool)});
+  }
+  return list;
+}
+function describeAoa(list){
+  try{var a=list[0].aoa;for(var i=0;i<Math.min(a.length,10);i++){var r=(a[i]||[]).filter(function(x){return x!=null&&x!=='';});if(r.length)return r.slice(0,6).map(function(x){return String(x).slice(0,25);}).join(' | ');}}catch(e){}
+  return 'không đọc được';
+}
+
+/* ---------- nhận diện & đọc file ---------- */
+function has(ks){var a=arguments;return function(k){for(var i=0;i<a.length;i++) if(k.indexOf(a[i])<0) return false;return true;};}
+var DETECT=[
+  ['ds',has('account sr','phòng')],
+  ['ct',has('mã nv','công chuẩn','tổng')],
+  ['gs',has('team','hoàn tất / số lượng ht')],
+  ['gs',has('mã ticket gs','account được pc','tình trạng ticket gs')],
+  ['htkt',has('mã sr','người xử lý so','kết quả hỗ trợ')],
+  ['gtd',has('người thực hiện','lượt xử lý')],
+  ['pa',has('số lần push','người tạo ticket')],
+  ['nonshd',has('mã sr','ngày tạo non shđ','người tạo')],
+  ['nonhtkt',has('mã sr','loại ticket','người cập nhật','loại yêu cầu')]
+];
+function findHdr(aoa,test){
+  for(var i=0;i<Math.min(aoa.length,30);i++){var ks=(aoa[i]||[]).map(hdrKey);if(test(ks)) return {i:i,ks:ks};}
+  return null;
+}
+function colIdx(ks){return function(n){return ks.indexOf(n);};}
+function cell(r,i){return i>-1?r[i]:null;}
+var PARSERS={
+  ct:function(aoa,h){var ix=colIdx(h.ks),c={m:ix('mã nv'),n:ix('nhân viên'),p:ix('phòng'),t:ix('tổng'),s:ix('công chuẩn')},out=[];for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||r[c.m]==null||String(r[c.m]).trim()==='')continue;out.push({m:String(r[c.m]).trim(),n:cell(r,c.n),ph:cell(r,c.p),t:num(cell(r,c.t)),std:num(cell(r,c.s))});}return out;},
+  ds:function(aoa,h){var ix=colIdx(h.ks),c={a:ix('account sr'),b:ix('account inside'),p:ix('phòng'),m:ix('mã nv'),st:ix('inside'),cv:ix('chức vụ')},out=[];for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r)continue;if(r[c.a]==null&&r[c.b]==null)continue;out.push({acc:r[c.a],acc2:cell(r,c.b),ph:r[c.p],mnv:cell(r,c.m),st:cell(r,c.st),cv:cell(r,c.cv)});}return out;},
+  nonshd:function(aoa,h){var ix=colIdx(h.ks),c={sr:ix('mã sr'),d1:ix('ngày tạo non shđ'),d2:ix('ngày tạo'),cr:ix('người tạo'),rs:ix('lý do 1'),kenh:ix('kênh tiếp nhận')},out=[];
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||r[c.sr]==null)continue;
+      out.push({sr:r[c.sr],creator:r[c.cr],created:toTs(cell(r,c.d1))||toTs(cell(r,c.d2)),reason:cell(r,c.rs),kenh:cell(r,c.kenh)});}
+    return out;},
+  nonhtkt:function(aoa,h){var ix=colIdx(h.ks),c={sr:ix('mã sr'),tk:ix('mã ticket'),tt:ix('loại ticket'),yc:ix('loại yêu cầu'),ls:ix('loại sr'),mod:ix('module'),kenh:ix('kênh tiếp nhận'),cr:ix('người tạo'),up:ix('người cập nhật'),dsr:ix('ngày tạo sr'),dup:ix('ngày cập nhật'),dtk:ix('ngày tạo ticket'),st:ix('trạng thái xử lý')},out=[];
+    c.kl=['kết quả liên lạc','kq liên lạc','kết quả liên hệ'].map(function(n){return ix(n);}).filter(function(i){return i>-1;})[0];if(c.kl===undefined)c.kl=-1;
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||r[c.sr]==null)continue;
+      out.push({sr:r[c.sr],ticket:cell(r,c.tk),st:(c.st>-1?NORM(r[c.st]):null),kl:(c.kl>-1?NORM(r[c.kl]):null),tcr:(c.dtk>-1?toTs(cell(r,c.dtk)):0),ticketType:r[c.tt],yc:r[c.yc],ls:cell(r,c.ls),mod:cell(r,c.mod),kenh:cell(r,c.kenh),creator:r[c.cr],updater:r[c.up],created:toTs(cell(r,c.dsr)),updated:toTs(cell(r,c.dup))});}
+    return out;},
+  htkt:function(aoa,h){var ix=colIdx(h.ks),c={sr:ix('mã sr'),tk:ix('mã ticket'),tt:ix('loại ticket'),yc:ix('loại yêu cầu cấp 2'),kenh:ix('kênh tiếp nhận'),cr:ix('người tạo sr'),pr:ix('người xử lý so'),kq:ix('kết quả hỗ trợ'),dsr:ix('ngày tạo sr'),dkq:ix('ngày kq liên lạc'),dtk:ix('ngày tạo ticket')},out=[];
+    c.kl=['kết quả liên lạc','kq liên lạc','kết quả liên hệ'].map(function(n){return ix(n);}).filter(function(i){return i>-1;})[0];if(c.kl===undefined)c.kl=-1;
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||r[c.sr]==null)continue;
+      var t=toTs(cell(r,c.dkq))||toTs(cell(r,c.dtk));
+      out.push({sr:r[c.sr],ticket:cell(r,c.tk),ticketType:cell(r,c.tt),yc:cell(r,c.yc),kenh:cell(r,c.kenh),creator:cell(r,c.cr),proc:cell(r,c.pr),kq:cell(r,c.kq),kl:(c.kl>-1?NORM(r[c.kl]):null),created:toTs(cell(r,c.dsr)),ts:t});}
+    return out;},
+  gtd:function(aoa,h){var ix=colIdx(h.ks),c={sr:ix('mã sr'),tk:ix('mã ticket'),pf:ix('người thực hiện'),dt:ix('ngày thực hiện'),lt:ix('lượt xử lý'),yc:ix('loại yêu cầu'),mod:ix('module'),kenh:ix('kênh tiếp nhận')},out=[];
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||(r[c.sr]==null&&r[c.tk]==null))continue;
+      out.push({sr:cell(r,c.sr),ticket:cell(r,c.tk),performer:cell(r,c.pf),date:toTs(cell(r,c.dt)),luot:cell(r,c.lt),yc:cell(r,c.yc),mod:cell(r,c.mod),kenh:cell(r,c.kenh)});}
+    return out;},
+  pa:function(aoa,h){var ix=colIdx(h.ks),c={sr:ix('mã sr'),tk:ix('mã ticket'),cr:ix('người tạo ticket'),dt:ix('ngày tạo ticket'),push:ix('số lần push'),yc:ix('loại yêu cầu'),mod:ix('module'),kenh:ix('kênh tiếp nhận')},out=[];
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||(r[c.sr]==null&&r[c.tk]==null))continue;
+      out.push({sr:cell(r,c.sr),ticket:cell(r,c.tk),creator:cell(r,c.cr),date:toTs(cell(r,c.dt)),push:cell(r,c.push),yc:cell(r,c.yc),mod:cell(r,c.mod),kenh:cell(r,c.kenh)});}
+    return out;},
+  gs:function(aoa,h){
+    if(h.ks.indexOf('team')>-1&&h.ks.indexOf('hoàn tất / số lượng ht')>-1&&h.ks.indexOf('mã ticket gs')<0){
+      var ix0=colIdx(h.ks),cT=ix0('team'),cH=ix0('hoàn tất / số lượng ht'),ind=[],i;
+      for(i=h.i+1;i<aoa.length;i++){var v=aoa[i]&&aoa[i][cT];if(v==null||v==='')continue;var s=String(v);ind.push(s.length-s.replace(/^\s+/,'').length);}
+      var mx=ind.length?Math.max.apply(null,ind):0,out0=[],dept='',region='';
+      for(i=h.i+1;i<aoa.length;i++){var r0=aoa[i];if(!r0||r0[cT]==null||r0[cT]==='')continue;
+        var s2=String(r0[cT]),sp=s2.length-s2.replace(/^\s+/,'').length,name=s2.trim();
+        if(sp===mx)out0.push({nv:name,n:num(r0[cH]),dept:dept,region:region});
+        else if(sp===mx-4)dept=name;else if(sp===mx-8)region=name;}
+      return out0;
+    }
+    var ix=colIdx(h.ks),c={sr:ix('mã sr'),tk:ix('mã ticket gs'),y1:ix('loại sr cấp 1'),y2:ix('loại sr cấp 2'),dc:ix('tg tạo ticket'),du:ix('tg cập nhật'),ac:ix('account được pc'),st:ix('tình trạng ticket gs'),lp:ix('loại pc')},out=[];
+    for(var j=h.i+1;j<aoa.length;j++){var r=aoa[j];if(!r||(r[c.tk]==null&&r[c.sr]==null))continue;
+      out.push({sr:cell(r,c.sr),ticket:cell(r,c.tk),yc1:cell(r,c.y1),yc2:cell(r,c.y2),created:toTs(cell(r,c.dc)),updated:toTs(cell(r,c.du)),acc:cell(r,c.ac),status:cell(r,c.st),loaiPc:cell(r,c.lp)});}
+    return out;}
+};
+function parseAoaSheets(list){
+  var res={};
+  list.forEach(function(sh){
+    var aoa=sh.aoa;
+    for(var d=0;d<DETECT.length;d++){
+      var h=findHdr(aoa,DETECT[d][1]);
+      if(h){var g=DETECT[d][0];(res[g]=res[g]||[]);var rows=PARSERS[g](aoa,h);for(var k=0;k<rows.length;k++)res[g].push(rows[k]);break;}
+    }
+  });
+  return res;
+}
+function parseWorkbook(wb){
+  return parseAoaSheets(wb.SheetNames.map(function(sn){return {name:sn,aoa:XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null})};}));
+}
+
+/* ---------- danh sách nhân sự theo phòng ---------- */
+var STAFF_HC={}, GIUC=null;
+var STAFF={}, STAFF_META={file:'',count:0}, PH_OTHER='Phòng Khác';
+function stripPrefix(n){return n.replace(/^(vienthongtin_|fpt_phuongnam\.)/,'');}
+var _famRef=null,_fam={};
+function famOf(k){return /^vienthongtin_|\.tin$/.test(k)?'tin':(/^(fpt_)?phuongnam\./.test(k)?'pn':'');}
+function famMap(){if(_famRef!==STAFF){_famRef=STAFF;_fam={};Object.keys(STAFF).forEach(function(k){var f=famOf(k);if(!f)return;var s=ctStem(k);(_fam[s]||(_fam[s]={}))[f]=1;});}return _fam;}
+function phongOf(name){
+  var k=NORM(name).toLowerCase(),v=STAFF[k];if(v)return v;
+  var s=ctStem(k),fq=famOf(k);
+  if(STAFF[s]&&(fq===''||(famMap()[s]||{})[fq]))return STAFF[s];
+  return PH_OTHER;
+}
+function phNorm(p){return NORM(p).replace(/^[TP]?SOC/i,'');}
+function buildStaff(rows){
+  var m={};
+  function add(a,p){a=NORM(a).toLowerCase();if(!a||a==='0'||!p)return;if(!(a in m))m[a]=p;var s=ctStem(a);if(!(s in m))m[s]=p;}
+  rows.forEach(function(r){add(r.acc,phNorm(r.ph));});
+  rows.forEach(function(r){add(r.acc2,phNorm(r.ph));});
+  return m;
+}
+function staffCount(){var s={};Object.keys(STAFF).forEach(function(k){s[ctStem(k)]=1;});return Object.keys(s).length;}
+function buildHC(rows){var m={};rows.forEach(function(r){var p=phNorm(r.ph);if(!p||/nghỉ việc/i.test(NORM(r.st)))return;m[p]=(m[p]||0)+1;});return m;}
+function computeGiuc(){
+  var gs=SRSETS.gtd;if(!gs)return;
+  var o={srAll:gs.size,rows:(META.gtd&&META.gtd.rawRows)||0};
+  ['nonhtkt','htkt'].forEach(function(g){
+    var set=SRSETS[g];if(!set)return;var hit=0;set.forEach(function(s){if(gs.has(s))hit++;});o[g]={total:set.size,hit:hit};
+  });
+  GIUC=o;
+}
+function scClass(r){
+  if(r.g==='nonhtkt')return r.role==='Chuyển tiếp'?'ct':'tc';
+  if(r.g==='htkt')return r.role==='Thành công'?'tc':'ct';
+  return '';
+}
+
+/* ---------- tính NSLĐ từng nhóm ---------- */
+function computeNonHTKT(rows){
+  var G='nonhtkt',bySR=new Map();
+  rows.forEach(function(r){
+    var sr=NORM(r.sr);if(!sr)return;
+    var g=bySR.get(sr);
+    if(!g){g={sr:sr,creator:NORM(r.creator),mod:NORM(r.mod),yc:NORM(r.yc),kenh:NORM(r.kenh),created:r.created||0,upd:new Map()};bySR.set(sr,g);}
+    if(!g.creator&&r.creator)g.creator=NORM(r.creator);
+    if(!g.created&&r.created)g.created=r.created;
+    if(!g.mod&&r.mod)g.mod=NORM(r.mod);
+    if(!g.kenh&&r.kenh)g.kenh=NORM(r.kenh);
+    if(!g.yc&&r.yc)g.yc=NORM(r.yc);
+    if(!g.ls&&r.ls)g.ls=NORM(r.ls);
+    var target=NORM(r.ticketType).toLowerCase()==='màn hình trung gian'&&NORM(r.yc).toLowerCase()!=='technicalsupport';
+    if(target&&isStaff(r.updater,G)){
+      var u=NORM(r.updater),k=u.toLowerCase(),cur=g.upd.get(k);
+      var tt=r.updated||r.tcr||0;
+      if(!cur)g.upd.set(k,{name:u,ts:r.updated||0,tt:tt,tk:NORM(r.ticket),st:r.st,kl:r.kl});
+      else{if((r.updated||0)>cur.ts)cur.ts=r.updated||0;if(tt>=cur.tt){cur.tt=tt;cur.tk=NORM(r.ticket);cur.st=r.st;cur.kl=r.kl;}}
+    }
+  });
+  var out=[],excluded=0,noStaff=0,sset=new Set(),h1c=0,h1s=new Set();
+  bySR.forEach(function(g){
+    if(g.yc.toLowerCase()==='technicalsupport'){excluded++;return;}
+    sset.add(g.sr);
+    var ycM=mapYcLs(g.yc,g.ls,G),cOk=isStaff(g.creator,G),ck=g.creator.toLowerCase(),cnt=0;
+    function add(nv,role,basis,ts,tk,st,kl){var h1=false;if(role==='Hoàn tất tại SOC'&&st!=null&&normStatus(st).indexOf('xử lý không thành công')===0&&klH1(kl)){h1=true;basis+=' – Trạng thái xử lý «'+NORM(st)+'» + KQ liên lạc «'+(NORM(kl)||'(trống)')+'» → NSLĐ hệ số 1';h1c++;h1s.add(g.sr);}out.push({g:G,sr:g.sr,tk:tk||'',nv:nv,role:role,basis:basis,mod:g.mod,yc:ycM,kenh:g.kenh,created:g.created,upd:ts||0,kq:'',h1:h1?1:undefined,n:1});cnt++;}
+    if(g.upd.size===0){if(cOk)add(g.creator,'Chuyển tiếp','Người tạo SR – SR không có Ticket MHTG hợp lệ',0,'');}
+    else{
+      g.upd.forEach(function(u,k){add(u.name,'Hoàn tất tại SOC',(cOk&&k===ck)?'Người tạo = người cập nhật':'Người cập nhật Ticket MHTG',u.ts,u.tk,u.st,u.kl);});
+      if(cOk&&!g.upd.has(ck))add(g.creator,'Chuyển tiếp','Người tạo SR (khác người cập nhật)',0,'');
+    }
+    if(!cnt)noStaff++;
+  });
+  return {rows:out,note:fnum(bySR.size)+' SR duy nhất • '+fnum(excluded)+' SR TechnicalSupport (ngoài phạm vi) • '+fnum(noStaff)+' SR không có nhân sự hợp lệ'+(h1c?' • '+fnum(h1c)+' NSLĐ ('+fnum(h1s.size)+' SR) Xử lý không thành công + KQ liên lạc thuộc nhóm không liên hệ được → hệ số 1':''),units:bySR.size,srSet:sset};
+}
+function computeNonSHD(rows){
+  var G='nonshd',seen=new Set(),out=[],noStaff=0;
+  rows.forEach(function(r){
+    var sr=NORM(r.sr);if(!sr)return;var key=sr.toLowerCase();if(seen.has(key))return;seen.add(key);
+    if(!isStaff(r.creator,G)){noStaff++;return;}
+    out.push({g:G,sr:sr,tk:'',nv:NORM(r.creator),role:'Tạo SR Non SHĐ',basis:'Người tạo SR (1 NSLĐ / SR)',mod:'Non SHĐ',yc:NORM(r.reason)||'(trống)',kenh:NORM(r.kenh),created:r.created||0,upd:r.created||0,kq:'',n:1});
+  });
+  return {rows:out,note:fnum(seen.size)+' SR duy nhất • '+fnum(noStaff)+' SR do tài khoản không phải nhân sự tạo (không tính)',units:seen.size};
+}
+function classifyKq(kq){
+  var s=NORM(kq).toLowerCase().replace(/\s+/g,' ');
+  if(s==='đã xử lý hoàn tất')return 'Thành công';
+  return 'Chuyển tiếp';
+}
+var KL_H1=['không cần liên hệ','không liên lạc được','không gặp trực tiếp khách hàng','rớt phone','(blanks)','blanks',''];
+function klH1(kl){if(kl===null||kl===undefined)return false;return KL_H1.indexOf(NORM(kl).toLowerCase().replace(/\s+/g,' '))>-1;}
+function computeHTKT(rows){
+  var G='htkt',bySR=new Map();
+  rows.forEach(function(r){
+    var sr=NORM(r.sr);if(!sr)return;
+    if(r.ticketType!=null&&NORM(r.ticketType)!==''&&NORM(r.ticketType).toLowerCase()!=='onlinetechnicalsupporthandling')return;
+    var g=bySR.get(sr);
+    if(!g){g={sr:sr,creator:NORM(r.creator),yc:'',kenh:NORM(r.kenh),created:r.created||0,procs:new Map(),last:null};bySR.set(sr,g);}
+    if(!g.creator&&r.creator)g.creator=NORM(r.creator);
+    if(!g.yc&&r.yc)g.yc=NORM(r.yc);
+    if(!g.kenh&&r.kenh)g.kenh=NORM(r.kenh);
+    if(!g.created&&r.created)g.created=r.created;
+    var kq=NORM(r.kq),ts=r.ts||0;
+    if(!g.last||ts>=g.last.ts)g.last={ts:ts,kq:kq,tk:NORM(r.ticket),kl:r.kl};
+    if(kq&&(!g.fin||ts>=g.fin.ts))g.fin={ts:ts,kq:kq,kl:r.kl};
+    if(isStaff(r.proc,G)){
+      var u=NORM(r.proc),k=u.toLowerCase(),cur=g.procs.get(k);
+      if(!cur)g.procs.set(k,{name:u,ts:ts,kq:kq,tk:NORM(r.ticket),kl:r.kl});
+      else{var better=(!!kq&&!cur.kq)||((!!kq===!!cur.kq)&&ts>cur.ts);if(better){cur.ts=ts;cur.kq=kq;cur.tk=NORM(r.ticket);cur.kl=r.kl;}}
+    }
+  });
+  var out=[],noStaff=0,flipped=0,flipSR=0,upgraded=0,upSR=0,follow=0,h1c=0,h1s=new Set();
+  bySR.forEach(function(g){
+    var ycM=mapYc(g.yc,G),cnt=0,forceCT=!!(g.fin&&normStatus(g.fin.kq).indexOf('xử lý không thành công')===0),finOK=!!(g.fin&&normStatus(g.fin.kq)==='đã xử lý hoàn tất'),flipThis=false,upThis=false;
+    function add(nv,basis,kq,ts,tk,kl){var rl=classifyKq(kq),s0=normStatus(kq),failSt=s0.indexOf('xử lý không thành công')===0,klU=kl,h1=false;if(forceCT&&rl!=='Chuyển tiếp'){rl='Chuyển tiếp';basis+=' – kết quả cuối của SR: '+g.fin.kq;flipped++;flipThis=true;if(!failSt){failSt=true;klU=g.fin.kl;}}else if(finOK&&s0==='đã xử lý đang theo dõi'){rl='Thành công';basis+=' – kết quả cuối của SR: Đã xử lý hoàn tất';upgraded++;upThis=true;}else if(s0==='đã xử lý đang theo dõi'){follow++;}if(failSt&&klH1(klU)){h1=true;basis+=' – Xử lý không thành công + KQ liên lạc «'+(NORM(klU)||'(trống)')+'» → NSLĐ hệ số 1';h1c++;h1s.add(g.sr);}out.push({g:G,sr:g.sr,tk:tk||'',nv:nv,role:rl,basis:basis,mod:'HTKT',yc:ycM,kenh:g.kenh,created:g.created,upd:ts||0,kq:kq||'(trống)',h1:h1?1:undefined,n:1});cnt++;}
+    if(g.procs.size){g.procs.forEach(function(u){add(u.name,'Người xử lý Ticket OTSH',u.kq,u.ts,u.tk,u.kl);});}
+    else if(isStaff(g.creator,G)){add(g.creator,'Người tạo SR – không có người xử lý Ticket hợp lệ',g.fin?g.fin.kq:g.last.kq,g.last.ts,g.last.tk,g.fin?g.fin.kl:g.last.kl);}
+    if(!cnt)noStaff++;
+    if(flipThis)flipSR++;if(upThis)upSR++;
+  });
+  return {rows:out,note:fnum(bySR.size)+' SR duy nhất • '+fnum(noStaff)+' SR không có nhân sự hợp lệ'+(flipped?' • '+fnum(flipped)+' NSLĐ ('+fnum(flipSR)+' SR) Thành công chuyển sang Chuyển tiếp do kết quả cuối của SR là xử lý không thành công':'')+(upgraded?' • '+fnum(upgraded)+' NSLĐ ('+fnum(upSR)+' SR) "Đã xử lý đang theo dõi" nâng lên Thành công do kết quả cuối của SR là Đã xử lý hoàn tất':'')+(follow?' • '+fnum(follow)+' NSLĐ "Đã xử lý đang theo dõi" chưa có kết quả hoàn tất nên tính Chuyển tiếp':'')+(h1c?' • '+fnum(h1c)+' NSLĐ ('+fnum(h1s.size)+' SR) Xử lý không thành công + KQ liên lạc thuộc nhóm không liên hệ được → hệ số 1':''),units:bySR.size,srSet:new Set(bySR.keys())};
+}
+function computeGTD(rows){
+  var G='gtd',out=[],skipped=0,tks=new Set(),sset=new Set();
+  rows.forEach(function(r){
+    tks.add(NORM(r.ticket));if(NORM(r.sr))sset.add(NORM(r.sr));
+    if(!isStaff(r.performer,G)){skipped++;return;}
+    out.push({g:G,sr:NORM(r.sr),tk:NORM(r.ticket),nv:NORM(r.performer),role:'Giục tiến độ',basis:'Lượt xử lý '+NORM(r.luot),mod:NORM(r.mod),yc:mapYc(r.yc,null),kenh:NORM(r.kenh),created:r.date||0,upd:r.date||0,kq:'',n:1});
+  });
+  return {rows:out,note:fnum(rows.length)+' lượt giục / '+fnum(tks.size)+' ticket • bỏ '+fnum(skipped)+' lượt do tài khoản không phải nhân sự',units:rows.length,srSet:sset};
+}
+function computePA(rows){
+  var G='pa',out=[],skipped=0,tks=new Set();
+  rows.forEach(function(r){
+    tks.add(NORM(r.ticket));
+    if(!isStaff(r.creator,G)){skipped++;return;}
+    out.push({g:G,sr:NORM(r.sr),tk:NORM(r.ticket),nv:NORM(r.creator),role:'Phản ánh',basis:'Lần push '+NORM(r.push),mod:NORM(r.mod),yc:mapYc(r.yc,null),kenh:NORM(r.kenh),created:r.date||0,upd:r.date||0,kq:'',n:1});
+  });
+  return {rows:out,note:fnum(rows.length)+' dòng / '+fnum(tks.size)+' ticket • bỏ '+fnum(skipped)+' dòng do tài khoản không phải nhân sự',units:rows.length};
+}
+function computeGSPivot(rows){
+  var G='gs',out=[],tot=0,skipped=0;
+  rows.forEach(function(r){
+    if(!isStaff(r.nv,G)){skipped++;return;}
+    if(!(r.n>0))return;
+    tot+=r.n;
+    out.push({g:G,sr:'',tk:'',nv:r.nv,role:'Hoàn tất giám sát',basis:r.dept?('Phòng: '+r.dept):'',mod:'Giám sát',yc:'',kenh:'',created:0,upd:0,kq:'',n:r.n});
+  });
+  return {rows:out,note:fnum(out.length)+' nhân sự có hoàn tất • tổng '+fnum(tot)+' HT (số liệu lũy kế, không có ngày)'+(skipped?' • bỏ '+fnum(skipped)+' dòng tài khoản không phải nhân sự':''),units:out.length};
+}
+function normStatus(s){return NORM(s).toLowerCase().replace(/\s*[\u2013\u2014-]\s*/g,' \u2013 ').replace(/\s+/g,' ');}
+var GS_OK={'đã đóng \u2013 đã cskh':'Đã đóng – Đã CSKH','đã đóng \u2013 không cần cskh':'Đã đóng – Không cần CSKH'};
+function computeGS(rows){
+  if(rows.length&&rows[0].ticket===undefined)return computeGSPivot(rows);
+  var G='gs',pairs=new Map(),tks=new Set(),closed=0,noAcc=0,notStaff=0,dup=0;
+  rows.forEach(function(r){
+    var tk=NORM(r.ticket);if(tk)tks.add(tk);
+    var lab=GS_OK[normStatus(r.status)];if(!lab)return;
+    closed++;
+    var acc=NORM(r.acc);
+    if(!acc){noAcc++;return;}
+    if(!isStaff(acc,G)){notStaff++;return;}
+    var key=tk.toLowerCase()+'|'+acc.toLowerCase(),cur=pairs.get(key);
+    if(cur){dup++;if((r.updated||0)>=cur.upd){cur.upd=r.updated||0;cur.role=lab;}return;}
+    pairs.set(key,{sr:NORM(r.sr),tk:tk,nv:acc,role:lab,basis:'Account được PC'+(NORM(r.loaiPc)?' ('+NORM(r.loaiPc)+')':''),yc:mapYc(NORM(r.yc1)||NORM(r.yc2),null),created:r.created||0,upd:r.updated||0});
+  });
+  var out=[];
+  var noUpd=0;pairs.forEach(function(p){if(!p.upd)noUpd++;});
+  pairs.forEach(function(p){out.push({g:G,sr:p.sr,tk:p.tk,nv:p.nv,role:p.role,basis:p.basis,mod:'Giám sát',yc:p.yc,kenh:'',created:p.created,upd:p.upd,kq:'',n:1});});
+  return {rows:out,note:fnum(rows.length)+' dòng log / '+fnum(tks.size)+' ticket GS • '+fnum(closed)+' dòng đã đóng • bỏ '+fnum(noAcc)+' dòng chưa có Account được PC, '+fnum(notStaff)+' dòng tài khoản không phải nhân sự, '+fnum(dup)+' dòng trùng ticket + account'+(noUpd?' • '+fnum(noUpd)+' NSLĐ chưa có TG cập nhật (không có ngày)':''),units:out.length};
+}
+var COMPUTE={nonhtkt:computeNonHTKT,nonshd:computeNonSHD,htkt:computeHTKT,gtd:computeGTD,pa:computePA,gs:computeGS};
+function recompute(g,raw){EXC_SEEN[g]={};UNMAP[g]={};return COMPUTE[g](raw);}
+function fnum(n){return Number(n).toLocaleString('vi-VN');}
+/*CORE_END*/
+
+var SRSETS={}, FILES={}, RES={}, META={}, ALL=[], view=[], dview=[], ALLNAMES=new Set(), detFiltered=[], page=0, PAGE=100;
+var empSort={k:'total',d:-1}, detSort={k:null,d:1};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad(n){return n<10?'0'+n:''+n;}
+function fmt(ts){if(!ts)return '';var d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function setMsg(t){$('msg').textContent=t||'';}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function hasData(){return ALL.length>0;}
+function tagCls(role){if(role==='Hoàn tất tại SOC'||role==='Thành công')return 't1';if(role==='Chuyển tiếp')return 't2';if(role==='Theo dõi')return 't3';return 't4';}
+
+/* ---------- import ---------- */
+async function handleFiles(files){
+  var found=[],unknown=[];
+  files.forEach(function(f){FILES[f.name]=f;});
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    setMsg('Đang đọc file '+(i+1)+'/'+files.length+': '+f.name+' … (file lớn có thể mất vài chục giây)');
+    await sleep(40);
+    try{
+      var buf=await f.arrayBuffer(),u8=new Uint8Array(buf),parsed=null,headInfo='';
+      if(isZip(u8)&&typeof DecompressionStream!=='undefined'&&typeof Blob!=='undefined'){
+        try{
+          var list=await readXlsxLean(u8,function(n){setMsg('Đang đọc file '+(i+1)+'/'+files.length+': '+f.name+' – '+fnum(n)+' dòng…');});
+          parsed=parseAoaSheets(list);headInfo='sheet: '+list.map(function(s){return s.name;}).join(', ')+'; dòng đầu: '+describeAoa(list);
+        }catch(e1){console.warn('Lean reader lỗi, chuyển sang SheetJS:',e1);parsed=null;}
+      }
+      if(parsed===null){
+        if(typeof XLSX==='undefined'){unknown.push(f.name+' (không đọc được; thư viện SheetJS chưa tải – cần internet)');continue;}
+        var wb=XLSX.read(fixZip(u8),{type:'array',cellDates:true});
+        parsed=parseWorkbook(wb);headInfo='sheet: '+wb.SheetNames.join(', ')+'; dòng đầu: '+describeHead(wb);
+      }
+      var keys=Object.keys(parsed);
+      if(!keys.length){unknown.push(f.name+' ('+headInfo+')');continue;}
+      for(var k=0;k<keys.length;k++){
+        var g=keys[k];if(g==='ct'){ctAdd(f.name,parsed.ct,found);continue;}if(g==='ds'){STAFF=buildStaff(parsed.ds.filter(function(r){var a=NORM(r.acc);return a!=='0';}));STAFF_HC=buildHC(parsed.ds);LEAD=buildLead(parsed.ds);manvFromDs(parsed.ds);STAFF_META={file:f.name,count:staffCount()};found.push('Danh sách nhân sự ← '+f.name);continue;}
+        setMsg('Đang tính NSLĐ nhóm '+GRP[g]+' …');await sleep(30);
+        var res=recompute(g,parsed[g]);
+        if(g==='gs'&&parsed.gs.length&&parsed.gs[0].ticket===undefined){
+          /* Giám sát dạng lũy kế tháng: thời gian lấy theo tên file (vd Ticket giám sát_T11.26 = tháng 11/2026) */
+          var per=parsePeriod(f.name);
+          res.rows.forEach(function(r){if(per){r.pm=per.key;r.pf=per.from;r.pt=per.to;r.basis=(r.basis?r.basis+' • ':'')+'Tháng '+per.m+'/'+per.y;}});
+          var keepGs=(RES.gs||[]).filter(function(r){return r.pm&&(!per||r.pm!==per.key);});
+          RES.gs=keepGs.concat(res.rows);
+          var parts=(META.gs&&META.gs.parts)||{},pk=per?per.key:'khac',stillOk={};
+          keepGs.forEach(function(r){stillOk[r.pm]=1;});if(per)stillOk[per.key]=1;stillOk.khac=!per;
+          Object.keys(parts).forEach(function(x){if(!stillOk[x])delete parts[x];});
+          parts[pk]={file:f.name,note:res.note.replace('(số liệu lũy kế, không có ngày)',per?'(lũy kế tháng '+per.m+'/'+per.y+', thời gian lấy theo tên file)':'(lũy kế, không đọc được tháng từ tên file nên không có ngày)')};
+          var pks=Object.keys(parts).sort();
+          META.gs={file:pks.map(function(x){return parts[x].file;}).join(', '),note:pks.map(function(x){return (x==='khac'?'':'T'+(+x.slice(5))+'/'+x.slice(0,4)+': ')+parts[x].note;}).join(' • '),rawRows:parsed.gs.length,parts:parts};
+          found.push(GRP[g]+(per?' (tháng '+per.m+'/'+per.y+')':' ⚠ không đọc được tháng từ tên file, đặt tên dạng …_T11.26')+' ← '+f.name);
+        }else{
+          RES[g]=res.rows;SRSETS[g]=res.srSet;META[g]={file:f.name,note:res.note,rawRows:parsed[g].length};
+          found.push(GRP[g]+' ← '+f.name);
+        }
+      }
+    }catch(err){unknown.push(f.name+' (lỗi: '+err.message+')');}
+  }
+  rebuildAll();computeGiuc();
+  setMsg(found.length?('Đã xử lý: '+found.join('; ')):'');
+  if(unknown.length)alert('Không nhận diện được file: '+unknown.join(', ')+'\nCần đúng cấu trúc cột của 1 trong 6 nhóm (SR Non HTKT, SR Non SHĐ, SR HTKT, Giục tiến độ, Phản ánh, Giám sát) , danh sách nhân sự hoặc file Công trực.');
+  initFilters();renderAll();
+}
+function describeHead(wb){
+  try{var ws=wb.Sheets[wb.SheetNames[0]],aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+    for(var i=0;i<Math.min(aoa.length,10);i++){var r=(aoa[i]||[]).filter(function(x){return x!=null&&x!=='';});if(r.length)return r.slice(0,6).map(function(x){return String(x).slice(0,25);}).join(' | ');}
+  }catch(e){}
+  return 'không đọc được';
+}
+var HS_DEFAULT='BH thuê bao = 2\nCDV = 2\nCDD = 2\nCSH = 2\nKPDV = 2\nThay đổi TTKH – CSH = 2\nThắc mắc Cước = 2\nKNPN = 3\nThanh lý = 3\nRecare = 3';
+var HS_KENH_DEFAULT='Kênh Chat = 3',HS_KENH_TXT=HS_KENH_DEFAULT,HS_KENH={},HS_KENH_LBL={},HS_TXT=HS_DEFAULT,HS_YC={},HS_LBL={},GS_HS=2,GS_HS_PREFIX='HT',HS_ON=false;
+function parseHs(t,lbl){var m={};String(t||'').split(/\n/).forEach(function(l){var i=l.lastIndexOf('=');if(i<1)return;var a=l.slice(0,i).trim().toLowerCase(),b=parseFloat(l.slice(i+1).replace(',','.'));if(a&&!isNaN(b)){m[a]=b;if(lbl)lbl[a]=l.slice(0,i).trim();}});return m;}
+function reloadHs(){HS_LBL={};HS_YC=parseHs(HS_TXT,HS_LBL);HS_KENH_LBL={};HS_KENH=parseHs(HS_KENH_TXT,HS_KENH_LBL);}
+function hsOf(r){
+  if(r.h1)return 1;
+  if(r.g==='gs')return (GS_HS_PREFIX&&r.ph.toLowerCase().indexOf(GS_HS_PREFIX.toLowerCase())===0)?GS_HS:1;
+  var kh=HS_KENH[kenhType(r.kenh).toLowerCase()];if(kh)return kh;
+  if((r.g==='nonhtkt'&&r.role==='Hoàn tất tại SOC')||(r.g==='htkt'&&r.role==='Thành công'))return HS_YC[NORM(r.yc).toLowerCase()]||1;
+  return 1;
+}
+function applyHs(){ALL.forEach(function(r){r.hs=hsOf(r);r.n=HS_ON?r.n1*r.hs:r.n1;});}
+function updateHsInfo(){
+  var el=$('hsInfo');
+  if(!HS_ON){el.textContent='';return;}
+  var by={};Object.keys(HS_YC).forEach(function(k){var v=HS_YC[k];(by[v]=by[v]||[]).push(HS_LBL[k]||k);});
+  el.textContent='Đang xem NSLĐ đã nhân hệ số – SR Thành công nhân theo Loại YC: '+Object.keys(by).sort().map(function(v){return '×'+v+' ('+by[v].join(', ')+')';}).join('; ')+'; Loại kênh: '+Object.keys(HS_KENH).map(function(k){return (HS_KENH_LBL[k]||k)+' ×'+HS_KENH[k];}).join(', ')+' cho mọi NSLĐ (thành công hay chuyển tiếp, không nhân chồng với hệ số Loại YC); Ticket Giám sát ×'+GS_HS+' cho nhân sự thuộc phòng '+GS_HS_PREFIX+'*.';
+}
+function parsePeriod(name){
+  var base=String(name||'').replace(/\.[^.]+$/,''),m=/T\s*(\d{1,2})\s*[._\-\/ ]\s*(\d{4}|\d{2})(?!\d)/i.exec(base);
+  if(!m)return null;
+  var mo=+m[1],y=+m[2];if(y<100)y+=2000;if(mo<1||mo>12)return null;
+  return {m:mo,y:y,key:y+'-'+pad(mo),from:new Date(y,mo-1,1).getTime(),to:new Date(y,mo,0,23,59,59,999).getTime()};
+}
+/* tài khoản ghi nhầm trong dữ liệu SR → gộp về tài khoản đúng */
+var NV_ALIAS={'fpt_phuongnam.hieunt34':'vienthongtin_HieuNT34'};
+function rebuildAll(){
+  ALL=[];ORDER.forEach(function(g){if(RES[g])for(var i=0;i<RES[g].length;i++)ALL.push(RES[g][i]);});
+  ALL.forEach(function(r){var al=NV_ALIAS[NORM(r.nv).toLowerCase()];if(al)r.nv=al;});
+  var c={};ALL.forEach(function(r){var p=c[r.nv];if(p===undefined)p=c[r.nv]=phongOf(r.nv);r.ph=p;r.dt=r.g==='gs'?(r.upd||0):(r.upd||r.created||0);if(!r.n1)r.n1=r.n||1;});
+  reloadHs();applyHs();
+  ALLNAMES=new Set(ALL.map(function(r){return r.nv.toLowerCase();}));
+}
+function updateStaffInfo(){$('staffInfo').textContent=STAFF_META.count?('Danh sách nhân sự theo phòng: '+fnum(STAFF_META.count)+' tài khoản'+(STAFF_META.file?' ('+STAFF_META.file+')':'')+' – nhân sự không có trong danh sách được gom vào "'+PH_OTHER+'". Import file có cột Account SR / Phòng để cập nhật.'):'Chưa có danh sách nhân sự theo phòng – toàn bộ nhân sự sẽ vào "'+PH_OTHER+'".';}
+/* ---------- hiển thị ---------- */
+function applyDate(){
+  var f=$('dFrom').value?new Date($('dFrom').value+'T00:00:00').getTime():null;
+  var t=$('dTo').value?new Date($('dTo').value+'T23:59:59.999').getTime():null;
+  var ph=$('fPh').value,q=$('fEmp').value.trim().toLowerCase(),exact=ALLNAMES.has(q);
+  dview=ALL.filter(function(r){if(r.pf)return (f==null||f<=r.pf)&&(t==null||t>=r.pt);if(!r.dt)return f==null&&t==null;return (f==null||r.dt>=f)&&(t==null||r.dt<=t);});
+  view=dview.filter(function(r){
+    if(ph&&r.ph!==ph)return false;
+    if(!q)return true;
+    var n=r.nv.toLowerCase();return exact?n===q:n.indexOf(q)>-1;
+  });
+}
+function refreshEmpList(){
+  var ph=$('fPh').value,seen={},opts=[];
+  ALL.forEach(function(r){if(ph&&r.ph!==ph)return;var k=r.nv.toLowerCase();if(!seen[k]){seen[k]=1;opts.push(r);}});
+  opts.sort(function(a,b){return a.nv.localeCompare(b.nv,'vi');});
+  $('empList').innerHTML=opts.map(function(r){return '<option value="'+esc(r.nv)+'" label="'+esc(r.ph)+'">';}).join('');
+}
+function renderProfile(){
+  var box=$('empProfile'),q=$('fEmp').value.trim().toLowerCase();
+  if(!q||!ALLNAMES.has(q)){box.style.display='none';return;}
+  var tot={},phOf={},disp='';
+  dview.forEach(function(r){var k=r.nv.toLowerCase();tot[k]=(tot[k]||0)+r.n;phOf[k]=r.ph;if(k===q&&!disp)disp=r.nv;});
+  var keys=Object.keys(tot),mine=tot[q]||0,myPh=phOf[q]||PH_OTHER;
+  if(!disp){disp=$('fEmp').value.trim();}
+  box.style.display='block';
+  $('profTitle').innerHTML='Chỉ số công việc – '+esc(disp)+' <span class="hint">'+(myPh===PH_OTHER?esc(myPh):'Phòng '+esc(myPh))+' • <span class="link" id="profClear">Bỏ chọn nhân viên</span></span>';
+  $('profClear').onclick=function(){$('fEmp').value='';renderAll();};
+  var rows=view.filter(function(r){return r.nv.toLowerCase()===q;});
+  if(!rows.length){$('profChips').innerHTML='<div class="empty" style="padding:6px">Nhân viên này không có NSLĐ trong bộ lọc hiện tại.</div>';return;}
+  var rankAll=1+keys.filter(function(k){return tot[k]>mine;}).length,sumAll=keys.reduce(function(a,k){return a+tot[k];},0);
+  var samePh=keys.filter(function(k){return phOf[k]===myPh;}),rankPh=1+samePh.filter(function(k){return tot[k]>mine;}).length;
+  var total=rows.reduce(function(a,r){return a+r.n;},0),h2='';
+  h2+='<div class="chip total drill" data-dn="'+esc(disp)+'" data-dk="total"><span class="t">Tổng NSLĐ</span><b>'+fnum(total)+'</b><div class="s">Hạng '+fnum(rankAll)+'/'+fnum(keys.length)+' toàn SOC'+(myPh!==PH_OTHER?' • '+fnum(rankPh)+'/'+fnum(samePh.length)+' trong '+esc(myPh):'')+'<br>TB toàn SOC: '+(keys.length?(sumAll/keys.length).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–')+' NSLĐ/người</div></div>';
+  var kTc=0,kDen=0;rows.forEach(function(r){if(r.g==='nonhtkt'||r.g==='htkt'){kDen+=r.n1;if(scClass(r)==='tc')kTc+=r.n1;}else if(r.g==='nonshd'){kDen+=r.n1;kTc+=r.n1;}});
+  if(kDen){var kv=Math.round(kTc/kDen*1000)/10;h2+='<div class="chip drill" data-dn="'+esc(disp)+'" data-dk="kpi3" style="min-width:210px"><span class="t">KPI 3</span><b style="display:inline-block;padding:2px 14px;border-radius:8px;margin-top:4px;'+heatStyle(kv)+'">'+pctCell(kv)+'</b><div class="s" style="margin-top:6px">'+fnum(kTc)+' / '+fnum(kDen)+' SR<br>(Non HTKT + HTKT Thành công + Non SHĐ) ÷ (Non HTKT + HTKT + Non SHĐ)</div></div>';}
+  ORDER.forEach(function(g){
+    var gr=rows.filter(function(r){return r.g===g;});if(!gr.length)return;
+    var n=gr.reduce(function(a,r){return a+r.n;},0),sub='';
+    if(g==='nonhtkt'||g==='htkt'){
+      var c={tc:0,ct:0,td:0};gr.forEach(function(r){c[scClass(r)]+=r.n;});
+      sub='Thành công '+fnum(c.tc)+' • Chuyển tiếp '+fnum(c.ct);
+    }
+    h2+='<div class="chip drill" data-dn="'+esc(disp)+'" data-dk="'+g+'"><span class="t">'+GRP[g]+'</span><b>'+fnum(n)+'</b><div class="s">'+sub+(sub?'<br>':'')+pctOf(n,total)+' tổng NSLĐ</div></div>';
+  });
+  var days={},ch={},chT=0;
+  rows.forEach(function(r){
+    if(r.dt){var d=new Date(r.dt),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());days[k]=(days[k]||0)+r.n;}
+    if(r.g==='gs')return;
+    var t=kenhType(r.kenh);ch[t]=(ch[t]||0)+r.n;chT+=r.n;
+  });
+  var dk=Object.keys(days);
+  if(dk.length){
+    var dsum=dk.reduce(function(a,k){return a+days[k];},0),best=dk.sort(function(a,b){return days[b]-days[a];})[0],bp=best.split('-');
+    h2+='<div class="chip"><span class="t">Số ngày có NSLĐ</span><b>'+fnum(dk.length)+'</b><div class="s">TB '+(dsum/dk.length).toLocaleString('vi-VN',{maximumFractionDigits:1})+' NSLĐ/ngày<br>Cao nhất '+bp[2]+'/'+bp[1]+': '+fnum(days[best])+' NSLĐ</div></div>';
+  }
+  var ck=Object.keys(ch).sort(function(a,b){return ch[b]-ch[a];});
+  if(ck.length){
+    h2+='<div class="chip"><span class="t">Loại kênh nhiều nhất</span><b style="font-size:16px">'+esc(ck[0])+'</b><div class="s">'+fnum(ch[ck[0]])+' NSLĐ ('+pctOf(ch[ck[0]],chT)+')'+(ck[1]?'<br>Tiếp theo: '+esc(ck[1])+' ('+pctOf(ch[ck[1]],chT)+')':'')+'</div></div>';
+  }
+  $('profChips').innerHTML=h2;
+}
+function pctOf(a,b){return b?(a/b*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'–';}
+function activeGroups(){return ORDER.filter(function(g){return RES[g];});}
+function empAgg(){
+  var m=new Map();
+  view.forEach(function(r){
+    var k=r.nv.toLowerCase(),e=m.get(k);
+    if(!e){e={nv:r.nv,ph:r.ph,total:0,nonhtkt_tc:0,nonhtkt_ct:0,htkt_tc:0,htkt_ct:0,nonhtkt_tc0:0,nonhtkt_ct0:0,htkt_tc0:0,htkt_ct0:0,nonhtkt_pct:0,htkt_pct:0,nonshd0:0};ORDER.forEach(function(g){e[g]=0;});m.set(k,e);}
+    e[r.g]+=r.n;e.total+=r.n;
+    var s=scClass(r);if(s){e[r.g+'_'+s]+=r.n;e[r.g+'_'+s+'0']+=r.n1;}
+    if(r.g==='nonshd')e.nonshd0+=r.n1;
+  });
+  var out=Array.from(m.values());
+  out.forEach(function(e){
+    var a=e.nonhtkt_tc0+e.nonhtkt_ct0,b=e.htkt_tc0+e.htkt_ct0;
+    e.nonhtkt_pct=a?Math.round(e.nonhtkt_tc0/a*1000)/10:0;e.htkt_pct=b?Math.round(e.htkt_tc0/b*1000)/10:0;
+    var tcK=e.nonhtkt_tc0+e.htkt_tc0+e.nonshd0,denK=a+b+e.nonshd0;e.kpi3=denK?Math.round(tcK/denK*1000)/10:null;
+  });
+  return out;
+}
+function heatStyle(v){
+  if(v==null)return '';
+  if(v>=60)return 'background:hsl(140,58%,38%);color:#fff';
+  var hue=Math.round(Math.max(0,v)/60*115);
+  return 'background:hsl('+hue+',80%,84%);color:hsl('+hue+',70%,18%)';
+}
+function pctCell(v){return v==null?'<span style="color:#98a2b3">–</span>':v.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';}
+function empCols(){
+  var c=[['ph','Phòng','','c-id'],['nv','Nhân sự','','c-id'],['total','Tổng NSLĐ','num','c-total'],['kpi3','KPI 3 (%)','num','c-kpi']];
+  activeGroups().forEach(function(g){
+    var k='g-'+g;
+    if(g==='nonhtkt'){c.push(['nonhtkt','SR Non HTKT<br>Tổng','num',k+' c-sum'],['nonhtkt_tc','SR Non HTKT<br>Slg Thành công','num',k+' c-sub'],['nonhtkt_pct','SR Non HTKT<br>% thành công','num',k+' c-sub'],['nonhtkt_ct','SR Non HTKT<br>Slg Chuyển tiếp','num',k+' c-sub']);}
+    else if(g==='htkt'){c.push(['htkt','SR HTKT<br>Tổng','num',k+' c-sum'],['htkt_tc','SR HTKT<br>Slg Thành công','num',k+' c-sub'],['htkt_pct','SR HTKT<br>% thành công','num',k+' c-sub'],['htkt_ct','SR HTKT<br>Slg Chuyển tiếp','num',k+' c-sub']);}
+    else c.push([g,GRP[g],'num',k+' c-sum']);
+  });
+  return c;
+}
+function sortBy(arr,k,d){arr.sort(function(a,b){var x=a[k],y=b[k];if(typeof x==='string')return d*x.localeCompare(y,'vi');return d*((x||0)-(y||0));});}
+function renderAll(){
+  updateStaffInfo();updateHsInfo();syncQuick();
+  if(!hasData()){$('empProfile').style.display='none';renderKenh();$('trend').innerHTML='';$('trendHint').textContent='';$('trendLegend').innerHTML='';$('chips').innerHTML='<div class="empty" style="padding:6px">Chưa có dữ liệu.</div>';renderEmp();renderDet();return;}
+  applyDate();
+  var gs=activeGroups(),names=Object.keys(META).map(function(g){return META[g].file;});
+  $('subtitle').textContent='Nhóm đã nạp: '+gs.map(function(g){return GRP[g];}).join(' • ');
+  var first=META[gs[0]];$('mailSubj').value='Báo cáo NSLĐ tổng hợp SOC';
+  var sums={},total=0;ORDER.forEach(function(g){sums[g]=0;});
+  view.forEach(function(r){sums[r.g]+=r.n;total+=r.n;});
+  var emps=new Set(view.map(function(r){return r.nv.toLowerCase();})).size;
+  var html='<div class="chip total drill" data-dg="total"><span class="t">Tổng NSLĐ</span><b>'+fnum(total)+'</b><div class="s">'+fnum(emps)+' nhân sự</div></div>';
+  ORDER.forEach(function(g){
+    if(RES[g])html+='<div class="chip drill" data-dg="'+g+'"><span class="t">'+GRP[g]+'</span><b>'+fnum(sums[g])+'</b><div class="s">'+esc(META[g].file)+'<br>'+esc(META[g].note)+'</div></div>';
+    else html+='<div class="chip off"><span class="t">'+GRP[g]+'</span><b>–</b><div class="s">Chưa import file</div></div>';
+  });
+  $('chips').innerHTML=html;
+  // cảnh báo loại YC chưa map
+  var um={};['nonhtkt','htkt'].forEach(function(g){var u=UNMAP[g]||{};Object.keys(u).forEach(function(k){um[k]=(um[k]||0)+u[k];});});
+  var uk=Object.keys(um);
+  var wb=$('warnbox');
+  if(uk.length){wb.style.display='block';wb.innerHTML='Loại yêu cầu chưa có trong bảng map (giữ nguyên tên gốc): '+uk.map(function(k){return '<b>'+esc(k)+'</b> ('+fnum(um[k])+' SR)';}).join(', ');}
+  else wb.style.display='none';
+  // tài khoản bị loại
+  var seen={};ORDER.forEach(function(g){var s=EXC_SEEN[g]||{};Object.keys(s).forEach(function(k){seen[k]=(seen[k]||0)+s[k];});});
+  var top=Object.keys(seen).sort(function(a,b){return seen[b]-seen[a];}).slice(0,25);
+  $('excSeen').innerHTML=top.length?('Tài khoản đã bị loại (số lượt, nhiều nhất): '+top.map(function(k){return esc(k)+' ('+fnum(seen[k])+')';}).join(' • ')):'';
+  renderProfile();
+  renderTrend();
+  renderEmp();renderKenh();page=0;renderDet();
+}
+var TREND_COLORS={nonhtkt:'#0b5cab',nonshd:'#d9a400',htkt:'#f26522',gtd:'#12805c',pa:'#8a63d2',gs:'#0e7490'};
+function pctShort(p){return (p>=10?String(Math.round(p)):p.toFixed(1).replace('.',','))+'%';}
+function renderTrend(){
+  var el=$('trend'),gs=ORDER.filter(function(g){return RES[g];}),byDay={},minD=null,maxD=null;
+  var noDate=0;
+  view.forEach(function(r){
+    if(!r.dt){noDate+=r.n;return;}
+    var d=new Date(r.dt),k=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),o=byDay[k];
+    if(!o){o=byDay[k]={};}
+    o[r.g]=(o[r.g]||0)+r.n;
+    if(minD===null||k<minD)minD=k;if(maxD===null||k>maxD)maxD=k;
+  });
+  if(minD===null){el.innerHTML='<div class="empty">Không có dữ liệu có ngày phát sinh trong bộ lọc hiện tại</div>';$('trendHint').textContent=noDate>0?'('+fnum(noDate)+' NSLĐ Ticket Giám sát lũy kế tháng (không chia theo ngày) không hiển thị trên biểu đồ theo ngày)':'';$('trendLegend').innerHTML='';return;}
+  var days=[],t=new Date(minD),gTot={},grand=0;
+  gs.forEach(function(g){gTot[g]=0;});
+  while(t.getTime()<=maxD&&days.length<400){var k=t.getTime(),o=byDay[k]||{},tot=0;gs.forEach(function(g){var v=o[g]||0;tot+=v;gTot[g]+=v;});grand+=tot;days.push({ts:k,o:o,tot:tot});t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);}
+  var mxAll=0;days.forEach(function(d){if(d.tot>mxAll)mxAll=d.tot;});
+  var thr=mxAll*0.01,f0=0,l0=days.length-1;
+  while(f0<l0&&days[f0].tot<thr)f0++;while(l0>f0&&days[l0].tot<thr)l0--;
+  var cut=days.slice(0,f0).concat(days.slice(l0+1)),cutTot=cut.reduce(function(a,d){return a+d.tot;},0);
+  var cutTxt=cut.filter(function(d){return d.tot>0;}).slice(0,4).map(function(d){var x=new Date(d.ts);return pad(x.getDate())+'/'+pad(x.getMonth()+1);}).join(', ');
+  days=days.slice(f0,l0+1);
+  var shownTot=days.reduce(function(a,d){return a+d.tot;},0);
+  days.forEach(function(d,i){var s=0,c=0;for(var j=Math.max(0,i-6);j<=i;j++){s+=days[j].tot;c++;}d.ma=s/c;});
+  var mx=0,best=days[0];days.forEach(function(d){if(d.tot>mx)mx=d.tot;if(d.tot>best.tot)best=d;});
+  $('trendLegend').innerHTML=gs.map(function(g){return '<span class="drill" data-dg="'+g+'"><i style="background:'+TREND_COLORS[g]+'"></i><b>'+GRP[g]+'</b> '+fnum(gTot[g])+' <em>('+pctShort(grand?gTot[g]/grand*100:0)+')</em></span>';}).join('')+'<span><i style="background:#1c2433;height:3px;vertical-align:3px"></i>Trung bình 7 ngày</span>';
+  var step=Math.pow(10,Math.floor(Math.log10(mx||1))),top=Math.ceil(mx*1.04/step)*step;if(top/step<2)top=step*2;
+  var n=days.length,L=60,R=16,T=28,B=52,H=380,minCol=n>92?24:56,W=Math.max(el.clientWidth||1100,L+R+n*minCol),pw=W-L-R,ph=H-T-B,bw=pw/n,bwBar=Math.min(bw*0.8,76),showLbl=bwBar>=38;
+  function X(i){return L+i*bw;}function Y(v){return T+ph-v/top*ph;}
+  var WD=['CN','T2','T3','T4','T5','T6','T7'];
+  var s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="display:block" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial,sans-serif">';
+  days.forEach(function(d,i){var wd=new Date(d.ts).getDay();if(wd===0||wd===6)s+='<rect x="'+X(i)+'" y="'+T+'" width="'+bw+'" height="'+ph+'" fill="#f4f6fa"/>';});
+  for(var q=0;q<=4;q++){var v=top*q/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e3e8ef"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#667085">'+fnum(Math.round(v))+'</text>';}
+  var lb='';
+  days.forEach(function(d,i){
+    var y0=T+ph,cx=X(i)+bw/2,bx=cx-bwBar/2;
+    gs.forEach(function(g){
+      var v=d.o[g]||0;if(!v)return;
+      var hh=v/top*ph;y0-=hh;(d.seg=d.seg||[]).push({g:g,t:y0,b:y0+hh});
+      s+='<rect x="'+bx+'" y="'+y0+'" width="'+bwBar+'" height="'+hh+'" fill="'+TREND_COLORS[g]+'" stroke="#fff" stroke-width="0.8"/>';
+      if(showLbl&&hh>=13){
+        var tc=g==='nonshd'?'#1c2433':'#fff',ym=y0+hh/2,p=pctShort(d.tot?v/d.tot*100:0);
+        if(hh>=30)lb+='<text x="'+cx+'" y="'+(ym-1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+tc+'">'+fnum(v)+'</text><text x="'+cx+'" y="'+(ym+10)+'" text-anchor="middle" font-size="9" fill="'+tc+'" fill-opacity="0.9">'+p+'</text>';
+        else lb+='<text x="'+cx+'" y="'+(ym+3.5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+tc+'">'+fnum(v)+'</text>';
+      }
+    });
+    if(d.tot>0)lb+='<text x="'+cx+'" y="'+(Y(d.tot)-6)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1c2433">'+fnum(d.tot)+'</text>';
+  });
+  var pts=days.map(function(d,i){return (X(i)+bw/2).toFixed(1)+','+Y(d.ma).toFixed(1);}).join(' ');
+  s+='<polyline points="'+pts+'" fill="none" stroke="#1c2433" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.55"/>'+lb;
+  var every=Math.max(1,Math.ceil(n/Math.floor(pw/48)));
+  days.forEach(function(d,i){if(i%every===0){var dt=new Date(d.ts),wk=dt.getDay()===0||dt.getDay()===6;s+='<text x="'+(X(i)+bw/2)+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="#475467">'+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'</text><text x="'+(X(i)+bw/2)+'" y="'+(H-B+30)+'" text-anchor="middle" font-size="10" fill="'+(wk?'#b54708':'#98a2b3')+'">'+WD[dt.getDay()]+'</text>';}});
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" stroke="#98a2b3"/>';
+  days.forEach(function(d,i){s+='<rect class="hv" data-i="'+i+'" x="'+X(i)+'" y="'+T+'" width="'+bw+'" height="'+ph+'" fill="transparent"/>';});
+  s+='</svg>';
+  el.innerHTML=s;
+  var tip=$('tip'),wrap=el.parentNode;
+  Array.prototype.forEach.call(el.querySelectorAll('rect.hv'),function(rc){
+    rc.style.cursor='pointer';
+    rc.onclick=function(ev){var dd=days[+rc.getAttribute('data-i')],sb=el.querySelector('svg').getBoundingClientRect(),yy=ev.clientY-sb.top,gg=null;(dd.seg||[]).forEach(function(sg){if(yy>=sg.t&&yy<=sg.b)gg=sg.g;});drillOpen({k:'day',day:dd.ts,g:gg});};
+    rc.onmousemove=function(ev){
+      var d=days[+rc.getAttribute('data-i')],dt=new Date(d.ts),box=wrap.getBoundingClientRect();
+      tip.innerHTML='<b>'+WD[dt.getDay()]+', '+pad(dt.getDate())+'/'+pad(dt.getMonth()+1)+'/'+dt.getFullYear()+'</b><br>'+gs.map(function(g){var v=d.o[g]||0;return '<span style="color:'+TREND_COLORS[g]+'">■</span> '+GRP[g]+': '+fnum(v)+' ('+pctShort(d.tot?v/d.tot*100:0)+')';}).join('<br>')+'<br><b>Tổng: '+fnum(d.tot)+'</b> • TB 7 ngày: '+fnum(Math.round(d.ma));
+      tip.style.display='block';
+      var x=ev.clientX-box.left+14,y=ev.clientY-box.top-10;if(x>box.width-250)x=ev.clientX-box.left-250;
+      tip.style.left=x+'px';tip.style.top=Math.max(0,y)+'px';
+    };
+    rc.onmouseleave=function(){tip.style.display='none';};
+  });
+  var bd=new Date(best.ts);
+  $('trendHint').textContent='('+fnum(n)+' ngày • TB '+fnum(Math.round(shownTot/n))+' NSLĐ/ngày • cao nhất '+pad(bd.getDate())+'/'+pad(bd.getMonth()+1)+': '+fnum(best.tot)+'; theo ngày cập nhật / thực hiện'+(cutTot>0?'; đã ẩn '+fnum(cutTot)+' NSLĐ rải rác ở các ngày ngoài khoảng ('+cutTxt+')':'')+(noDate>0?'; '+fnum(noDate)+' NSLĐ Ticket Giám sát lũy kế tháng (không chia theo ngày) không hiển thị trên biểu đồ theo ngày':'')+')';
+}
+function renderEmp(){
+  var data=hasData()?empAgg():[],all0=data,q=$('empSearch').value.trim().toLowerCase();
+  if(q)data=data.filter(function(e){return e.nv.toLowerCase().indexOf(q)>-1;});
+  sortBy(data,empSort.k,empSort.d);
+  var mx=data.reduce(function(a,e){return Math.max(a,e.total);},1),cols=empCols();
+  var oth=data.filter(function(e){return e.ph===PH_OTHER;});
+  $('empHint').textContent=hasData()?('('+fnum(data.length)+' nhân sự – bấm vào một con số hoặc tên nhân sự để xem công thức, dữ liệu mẫu và tải về; '+fnum(oth.length)+' nhân sự ngoài danh sách → '+PH_OTHER+')'):'';
+  $('empTable').tHead.innerHTML='<tr><th class="num" style="cursor:default">#</th>'+cols.map(function(c){return '<th class="'+c[2]+' '+c[3]+'" data-k="'+c[0]+'">'+c[1]+(empSort.k===c[0]?(empSort.d>0?' ▲':' ▼'):'')+'</th>';}).join('')+'</tr>';
+  $('empTable').tBodies[0].innerHTML=data.length?data.map(function(e,i){
+    return '<tr><td class="num">'+(i+1)+'</td>'+cols.map(function(c){
+      var k=c[0],v;
+      if(k==='ph')v=esc(e.ph);
+      else if(k==='nv')v='<span class="link" data-nv="'+esc(e.nv)+'">'+esc(e.nv)+'</span>';
+      else if(k==='total')v=fnum(e.total)+'<div class="bar"><i style="width:'+(e.total/mx*100)+'%"></i></div>';
+      else if(k==='kpi3')v=pctCell(e.kpi3);
+      else if(/_pct$/.test(k))v=pctCell(e[k]);
+      else v=fnum(e[k]);
+      var hs2=k==='kpi3'?heatStyle(e.kpi3):(/_pct$/.test(k)?heatStyle(e[k]):'');
+      var isId=(k==='ph'||k==='nv'||k==='ct');
+      return '<td class="'+c[2]+' '+c[3]+(hs2?' heat':'')+(isId?'':' drill')+'"'+(isId?'':' data-dn="'+esc(e.nv)+'" data-dk="'+k+'"')+(hs2?' style="'+hs2+'"':'')+'>'+v+'</td>';
+    }).join('')+'</tr>';
+  }).join(''):'<tr><td colspan="'+(cols.length+1)+'" class="empty">Chưa có dữ liệu</td></tr>';
+  if(data.length&&$('fPh').value)$('empTable').tBodies[0].innerHTML+=empTotalRow(all0,cols);
+  Array.prototype.forEach.call($('empTable').tHead.querySelectorAll('th[data-k]'),function(th){
+    th.onclick=function(){var k=th.getAttribute('data-k');if(empSort.k===k)empSort.d*=-1;else{empSort.k=k;empSort.d=(k==='nv'||k==='ph'?1:-1);}renderEmp();};});
+  if(hasData())$('nvList').innerHTML=empAgg().map(function(e){return '<option value="'+esc(e.nv)+'">';}).join('');
+}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function quickRange(q){
+  var n=new Date(),y=n.getFullYear(),m=n.getMonth(),f,t;
+  if(q==='yday'){f=t=new Date(y,m,n.getDate()-1);}
+  else if(q==='month'){f=new Date(y,m,1);t=new Date(y,m+1,0);}
+  else if(q==='lastmonth'){f=new Date(y,m-1,1);t=new Date(y,m,0);}
+  else if(q==='quarter'){var qs=Math.floor(m/3)*3;f=new Date(y,qs,1);t=new Date(y,qs+3,0);}
+  else if(q==='year'){f=new Date(y,0,1);t=new Date(y,11,31);}
+  else return ['',''];
+  return [ymd(f),ymd(t)];
+}
+function syncQuick(){
+  var a=$('dFrom').value,b=$('dTo').value;
+  Array.prototype.forEach.call($('quick').querySelectorAll('button'),function(bt){
+    var r=quickRange(bt.getAttribute('data-q'));bt.classList.toggle('on',r[0]===a&&r[1]===b);
+  });
+}
+function setQuick(q){var r=quickRange(q);$('dFrom').value=r[0];$('dTo').value=r[1];renderAll();}
+var KENH_COLS={};
+var KMAP_DEFAULT='Hi FPT Chat = Kênh Chat\nZalo = Kênh Chat\nFacebook = Kênh Chat\nFB messenger = Kênh Chat\nEmail = Kênh Chat\nMXH = Kênh Chat';
+var KMAP_TXT=KMAP_DEFAULT, KMAP=parseKmap(KMAP_DEFAULT), kSort={k:'total',d:-1};
+var KCOLORS=['#0b5cab','#f26522','#8a63d2','#d9a400','#0e7490','#b54708','#be185d','#4d7c0f','#475467','#0369a1','#9333ea','#c2410c'];
+function parseKmap(t){var m={};String(t||'').split(/\n/).forEach(function(l){var i=l.indexOf('=');if(i<1)return;var a=l.slice(0,i).trim().toLowerCase(),b=l.slice(i+1).trim();if(a&&b)m[a]=b;});return m;}
+function loadKmapText(){KMAP=parseKmap(KMAP_TXT);$('kmapText').value=KMAP_TXT;}
+function kenhType(k){var raw=NORM(k);if(!raw)return '(Không rõ kênh)';return KMAP[raw.toLowerCase()]||raw;}
+function renderKenh(){
+  var types=new Map(),emps=new Map(),GSL='Ticket Giám sát (không có kênh)',gsTot=0;
+  view.forEach(function(r){
+    var t=r.g==='gs'?GSL:kenhType(r.kenh);
+    if(r.g==='gs')gsTot+=r.n;else types.set(t,(types.get(t)||0)+r.n);
+    var key=r.nv.toLowerCase(),e=emps.get(key);if(!e){e={nv:r.nv,ph:r.ph,total:0,by:{}};emps.set(key,e);}
+    e.by[t]=(e.by[t]||0)+r.n;e.total+=r.n;
+  });
+  var order=Array.from(types.keys()).sort(function(a,b){return types.get(b)-types.get(a);}),top=+$('kTop').value,shown=order,rest=[];
+  if(top>0&&order.length>top){
+    shown=order.slice(0,top);rest=order.slice(top);
+    if(types.has('Kênh Chat')&&shown.indexOf('Kênh Chat')<0){rest.unshift(shown.pop());shown.push('Kênh Chat');rest=rest.filter(function(x){return x!=='Kênh Chat';});}
+  }
+  var cols=[['ph','Phòng','','c-id',null],['nv','Nhân sự','','c-id',null],['total','Tổng NSLĐ','num','c-total',null]];
+  shown.forEach(function(t,i){cols.push(['t'+i,t,'num','c-sum',t==='Kênh Chat'?'#12805c':KCOLORS[i%KCOLORS.length]]);});
+  if(rest.length)cols.push(['tx','Kênh khác<br>('+rest.length+' kênh)','num','c-sum','#667085']);
+  if(gsTot>0)cols.push(['tg','Ticket Giám sát<br>(không có kênh)','num','c-sum','#0e7490']);
+  KENH_COLS={};shown.forEach(function(t,i){KENH_COLS['t'+i]={label:t,types:[t]};});
+  if(rest.length)KENH_COLS.tx={label:'Kênh khác ('+rest.length+' kênh)',types:rest.slice()};
+  if(gsTot>0)KENH_COLS.tg={label:GSL,gs:true};
+  var q=$('empSearch').value.trim().toLowerCase(),data=Array.from(emps.values()).map(function(e){
+    var o={nv:e.nv,ph:e.ph,total:e.total};shown.forEach(function(t,i){o['t'+i]=e.by[t]||0;});
+    if(rest.length){var s=0;rest.forEach(function(t){s+=e.by[t]||0;});o.tx=s;}
+    if(gsTot>0)o.tg=e.by[GSL]||0;return o;});
+  if(q)data=data.filter(function(e){return e.nv.toLowerCase().indexOf(q)>-1;});
+  if(!cols.some(function(c){return c[0]===kSort.k;}))kSort={k:'total',d:-1};
+  sortBy(data,kSort.k,kSort.d);
+  var mx=data.reduce(function(a,e){return Math.max(a,e.total);},1),sums={};cols.forEach(function(c){sums[c[0]]=0;});
+  data.forEach(function(e){cols.forEach(function(c){if(c[0]!=='ph'&&c[0]!=='nv')sums[c[0]]+=e[c[0]];});});
+  $('kenhHint').textContent=hasData()?('('+fnum(data.length)+' nhân sự • '+fnum(order.length)+' loại kênh • Ticket Giám sát không có kênh tiếp nhận nên tách thành cột riêng; tổng khớp bảng NSLĐ theo nhân sự; bấm vào một con số để xem công thức, dữ liệu mẫu và tải về)'):'';
+  function tint(c){return c.length===7?c+'1f':c;}
+  $('kenhTable').tHead.innerHTML='<tr><th class="num" style="cursor:default">#</th>'+cols.map(function(c){
+    var st=c[4]?' style="background:'+c[4]+'!important;color:'+(c[4]==='#d9a400'?'#1c2433':'#fff')+'!important"':'';
+    return '<th class="'+c[2]+' '+c[3]+'" data-k="'+c[0]+'"'+st+'>'+c[1]+(kSort.k===c[0]?(kSort.d>0?' ▲':' ▼'):'')+'</th>';}).join('')+'</tr>';
+  $('kenhTable').tBodies[0].innerHTML=data.length?data.map(function(e,i){
+    return '<tr><td class="num">'+(i+1)+'</td>'+cols.map(function(c){
+      var k=c[0],v;
+      if(k==='ph')v=esc(e.ph);
+      else if(k==='nv')v='<span class="link" data-nv="'+esc(e.nv)+'">'+esc(e.nv)+'</span>';
+      else if(k==='total')v=fnum(e.total)+'<div class="bar"><i style="width:'+(e.total/mx*100)+'%"></i></div>';
+      else v=fnum(e[k]);
+      var st=c[4]?' style="background:'+tint(c[4])+'"':'';
+      var isId2=(k==='ph'||k==='nv');
+      return '<td class="'+c[2]+' '+c[3]+(isId2?'':' drill')+'"'+(isId2?'':' data-dn="'+esc(e.nv)+'" data-dk="'+k+'"')+st+'>'+v+'</td>';
+    }).join('')+'</tr>';
+  }).join('')+'<tr class="totrow"><td></td><td></td><td>Tổng cộng</td>'+cols.slice(2).map(function(c){return '<td class="num drill" data-dn="" data-dk="'+c[0]+'">'+fnum(sums[c[0]])+'</td>';}).join('')+'</tr>':'<tr><td colspan="'+(cols.length+1)+'" class="empty">Chưa có dữ liệu</td></tr>';
+  Array.prototype.forEach.call($('kenhTable').tHead.querySelectorAll('th[data-k]'),function(th){
+    th.onclick=function(){var k=th.getAttribute('data-k');if(kSort.k===k)kSort.d*=-1;else{kSort.k=k;kSort.d=(k==='nv'||k==='ph'?1:-1);}renderKenh();};});
+}
+function initFilters(){
+  function fill(id,vals,all){$(id).innerHTML='<option value="">'+all+'</option>'+vals.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');}
+  function uniq(k){return Array.from(new Set(ALL.map(function(r){return r[k];}).filter(Boolean))).sort();}
+  $('fGrp').innerHTML='<option value="">Tất cả nhóm</option>'+activeGroups().map(function(g){return '<option value="'+g+'">'+GRP[g]+'</option>';}).join('');
+  fill('fRole',uniq('role'),'Tất cả loại NSLĐ');fill('fMod',uniq('mod'),'Tất cả Module');fill('fYc',uniq('yc'),'Tất cả Loại YC');
+  $('fNv').value='';$('fSr').value='';
+  var hcK=Object.keys(STAFF_HC||{}),phs=Array.from(new Set(ALL.map(function(r){return r.ph;}))).filter(function(p){return p===PH_OTHER||!hcK.length||STAFF_HC[p]!==undefined;}).sort(function(a,b){if(a===PH_OTHER)return 1;if(b===PH_OTHER)return -1;return a.localeCompare(b,'vi');});
+  $('fPh').innerHTML='<option value="">Tất cả phòng</option>'+phs.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
+  $('fEmp').value='';refreshEmpList();
+}
+function renderDet(){
+  if(!hasData()){$('detTable').tHead.innerHTML='';$('detTable').tBodies[0].innerHTML='<tr><td class="empty">Chưa có dữ liệu</td></tr>';$('detCount').textContent='';$('pInfo').textContent='';return;}
+  var g=$('fGrp').value,nv=$('fNv').value.trim().toLowerCase(),role=$('fRole').value,mod=$('fMod').value,yc=$('fYc').value,sr=$('fSr').value.trim().toLowerCase();
+  detFiltered=view.filter(function(r){
+    return (!g||r.g===g)&&(!nv||r.nv.toLowerCase().indexOf(nv)>-1)&&(!role||r.role===role)&&(!mod||r.mod===mod)&&(!yc||r.yc===yc)&&(!sr||r.sr.toLowerCase().indexOf(sr)>-1||r.tk.toLowerCase().indexOf(sr)>-1);});
+  if(detSort.k)sortBy(detFiltered,detSort.k,detSort.d);
+  var pages=Math.max(1,Math.ceil(detFiltered.length/PAGE));if(page>=pages)page=pages-1;
+  var cols=[['g','Nhóm'],['sr','Mã SR'],['tk','Mã ticket'],['nv','Nhân sự'],['ph','Phòng'],['role','Loại NSLĐ'],['basis','Căn cứ'],['kq','Kết quả hỗ trợ'],['mod','Module'],['yc','Loại YC'],['kenh','Kênh'],['created','Ngày tạo SR / ticket'],['upd','Ngày cập nhật / thực hiện'],['hs','Hệ số'],['n','Số NSLĐ']];
+  $('detTable').tHead.innerHTML='<tr><th class="num" style="cursor:default">STT</th>'+cols.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(detSort.k===c[0]?(detSort.d>0?' ▲':' ▼'):'')+'</th>';}).join('')+'</tr>';
+  var start=page*PAGE,slice=detFiltered.slice(start,start+PAGE);
+  $('detTable').tBodies[0].innerHTML=slice.length?slice.map(function(r,i){
+    return '<tr><td class="num">'+(start+i+1)+'</td><td>'+GRP[r.g]+'</td><td>'+esc(r.sr)+'</td><td>'+esc(r.tk)+'</td><td>'+esc(r.nv)+'</td><td>'+esc(r.ph)+'</td><td><span class="tag '+tagCls(r.role)+'">'+esc(r.role)+'</span></td><td>'+esc(r.basis)+'</td><td>'+esc(r.kq)+'</td><td>'+esc(r.mod)+'</td><td>'+esc(r.yc)+'</td><td>'+esc(r.kenh)+'</td><td>'+fmt(r.created)+'</td><td>'+fmt(r.upd)+'</td><td class="num">'+(r.hs>1?'<b>×'+r.hs+'</b>':'1')+'</td><td class="num">'+fnum(r.n)+'</td></tr>';
+  }).join(''):'<tr><td colspan="16" class="empty">Không có dòng phù hợp</td></tr>';
+  var tot=detFiltered.reduce(function(a,r){return a+r.n;},0);
+  $('detCount').textContent=fnum(detFiltered.length)+' dòng • '+fnum(tot)+' NSLĐ';
+  $('pInfo').textContent='Trang '+(page+1)+' / '+pages;
+  $('pPrev').disabled=page<=0;$('pNext').disabled=page>=pages-1;
+  Array.prototype.forEach.call($('detTable').tHead.querySelectorAll('th[data-k]'),function(th){
+    th.onclick=function(){var k=th.getAttribute('data-k');if(detSort.k===k)detSort.d*=-1;else{detSort.k=k;detSort.d=1;}page=0;renderDet();};});
+}
+
+/* ---------- snapshot (lưu / mở lại không cần import) ---------- */
+function pack(){
+  var dict=[],map=new Map();
+  function di(s){s=s||'';var i=map.get(s);if(i==null){i=dict.length;dict.push(s);map.set(s,i);}return i;}
+  var rows=ALL.map(function(r){return [ORDER.indexOf(r.g),r.sr,r.tk,di(r.nv),di(r.role),di(r.basis),di(r.mod),di(r.yc),di(r.kenh),r.created,r.upd,r.n1||r.n,di(r.kq),r.pf||0,r.pt||0,di(r.pm||''),r.h1?1:0];});
+  return {meta:META,cw:CW,hs:{txt:HS_TXT,kenh:HS_KENH_TXT,gs:GS_HS,prefix:GS_HS_PREFIX,on:HS_ON},kmap:KMAP_TXT,giuc:GIUC,staffHc:STAFF_HC,staff:STAFF,staffMeta:STAFF_META,exc:EXC,dict:dict,rows:rows,unmap:UNMAP,seen:EXC_SEEN,hasRaw:false,ct:CT,manvTxt:MANV_TXT,lead:LEAD};
+}
+function unpack(p){
+  var d=p.dict;if(p.cw)CW=p.cw;if(p.hs){HS_TXT=p.hs.txt;GS_HS=p.hs.gs;GS_HS_PREFIX=p.hs.prefix;HS_ON=!!p.hs.on;if(p.hs.kenh)HS_KENH_TXT=p.hs.kenh;}if(p.kmap){KMAP_TXT=p.kmap;KMAP=parseKmap(KMAP_TXT);}GIUC=p.giuc||null;if(p.staffHc)STAFF_HC=p.staffHc;if(p.staff){STAFF=p.staff;STAFF_META=p.staffMeta||STAFF_META;}META=p.meta||{};if(p.ct)CT=p.ct;if(p.lead)LEAD=p.lead;if(p.manvTxt){MANV_TXT=p.manvTxt;parseManv();}EXC=p.exc||EXC;UNMAP=p.unmap||{};EXC_SEEN=p.seen||{};RES={};
+  p.rows.forEach(function(a){
+    var g=ORDER[a[0]];(RES[g]=RES[g]||[]).push({g:g,sr:a[1],tk:a[2],nv:d[a[3]],role:d[a[4]],basis:d[a[5]],mod:d[a[6]],yc:d[a[7]],kenh:d[a[8]],created:a[9],upd:a[10],n:a[11],n1:a[11],kq:d[a[12]],pf:a[13]||undefined,pt:a[14]||undefined,pm:(a[15]!==undefined&&d[a[15]])||undefined,h1:a[16]||undefined});
+  });
+  Object.keys(META).forEach(function(g){if(!RES[g])RES[g]=[];});
+  rebuildAll();
+}
+async function gzipB64(str){
+  var cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();
+  var u=new Uint8Array(await new Response(cs.readable).arrayBuffer()),s='',CH=0x8000;
+  for(var i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));
+  return btoa(s);
+}
+async function gunzipB64(b){
+  var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  var ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(u);w.close();
+  return await new Response(ds.readable).text();
+}
+async function buildHtml(){
+  var snap=$('snapshot'),oldT=snap.textContent,oldE=snap.getAttribute('data-enc');
+  var json=JSON.stringify(pack());
+  if(typeof CompressionStream!=='undefined'){snap.textContent=await gzipB64(json);snap.setAttribute('data-enc','gz');}
+  else{snap.textContent=json.replace(/</g,'\\u003c');snap.setAttribute('data-enc','');}
+  var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  snap.textContent=oldT;snap.setAttribute('data-enc',oldE||'');
+  return html;
+}
+function outName(ext){var d=new Date();return 'BaoCao_NSLD_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+'.'+ext;}
+var LAST_DL=null;
+function dlOnce(blob,name){
+  if(navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,name);return;}
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove();},1000);
+  setTimeout(function(){URL.revokeObjectURL(url);},180000);
+}
+function download(blob,name){
+  LAST_DL={blob:blob,name:name};
+  try{dlOnce(blob,name);}
+  catch(e){
+    try{var fr=new FileReader();fr.onload=function(){var w=window.open(fr.result,'_blank');if(!w)alert('Trình duyệt đang chặn tải file. Hãy cho phép tải xuống / cửa sổ bật lên cho trang này rồi bấm lại.');};fr.readAsDataURL(blob);}
+    catch(e2){alert('Không tải được file: '+e2.message);}
+  }
+}
+function dlAgainHtml(){return ' <a href="#" class="link" onclick="if(LAST_DL){dlOnce(LAST_DL.blob,LAST_DL.name);}return false;">Chưa thấy file? Bấm đây để tải lại</a> <span style="color:#98a2b3">(file nằm trong thư mục Tải xuống của trình duyệt)</span>';}
+function needData(){if(!hasData()){alert('Anh import file dữ liệu trước nhé.');return false;}return true;}
+
+$('btnSave').onclick=async function(){
+  if(!needData())return;setMsg('Đang đóng gói báo cáo…');await sleep(30);
+  var html=await buildHtml();
+  download(new Blob([html],{type:'text/html;charset=utf-8'}),outName('html'));
+  $('msg').innerHTML='Đã lưu file HTML ('+(html.length/1048576).toFixed(1)+' MB, kèm dữ liệu – mở lại không cần import).'+dlAgainHtml();
+};
+$('btnExcel').onclick=function(){
+  if(!needData())return;
+  if(typeof XLSX==='undefined'){alert('Thiếu thư viện Excel (cần internet).');return;}
+  setMsg('Đang tạo file Excel…');
+  setTimeout(function(){
+    var gs=activeGroups(),emp=empAgg();sortBy(emp,'total',-1);
+    var wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(emp.map(function(e){var o={};empCols().forEach(function(c){o[c[1].replace(/<br>/g,' – ')]=(c[0]==='nv'?e.nv:(c[0]==='ph'?e.ph:e[c[0]]));});return o;})),'NSLĐ nhân sự');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(view.map(function(r){var o={'Nhóm':GRP[r.g],'Mã SR':r.sr,'Mã ticket':r.tk,'Nhân sự':r.nv,'Phòng':r.ph,'Loại NSLĐ':r.role,'Căn cứ':r.basis,'Kết quả hỗ trợ':r.kq,'Module':r.mod,'Loại YC':r.yc,'Kênh':r.kenh,'Ngày phát sinh':fmt(r.created),'Ngày cập nhật/thực hiện':fmt(r.upd),'Hệ số':r.hs};o['Số NSLĐ'+(HS_ON?' (đã nhân hệ số)':'')]=r.n;return o;})),'Chi tiết');
+    XLSX.writeFile(wb,outName('xlsx'));setMsg('Đã xuất Excel.');
+  },40);
+};
+$('btnSend').onclick=function(){var b=$('sendbox');b.style.display=b.style.display==='block'?'none':'block';};
+$('btnSendGo').onclick=async function(){
+  if(!needData())return;setMsg('Đang đóng gói báo cáo…');
+  var name=outName('html'),html=await buildHtml(),blob=new Blob([html],{type:'text/html'}),file=new File([blob],name,{type:'text/html'});
+  var subj=$('mailSubj').value||'Báo cáo NSLĐ tổng hợp SOC',to=$('mailTo').value.trim();
+  var body='Kính gửi,\n\nEm gửi báo cáo năng suất lao động (NSLĐ) tổng hợp SOC.\nMở file HTML đính kèm bằng trình duyệt để xem chi tiết.\n\nTrân trọng.';
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:subj,text:body}).catch(function(){});setMsg('');}
+  else{download(blob,name);setTimeout(function(){location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body+'\n\n(Đính kèm file '+name+' vừa tải về.)');},400);setMsg('Đã tải file '+name+' – hãy đính kèm vào email vừa mở.');}
+};
+
+/* ---------- sự kiện ---------- */
+$('btnImport').onclick=function(){$('file').click();};
+$('file').onchange=function(e){var fs=Array.prototype.slice.call(e.target.files);e.target.value='';if(fs.length)handleFiles(fs);};
+$('dFrom').onchange=$('dTo').onchange=function(){renderAll();};
+$('fPh').onchange=function(){
+  var q=$('fEmp').value.trim().toLowerCase(),ph=$('fPh').value;
+  if(ph&&q&&ALLNAMES.has(q)){var mine=ALL.filter(function(r){return r.nv.toLowerCase()===q;})[0];if(mine&&mine.ph!==ph)$('fEmp').value='';}
+  refreshEmpList();renderAll();
+};
+var empTimer=null;
+$('fEmp').oninput=$('fEmp').onchange=function(){clearTimeout(empTimer);empTimer=setTimeout(renderAll,250);};
+Array.prototype.forEach.call($('quick').querySelectorAll('button'),function(bt){bt.onclick=function(){setQuick(bt.getAttribute('data-q'));};});
+$('empSearch').oninput=function(){renderEmp();renderKenh();};
+$('kTop').onchange=function(){renderKenh();};
+function loadHsText(){$('hsText').value=HS_TXT;$('hsKenhText').value=HS_KENH_TXT;$('gsHs').value=String(GS_HS);$('gsHsPrefix').value=GS_HS_PREFIX;$('fHs').value=HS_ON?'1':'0';}
+$('fHs').onchange=function(){HS_ON=$('fHs').value==='1';applyHs();renderAll();};
+$('hsApply').onclick=function(){HS_TXT=$('hsText').value;HS_KENH_TXT=$('hsKenhText').value;reloadHs();var g=parseFloat($('gsHs').value.replace(',','.'));GS_HS=isNaN(g)?1:g;GS_HS_PREFIX=$('gsHsPrefix').value.trim();applyHs();renderAll();setMsg('Đã áp dụng hệ số năng suất.');};
+$('hsReset').onclick=function(){HS_TXT=HS_DEFAULT;HS_KENH_TXT=HS_KENH_DEFAULT;GS_HS=2;GS_HS_PREFIX='HT';reloadHs();loadHsText();applyHs();renderAll();};
+$('kmapApply').onclick=function(){KMAP_TXT=$('kmapText').value;KMAP=parseKmap(KMAP_TXT);applyHs();renderAll();setMsg('Đã áp dụng nhóm kênh tiếp nhận.');};
+$('kmapReset').onclick=function(){KMAP_TXT=KMAP_DEFAULT;loadKmapText();applyHs();renderAll();};
+['fGrp','fNv','fRole','fMod','fYc','fSr'].forEach(function(id){$(id).oninput=$(id).onchange=function(){page=0;renderDet();};});
+$('fReset').onclick=function(){['fGrp','fNv','fRole','fMod','fYc','fSr'].forEach(function(id){$(id).value='';});page=0;renderDet();};
+$('pPrev').onclick=function(){if(page>0){page--;renderDet();}};
+$('pNext').onclick=function(){page++;renderDet();};
+function loadExcText(){$('excText').value=EXC.join('\n');}
+$('excApply').onclick=async function(){
+  EXC=$('excText').value.split(/\n/).map(function(s){return s.trim().toLowerCase();}).filter(Boolean);
+  var fl=Object.keys(FILES).map(function(k){return FILES[k];});
+  if(fl.length){setMsg('Đang đọc lại file để tính lại…');await sleep(30);await handleFiles(fl);}
+  else setMsg('Báo cáo mở từ bản đã lưu không còn dữ liệu gốc – hãy import lại file để áp dụng danh sách mới.');
+};
+$('excReset').onclick=function(){EXC=EXC_DEFAULT.slice();loadExcText();};
+
+/* ---------- mở lại bản đã lưu ---------- */
+/* ---------- bấm vào số / nhân sự: công thức, dữ liệu mẫu, tải về ---------- */
+var FORM={
+  total:'Tổng NSLĐ = tổng NSLĐ của các nhóm (SR Non HTKT + SR Non SHĐ + SR HTKT + Ticket Giục tiến độ + Ticket Phản ánh + Ticket Giám sát). Mỗi dòng trong bảng dữ liệu bên dưới là một NSLĐ.',
+  nonhtkt:'Xét Ticket có Loại ticket «Màn hình trung gian» khi Loại yêu cầu khác TechnicalSupport (SR TechnicalSupport nằm ngoài phạm vi). Mỗi nhân sự tối đa 1 NSLĐ trên một SR. Người tạo = người cập nhật: 1 «Hoàn tất tại SOC». Người tạo khác người cập nhật: người tạo «Chuyển tiếp», người cập nhật «Hoàn tất tại SOC». SR không có Ticket phù hợp: người tạo SR vẫn được 1 «Chuyển tiếp». Slg Thành công = «Hoàn tất tại SOC», Slg Chuyển tiếp = «Chuyển tiếp». Loại YC lấy theo bảng map; riêng ChangeCustomerInformation + Loại SR «Chuyển chủ sở hữu» → «Thay đổi TTKH – CSH» và Question + Loại SR «Cước phí» → «Thắc mắc Cước» (hệ số riêng khi hỗ trợ thành công; tại Kênh Chat chỉ nhân hệ số Kênh Chat).',
+  nonshd:'Người tạo SR Non SHĐ được tính 1 NSLĐ cho mỗi mã SR (SR trùng mã chỉ tính 1 lần). Tài khoản không phải nhân sự bị loại.',
+  htkt:'Xét SR có Ticket OnlineTechnicalSupportHandling; NSLĐ tính cho Người xử lý SO (mỗi người tối đa 1 NSLĐ/SR), SR không có người xử lý hợp lệ thì tính cho người tạo SR. Thành công = «Đã xử lý hoàn tất». Chuyển tiếp = «Xử lý không thành công, chuyển TINPNC/CCO», «Đang xử lý», để trống, «KH không cần hỗ trợ». Nếu kết quả cuối của SR là «Đã xử lý hoàn tất» thì các lần trước là «Đã xử lý đang theo dõi» cũng tính Thành công; nếu kết quả cuối là «Xử lý không thành công…» thì các lần trước cũng tính Chuyển tiếp.',
+  gtd:'Mỗi lượt giục của Người thực hiện tính 1 NSLĐ (cùng một người giục 2 lần trên một ticket = 2 NSLĐ). Lượt giục của tài khoản không phải nhân sự (IVR, HiFPT, Daisy Nextgen…) không tính.',
+  pa:'Mỗi dòng (mỗi lần push) tính 1 NSLĐ cho Người tạo ticket Phản ánh (cùng một người xuất hiện 2 lần trên một ticket = 2 NSLĐ).',
+  gs:'NSLĐ = cột «Số lượng HT» (Hoàn tất) của từng nhân sự trong file Giám sát theo Team. Đây là số liệu lũy kế theo tháng, không có phân bố theo ngày; thời gian của số liệu lấy theo tên file (ví dụ «Ticket giám sát_T11.26» = tháng 11/2026).'
+};
+function plain(s){return String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|tr|h3)>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();}
+function drSum(a,f){var s=0;a.forEach(function(r){s+=r[f||'n'];});return s;}
+function drPct(a,b){return b?(a/b*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–';}
+function drFilters(){
+  var f=$('dFrom').value,t=$('dTo').value,ph=$('fPh').value,em=$('fEmp').value.trim();
+  function dm(x){return x.split('-').reverse().join('/');}
+  return 'Ngày: <b>'+((f||t)?((f?dm(f):'…')+' → '+(t?dm(t):'…')):'tất cả')+'</b> • Phòng: <b>'+esc(ph||'tất cả')+'</b> • Nhân viên (bộ lọc chung): <b>'+esc(em||'tất cả')+'</b> • Chế độ: <b>'+(HS_ON?'NSLĐ đã nhân hệ số':'NSLĐ không nhân hệ số')+'</b>';
+}
+function drKenhNames(label){var out=[];String(KMAP_TXT||'').split(/\n/).forEach(function(l){var i=l.indexOf('=');if(i>0&&l.slice(i+1).trim()===label)out.push(l.slice(0,i).trim());});return out;}
+function drHs(rows){
+  if(!rows.length)return '';
+  var m={},tb=0,tw=0;
+  rows.forEach(function(r){var x=r.hs||1,e=m[x]=m[x]||{c:0,b:0,w:0};e.c++;e.b+=r.n1;e.w+=r.n1*x;tb+=r.n1;tw+=r.n1*x;});
+  var ks=Object.keys(m).map(Number).sort(function(a,b){return a-b;});
+  var t='<table><thead><tr><th>Hệ số</th><th style="text-align:right">Số dòng</th><th style="text-align:right">NSLĐ gốc</th><th style="text-align:right">NSLĐ đã nhân hệ số</th></tr></thead><tbody>'+ks.map(function(x){return '<tr><td>×'+x+'</td><td style="text-align:right">'+fnum(m[x].c)+'</td><td style="text-align:right">'+fnum(m[x].b)+'</td><td style="text-align:right">'+fnum(m[x].w)+'</td></tr>';}).join('')+'<tr><td><b>Tổng</b></td><td style="text-align:right"><b>'+fnum(rows.length)+'</b></td><td style="text-align:right"><b>'+fnum(tb)+'</b></td><td style="text-align:right"><b>'+fnum(tw)+'</b></td></tr></tbody></table>';
+  return (HS_ON?'Đang xem <b>NSLĐ đã nhân hệ số</b>: giá trị hiển thị = Σ (NSLĐ gốc × hệ số) = <b>'+fnum(tw)+'</b>.':'Đang xem <b>NSLĐ không nhân hệ số</b>: giá trị hiển thị = NSLĐ gốc = <b>'+fnum(tb)+'</b>. Nếu chọn «NSLĐ đã nhân hệ số» giá trị sẽ là <b>'+fnum(tw)+'</b>.')+t+'<div class="hint">Hệ số theo Loại YC / Loại kênh / phòng cấu hình ở phần «Hệ số năng suất».</div>';
+}
+function drBuild(s){
+  var nvq=s.nv?s.nv.toLowerCase():'',rows=nvq?view.filter(function(r){return r.nv.toLowerCase()===nvq;}):view.slice();
+  var disp=s.nv?(rows[0]?rows[0].nv:s.nv):'';
+  var who=s.nv?('<b>'+esc(disp)+'</b>'):'<b>toàn bộ nhân sự</b> trong bộ lọc';
+  var o={title:'',value:'',note:'',formula:'',calc:'',rows:[],tag:null,nv:disp,showHs:true},k=s.k,m,g;
+  function isTc(r){return scClass(r)==='tc';}
+  function G(x){return rows.filter(function(r){return r.g===x;});}
+  function line(a,b,c,d){return a+' = '+b+(c?' = <b>'+c+'</b>':'');}
+  if(k==='total'){
+    o.title=(s.nv?disp+' – ':'')+'Tổng NSLĐ';o.rows=rows;o.value=fnum(drSum(rows));o.formula=FORM.total;
+    var parts=ORDER.map(function(x){var a=G(x);return a.length?GRP[x]+' <b>'+fnum(drSum(a))+'</b>':null;}).filter(Boolean);
+    o.calc='Tổng NSLĐ '+who+' = '+parts.join(' + ')+' = <b>'+o.value+'</b>';
+  }else if(GRP[k]&&k!=='total'){
+    var a0=G(k);o.title=(s.nv?disp+' – ':'')+GRP[k];o.rows=a0;o.value=fnum(drSum(a0));o.formula=FORM[k];
+    if(k==='nonhtkt'||k==='htkt'){var tc=a0.filter(isTc),ct=a0.filter(function(r){return !isTc(r);});o.calc=GRP[k]+' '+who+' = Slg Thành công <b>'+fnum(drSum(tc))+'</b> + Slg Chuyển tiếp <b>'+fnum(drSum(ct))+'</b> = <b>'+o.value+'</b>';}
+    else o.calc=GRP[k]+' '+who+' = Σ số NSLĐ của '+fnum(a0.length)+' dòng bên dưới = <b>'+o.value+'</b>';
+  }else if(m=/^(nonhtkt|htkt)_(tc|ct)$/.exec(k)){
+    g=m[1];var a1=G(g).filter(function(r){return (m[2]==='tc')===isTc(r);});o.rows=a1;o.value=fnum(drSum(a1));
+    o.title=(s.nv?disp+' – ':'')+GRP[g]+' · Slg '+(m[2]==='tc'?'Thành công':'Chuyển tiếp');o.formula=FORM[g];
+    o.calc='Slg '+(m[2]==='tc'?'Thành công':'Chuyển tiếp')+' '+GRP[g]+' '+who+' = Σ số NSLĐ có Loại NSLĐ là «'+(m[2]==='tc'?(g==='nonhtkt'?'Hoàn tất tại SOC':'Thành công'):'Chuyển tiếp')+'» ('+fnum(a1.length)+' dòng) = <b>'+o.value+'</b>';
+  }else if(m=/^(nonhtkt|htkt)_pct$/.exec(k)){
+    g=m[1];var a2=G(g),num=a2.filter(isTc),n1=drSum(num,'n1'),d1=drSum(a2,'n1');
+    o.rows=a2;o.value=drPct(n1,d1);o.title=(s.nv?disp+' – ':'')+GRP[g]+' · % thành công';o.showHs=false;
+    o.formula='% thành công = Slg Thành công ÷ Tổng '+GRP[g]+' (Thành công + Chuyển tiếp). Tính theo số lượng gốc, không nhân hệ số.<br>'+FORM[g];
+    o.calc='% thành công '+GRP[g]+' '+who+' = '+fnum(n1)+' ÷ '+fnum(d1)+' = <b>'+o.value+'</b>';
+    o.tag=function(r){return isTc(r)?'Tử số + mẫu số (Thành công)':'Mẫu số (Chuyển tiếp)';};
+  }else if(k==='kpi3'){
+    var a3=rows.filter(function(r){return r.g==='nonhtkt'||r.g==='htkt'||r.g==='nonshd';});
+    function sel(x,tcOnly){return a3.filter(function(r){return r.g===x&&(!tcOnly||isTc(r));});}
+    var A=drSum(sel('nonhtkt',true),'n1'),B=drSum(sel('htkt',true),'n1'),C=drSum(sel('nonshd'),'n1'),D=drSum(sel('nonhtkt'),'n1'),E=drSum(sel('htkt'),'n1');
+    o.rows=a3;o.value=drPct(A+B+C,D+E+C);o.title=(s.nv?disp+' – ':'')+'KPI 3 (%)';o.showHs=false;
+    o.formula='KPI 3 = (SR Non HTKT Thành công + SR HTKT Thành công + SR Non SHĐ) ÷ (SR Non HTKT Tổng + SR HTKT Tổng + SR Non SHĐ). SR Non SHĐ được coi là thành công (có ở cả tử số và mẫu số). Tính theo số lượng gốc, không nhân hệ số. Hiển thị theo heatmap: từ 60% trở lên là xanh đậm (đạt).';
+    o.calc='KPI 3 '+who+' = ('+fnum(A)+' + '+fnum(B)+' + '+fnum(C)+') ÷ ('+fnum(D)+' + '+fnum(E)+' + '+fnum(C)+') = '+fnum(A+B+C)+' ÷ '+fnum(D+E+C)+' = <b>'+o.value+'</b>';
+    o.tag=function(r){return (r.g==='nonshd'||isTc(r))?'Tử số + mẫu số':'Mẫu số';};
+  }else if(k==='kenh'){
+    var info=KENH_COLS[s.kc]||{label:s.kc,types:[]},a4=info.gs?rows.filter(function(r){return r.g==='gs';}):rows.filter(function(r){return r.g!=='gs'&&info.types.indexOf(kenhType(r.kenh))>-1;});
+    o.rows=a4;o.value=fnum(drSum(a4));o.title=(s.nv?disp+' – ':'')+'Loại kênh: '+info.label;
+    var cnt={};a4.forEach(function(r){var kk=info.gs?'Ticket Giám sát':(NORM(r.kenh)||'(trống)');cnt[kk]=(cnt[kk]||0)+r.n;});
+    var ck=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];});
+    o.formula=info.gs?('Ticket Giám sát không có Kênh tiếp nhận nên được tách thành cột riêng. '+FORM.gs):'NSLĐ thuộc Loại kênh «'+esc(info.label)+'» = tổng NSLĐ của các dòng có Kênh tiếp nhận thuộc loại này. '+(info.types.length===1&&drKenhNames(info.types[0]).length?'Loại kênh «'+esc(info.types[0])+'» gom từ các kênh: '+drKenhNames(info.types[0]).map(esc).join(', ')+'.':(info.types.length>1?'Cột «Kênh khác» gộp '+info.types.length+' loại kênh còn lại ngoài các cột hiển thị.':'Kênh không có trong danh sách nhóm giữ nguyên tên kênh.'))+' Nhóm kênh chỉnh được ở phần «Nhóm kênh tiếp nhận».';
+    o.calc='NSLĐ '+who+' thuộc «'+esc(info.label)+'» = '+(ck.slice(0,12).map(function(x){return esc(x)+' <b>'+fnum(cnt[x])+'</b>';}).join(' + ')||'0')+(ck.length>12?' + … ('+(ck.length-12)+' kênh khác)':'')+' = <b>'+o.value+'</b>';
+  }else if(k==='day'){
+    var t0=s.day,a5=rows.filter(function(r){return r.dt>=t0&&r.dt<t0+86400000&&(!s.g||r.g===s.g);}),dd=new Date(t0);
+    o.rows=a5;o.value=fnum(drSum(a5));o.title='NSLĐ ngày '+pad(dd.getDate())+'/'+pad(dd.getMonth()+1)+'/'+dd.getFullYear()+(s.g?' · '+GRP[s.g]:'');
+    o.formula='NSLĐ theo ngày = tổng NSLĐ có ngày nhân sự cập nhật / thực hiện (hoặc ngày tạo SR / ticket nếu không có) rơi vào ngày đó.'+(s.g?'<br>'+FORM[s.g]:'');
+    var bg={};a5.forEach(function(r){bg[r.g]=(bg[r.g]||0)+r.n;});
+    o.calc='NSLĐ ngày '+pad(dd.getDate())+'/'+pad(dd.getMonth()+1)+' = '+(ORDER.filter(function(x){return bg[x];}).map(function(x){return GRP[x]+' <b>'+fnum(bg[x])+'</b>';}).join(' + ')||'0')+' = <b>'+o.value+'</b>';
+  }else if(k==='emp'){
+    o.title='Chỉ số công việc – '+disp;o.rows=rows;o.value=fnum(drSum(rows));
+    var tr=[];function row3(l,v,f){tr.push('<tr><td>'+l+'</td><td style="text-align:right"><b>'+v+'</b></td><td>'+f+'</td></tr>');}
+    row3('Tổng NSLĐ',fnum(drSum(rows)),'Σ NSLĐ của các nhóm');
+    ORDER.forEach(function(x){var a=G(x);if(a.length)row3(GRP[x],fnum(drSum(a)),'Σ NSLĐ nhóm');});
+    ['nonhtkt','htkt'].forEach(function(x){var a=G(x);if(!a.length)return;var tc=a.filter(isTc);row3(GRP[x]+' · Slg Thành công',fnum(drSum(tc)),'Σ NSLĐ Thành công');row3(GRP[x]+' · % thành công',drPct(drSum(tc,'n1'),drSum(a,'n1')),'Thành công ÷ Tổng '+GRP[x]);});
+    var a3b=rows.filter(function(r){return r.g==='nonhtkt'||r.g==='htkt'||r.g==='nonshd';});
+    if(a3b.length){var A2=a3b.filter(function(r){return r.g!=='nonshd'&&isTc(r)}).reduce(function(z,r){return z+r.n1;},0),C2=a3b.filter(function(r){return r.g==='nonshd';}).reduce(function(z,r){return z+r.n1;},0),D2=a3b.reduce(function(z,r){return z+r.n1;},0);row3('KPI 3 (%)',drPct(A2+C2,D2),'(Non HTKT TC + HTKT TC + Non SHĐ) ÷ (Non HTKT + HTKT + Non SHĐ)');}
+    o.formula='Bảng tổng hợp các chỉ số của nhân sự và công thức từng chỉ số. Bấm vào từng con số trong bảng NSLĐ để xem chi tiết riêng cho chỉ số đó.<br>'+ORDER.filter(function(x){return G(x).length;}).map(function(x){return '<b>'+GRP[x]+':</b> '+FORM[x];}).join('<br>');
+    o.calc='<table><thead><tr><th>Chỉ số</th><th style="text-align:right">Giá trị</th><th>Cách tính</th></tr></thead><tbody>'+tr.join('')+'</tbody></table>';
+  }
+  o.sample=o.rows.slice(0,20);
+  return o;
+}
+function drCols(o){
+  var c=[['Nhóm',function(r){return GRP[r.g];}],['Mã SR',function(r){return r.sr;}],['Mã ticket',function(r){return r.tk;}],['Nhân sự',function(r){return r.nv;}],['Phòng',function(r){return r.ph;}],['Loại NSLĐ',function(r){return r.role;}],['Căn cứ',function(r){return r.basis;}],['Kết quả hỗ trợ',function(r){return r.kq;}],['Module',function(r){return r.mod;}],['Loại YC',function(r){return r.yc;}],['Kênh tiếp nhận',function(r){return r.kenh;}],['Loại kênh',function(r){return r.g==='gs'?'':kenhType(r.kenh);}],['Ngày tạo SR / ticket',function(r){return fmt(r.created);}],['Ngày cập nhật / thực hiện',function(r){return fmt(r.upd);}],['Hệ số',function(r){return r.hs;}],['Số NSLĐ gốc',function(r){return r.n1;}],['Số NSLĐ'+(HS_ON?' (đã nhân hệ số)':''),function(r){return r.n;}]];
+  if(o.tag)c.push(['Vai trò trong công thức',o.tag]);
+  return c;
+}
+var DR=null;
+function drillOpen(s){
+  if(!hasData())return;
+  var o=drBuild(s);DR=o;
+  $('drT').textContent=o.title;$('drV').innerHTML=o.value+'<small>'+fnum(o.rows.length)+' dòng dữ liệu</small>';
+  $('drF').innerHTML=o.formula;$('drC').innerHTML=o.calc;
+  var hsh=o.showHs?drHs(o.rows):'';$('drHsWrap').style.display=hsh?'block':'none';$('drH').innerHTML=hsh;
+  $('drFl').innerHTML=drFilters();
+  var cols=drCols(o),smp=o.sample;
+  $('drSh').textContent='Dữ liệu mẫu ('+fnum(smp.length)+' / '+fnum(o.rows.length)+' dòng) – tải về để xem đầy đủ';
+  $('drTbl').tHead.innerHTML='<tr>'+cols.map(function(c){return '<th>'+esc(c[0])+'</th>';}).join('')+'</tr>';
+  $('drTbl').tBodies[0].innerHTML=smp.length?smp.map(function(r){return '<tr>'+cols.map(function(c){var v=c[1](r);return '<td>'+esc(v==null?'':v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+cols.length+'" class="empty">Không có dòng dữ liệu</td></tr>';
+  $('drFilter').style.display=o.nv?'inline-block':'none';
+  $('drNote').textContent=o.rows.length>100000?'Dữ liệu lớn – tải CSV sẽ nhanh hơn Excel.':'';
+  $('drOv').style.display='flex';$('drOv').scrollTop=0;document.body.style.overflow='hidden';
+}
+function drillClose(){$('drOv').style.display='none';document.body.style.overflow='';}
+function csvEsc(v){v=v==null?'':String(v);return /[",\n\r;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function drSlug(){return (DR&&DR.title||'chi_tiet').replace(/[^\wÀ-ỹ]+/g,'_').slice(0,50);}
+$('drX').onclick=drillClose;
+$('drOv').addEventListener('mousedown',function(e){if(e.target===$('drOv'))drillClose();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('drOv').style.display==='flex')drillClose();});
+$('drCsv').onclick=function(){
+  if(!DR)return;var cols=drCols(DR),out=['\ufeff'+cols.map(function(c){return csvEsc(c[0]);}).join(',')];
+  DR.rows.forEach(function(r){out.push(cols.map(function(c){return csvEsc(c[1](r));}).join(','));});
+  download(new Blob([out.join('\r\n')],{type:'text/csv;charset=utf-8'}),'ChiTiet_'+drSlug()+'_'+outName('csv').replace(/^BaoCao_NSLD_/,''));
+};
+$('drXls').onclick=function(){
+  if(!DR)return;
+  if(typeof XLSX==='undefined'){alert('Thiếu thư viện Excel (cần internet). Anh dùng nút tải CSV nhé.');return;}
+  var cols=drCols(DR),wb=XLSX.utils.book_new(),n=new Date();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Chỉ số',DR.title],['Giá trị',plain(DR.value)],['Công thức',plain(DR.formula)],['Phép tính',plain(DR.calc)],['Hệ số năng suất',plain(DR.showHs?drHs(DR.rows):'Không áp dụng (tính theo số lượng gốc)')],['Bộ lọc đang áp dụng',plain(drFilters())],['Số dòng dữ liệu',DR.rows.length],['Xuất lúc',fmt(n.getTime())]]),'Công thức');
+  var aoa=[cols.map(function(c){return c[0];})];DR.rows.forEach(function(r){aoa.push(cols.map(function(c){return c[1](r);}));});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Dữ liệu');
+  XLSX.writeFile(wb,'ChiTiet_'+drSlug()+'_'+outName('xlsx').replace(/^BaoCao_NSLD_/,''));
+};
+$('drFilter').onclick=function(){if(!DR||!DR.nv)return;drillClose();$('fNv').value=DR.nv;page=0;renderDet();$('detTable').scrollIntoView({behavior:'smooth',block:'start'});};
+/* bắt sự kiện bấm */
+$('empTable').addEventListener('click',function(e){
+  var sp=e.target.closest('span.link[data-nv]');if(sp){drillOpen({nv:sp.getAttribute('data-nv'),k:'emp'});return;}
+  var td=e.target.closest('td.drill');if(td)drillOpen({nv:td.getAttribute('data-dn'),k:td.getAttribute('data-dk')});
+});
+$('kenhTable').addEventListener('click',function(e){
+  var sp=e.target.closest('span.link[data-nv]');if(sp){drillOpen({nv:sp.getAttribute('data-nv'),k:'emp'});return;}
+  var td=e.target.closest('td.drill');if(!td)return;
+  var nv=td.getAttribute('data-dn'),dk=td.getAttribute('data-dk');
+  if(dk==='total')drillOpen({nv:nv||null,k:'total'});else drillOpen({nv:nv||null,k:'kenh',kc:dk});
+});
+$('chips').addEventListener('click',function(e){var c=e.target.closest('.chip.drill');if(!c)return;var g=c.getAttribute('data-dg');drillOpen({k:g==='total'?'total':g});});
+$('profChips').addEventListener('click',function(e){var c=e.target.closest('.chip.drill');if(c)drillOpen({nv:c.getAttribute('data-dn'),k:c.getAttribute('data-dk')});});
+$('trendLegend').addEventListener('click',function(e){var c=e.target.closest('span.drill');if(c)drillOpen({k:c.getAttribute('data-dg')});});
+
+var CW={},_cvx=null,FONT='"Segoe UI",Roboto,Arial,sans-serif';
+function cvx(){if(_cvx===null){try{_cvx=document.createElement('canvas').getContext('2d')||false;}catch(e){_cvx=false;}}return _cvx;}
+function tw(s,weight,size){var c=cvx();if(c){c.font=weight+' '+size+'px '+FONT;return c.measureText(s).width;}return s.length*size*(weight>=700?0.62:0.57);}
+/* độ rộng tối thiểu để KHÔNG bị cắt chữ: dựa vào chữ dài nhất của từng cột (đo bằng canvas) */
+function measureMin(tbl,ths,keys){
+  var n=ths.length,mn=[],isText=[],body=tbl.tBodies[0].rows,rows=Array.prototype.slice.call(body,0,400),j;
+  if(body.length&&rows.indexOf(body[body.length-1])<0)rows.push(body[body.length-1]);
+  for(j=0;j<n;j++){
+    var th=ths[j],html=th.innerHTML.replace(/<span class="rsz"[^>]*><\/span>/g,'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,''),m=0;
+    html.split(/\s+/).filter(Boolean).forEach(function(w){m=Math.max(m,tw(w,700,12));});
+    mn.push(m+20);isText.push(!(th.classList.contains('num')||keys[j]==='hs'||keys[j]==='n'));
+  }
+  rows.forEach(function(r){
+    if(r.cells.length!==n)return;
+    var tot=r.classList.contains('totrow');
+    for(var k=0;k<n;k++){
+      var c=r.cells[k],s=(c.textContent||'').trim();if(!s)continue;
+      var cl=c.classList,wt=tot||cl.contains('c-total')||cl.contains('c-sum')||cl.contains('c-kpi')||cl.contains('heat')?800:(cl.contains('c-id')?600:400);
+      var m2=tw(s,wt,12.5)+18;if(m2>mn[k])mn[k]=m2;
+    }
+  });
+  return mn.map(function(w,k){return Math.ceil(Math.max(30,Math.min(w,isText[k]?260:140)));});
+}
+function applyWidths(tbl){
+  if(!tbl||!tbl.tHead||!tbl.tHead.rows.length)return;
+  var id=tbl.id,hr=tbl.tHead.rows[tbl.tHead.rows.length-1],ths=Array.prototype.slice.call(hr.cells),sv=CW[id]=CW[id]||{};
+  var old=tbl.querySelector('colgroup');if(old)old.remove();
+  Array.prototype.forEach.call(hr.querySelectorAll('.rsz'),function(x){x.remove();});
+  tbl.classList.add('cmp','rz');
+  var keys=ths.map(function(th,i){return th.getAttribute('data-k')||('c'+i);});
+  function total(a){return a.reduce(function(x,y){return x+y;},0);}
+  var auto=sv.__auto!==false,mn=measureMin(tbl,ths,keys),shown;
+  var box=tbl.parentElement,W=box?box.clientWidth-2:0;
+  if(auto){
+    shown=mn.slice();var sum=total(shown);
+    if(W>0&&sum>W){
+      /* quá rộng: thu hẹp các cột chữ (Nhân sự, Phòng, Căn cứ…) xuống mức sàn để vừa màn hình */
+      var floor=keys.map(function(k,j){return j===0?shown[j]:(ths[j].classList.contains('num')||k==='hs'||k==='n'?shown[j]:Math.min(shown[j],k==='ph'?52:96));});
+      var avail=0;shown.forEach(function(w,j){avail+=w-floor[j];});
+      var cut=sum-W,ratio=avail>0?Math.min(1,cut/avail):0;
+      shown=shown.map(function(w,j){return Math.floor(w-(w-floor[j])*ratio);});
+    }else if(W>0&&sum<W){
+      /* còn thừa chỗ: chia đều theo tỉ lệ để bảng cân đối, không để trống bên phải */
+      var f=1+(W-sum)/total(shown.slice(1));
+      shown=shown.map(function(w,j){return j===0?w:Math.floor(w*f);});
+    }
+  }else{
+    shown=keys.map(function(k,j){return sv[k]||mn[j];});
+  }
+  var cg=document.createElement('colgroup');
+  shown.forEach(function(w){var c=document.createElement('col');c.style.width=w+'px';cg.appendChild(c);});
+  tbl.insertBefore(cg,tbl.firstChild);
+  tbl.style.width=total(shown)+'px';
+  ths.forEach(function(th,i){
+    var hd=document.createElement('span');hd.className='rsz';hd.title='Kéo để đổi độ rộng cột, bấm đúp để về tự động cân đối';th.appendChild(hd);
+    hd.onclick=function(e){e.stopPropagation();};
+    hd.ondblclick=function(e){e.stopPropagation();CW[id]={};applyWidths(tbl);};
+    hd.onmousedown=function(e){
+      e.preventDefault();e.stopPropagation();
+      keys.forEach(function(k,j){sv[k]=Math.round(cg.children[j].getBoundingClientRect().width)||shown[j];});
+      sv.__auto=false;
+      var x0=e.clientX,w0=sv[keys[i]];hd.classList.add('on');
+      function mv(ev){var w=Math.max(36,Math.min(900,w0+ev.clientX-x0));sv[keys[i]]=w;cg.children[i].style.width=w+'px';tbl.style.width=total(keys.map(function(k){return sv[k];}))+'px';}
+      function up(){hd.classList.remove('on');document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);}
+      document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+    };
+  });
+}
+[['renderEmp','empTable'],['renderKenh','kenhTable'],['renderDet','detTable']].forEach(function(p){
+  var f=window[p[0]];window[p[0]]=function(){f.apply(this,arguments);applyWidths($(p[1]));};
+});
+var rzTimer=null;
+window.addEventListener('resize',function(){clearTimeout(rzTimer);rzTimer=setTimeout(function(){['empTable','kenhTable','detTable'].forEach(function(id){var t=$(id);if(t&&t.tBodies[0].rows.length)applyWidths(t);});},200);});
+/* ---------- Dòng Tổng của phòng (khi lọc theo từng phòng) ---------- */
+var LEAD={};
+function buildLead(rows){var m={};rows.forEach(function(r){if(/^(trưởng|phó)\s+phòng/i.test(NORM(r.cv))){[r.acc,r.acc2].forEach(function(a){a=NORM(a);if(a&&a!=='0')m[ctStem(a)]=1;});}});return m;}
+function isLead(nv){return !!LEAD[ctStem(nv)];}
+function empTotalRow(all,cols){
+  var ph=$('fPh').value;if(!ph||!all.length)return '';
+  var keys=cols.map(function(c){return c[0];}).filter(function(k){return k!=='ph'&&k!=='nv';}),AV={},sum={},avg={};
+  keys.forEach(function(k){if(k==='kpi3'||/_pct$/.test(k))AV[k]=1;else sum[k]=0;});
+  all.forEach(function(e){keys.forEach(function(k){if(!AV[k])sum[k]+=(e[k]||0);});});
+  var pool=all.filter(function(e){return !isLead(e.nv)&&e.total>0;});
+  function hasVal(e,k){if(k==='kpi3')return e.kpi3!=null;var g=k.replace(/_pct$/,'');return ((e[g+'_tc0']||0)+(e[g+'_ct0']||0))>0;}
+  Object.keys(AV).forEach(function(k){var v=pool.filter(function(e){return hasVal(e,k);}).map(function(e){return e[k];});avg[k]=v.length?Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10:null;});
+  var tip='Cột số lượng: cộng toàn phòng. Cột %: trung bình, không tính Trưởng/Phó phòng và nhân sự không có số liệu ('+fnum(pool.length)+' nhân sự được tính)';
+  return '<tr class="totrow"><td class="num"></td>'+cols.map(function(c){
+    var k=c[0],v,hs='';
+    if(k==='ph')v=esc(ph);
+    else if(k==='nv')v='Tổng ('+fnum(all.length)+' nhân sự)';
+    else if(AV[k]){v=pctCell(avg[k]);hs=heatStyle(avg[k]);}
+    else v=fnum(sum[k]);
+    return '<td class="'+c[2]+' '+c[3]+(hs?' heat':'')+'"'+(hs?' style="'+hs+'"':'')+' title="'+esc(tip)+'">'+v+'</td>';
+  }).join('')+'</tr>';
+}
+/* ---------- Công trực (cột bổ sung trong bảng NSLĐ theo nhân sự) ---------- */
+var CT={parts:{}}, MANV={}, MANVN={}, MANV_TXT='', MANV_DEF='', CT_STAT={unm:[]}, _dvRef=null, _dvSet=null;
+function ctStem(a){return NORM(a).toLowerCase().replace(/^(vienthongtin_|fpt_phuongnam\.|phuongnam\.)/,'').replace(/\.tin$/,'');}
+function ctKey(m){return NORM(m).replace(/^0+/,'');}
+function manvText(arr){return arr.map(function(x){return x[0]+' = '+(x[2]&&x[2].length?x[2].join(' | '):'')+'   # '+x[1]+(x[2]&&x[2].length?'':' (chưa ghép được – nhập tài khoản)');}).join('\n');}
+function parseManv(){
+  MANV={};MANVN={};
+  String(MANV_TXT||'').split(/\n/).forEach(function(l){
+    var i=l.indexOf('#'),cm='';if(i>-1){cm=l.slice(i+1).trim();l=l.slice(0,i);}
+    var j=l.indexOf('=');if(j<1)return;
+    var k=ctKey(l.slice(0,j)),v=l.slice(j+1).split(/[|,;]/).map(ctStem).filter(Boolean);
+    if(!k)return;MANVN[k]=cm;if(v.length)MANV[k]={c:v};
+  });
+}
+function loadManvText(){var t=$('manvText');if(t)t.value=MANV_TXT;}
+function manvFromDs(rows){
+  var by={},any=false;
+  rows.forEach(function(r){var k=ctKey(r.mnv);if(!k)return;any=true;var e=by[k]||(by[k]=[]);[r.acc,r.acc2].forEach(function(a){var s=ctStem(a);if(s&&e.indexOf(s)<0)e.push(s);});});
+  if(!any)return;
+  var lines=String(MANV_TXT||'').split(/\n/),seen={};
+  lines=lines.map(function(l){var j=l.indexOf('=');if(j<1)return l;var k=ctKey(l.slice(0,j));if(by[k]){seen[k]=1;var i=l.indexOf('#');return k+' = '+by[k].join(' | ')+(i>-1?'   '+l.slice(i):'');}return l;});
+  Object.keys(by).forEach(function(k){if(!seen[k])lines.push(k+' = '+by[k].join(' | '));});
+  MANV_TXT=lines.join('\n');parseManv();loadManvText();
+}
+function ctActive(){return Object.keys(CT.parts).length>0;}
+function ctAdd(fname,rows,found){
+  var per=parsePeriod(fname),by={};
+  rows.forEach(function(r){var k=ctKey(r.m);if(!k)return;var e=by[k];if(!e)e=by[k]={m:r.m,n:r.n||'',ph:r.ph||'',t:0,std:0};e.t+=r.t;e.std+=r.std;if(r.n)e.n=r.n;});
+  var pk=per?per.key:'khac';
+  CT.parts[pk]={file:fname,key:pk,m:per?per.m:0,y:per?per.y:0,pf:per?per.from:0,pt:per?per.to:0,rows:by};
+  found.push('Công trực'+(per?' (tháng '+per.m+'/'+per.y+')':' ⚠ không đọc được tháng từ tên file, đặt tên dạng …_T11.26')+' ← '+fname);
+}
+function ctParts(){
+  var f=$('dFrom').value?new Date($('dFrom').value+'T00:00:00').getTime():null,t=$('dTo').value?new Date($('dTo').value+'T23:59:59.999').getTime():null;
+  return Object.keys(CT.parts).sort().map(function(k){var p=CT.parts[k];p.on=!p.pf||((f==null||f<=p.pf)&&(t==null||t>=p.pt));return p;});
+}
+function dviewStems(){
+  if(_dvRef!==dview||!_dvSet){_dvRef=dview;_dvSet=new Set();for(var i=0;i<dview.length;i++)_dvSet.add(ctStem(dview[i].nv));}
+  return _dvSet;
+}
+function withCT(out){
+  CT_STAT={unm:[]};
+  if(!ctActive())return out;
+  var agg={};
+  ctParts().forEach(function(p){if(!p.on)return;Object.keys(p.rows).forEach(function(k){var r=p.rows[k],e=agg[k];if(!e)e=agg[k]={m:r.m,n:r.n,ph:r.ph,t:0};e.t+=r.t;if(r.n)e.n=r.n;});});
+  var byStem=new Map();
+  out.forEach(function(e){e.ct=0;var s=ctStem(e.nv),a=byStem.get(s);if(!a)byStem.set(s,a=[]);a.push(e);});
+  var dv=dviewStems(),phF=$('fPh').value,q=$('fEmp').value.trim().toLowerCase(),exact=ALLNAMES.has(q);
+  Object.keys(agg).forEach(function(k){
+    var a=agg[k],m=MANV[k];
+    if(!m){CT_STAT.unm.push({k:a.m||k,n:a.n||MANVN[k]||'',t:a.t});return;}
+    var best=null;
+    m.c.forEach(function(s){(byStem.get(s)||[]).forEach(function(e){if(phongOf(e.nv)===PH_OTHER)return;if(!best||e.total>best.total)best=e;});});
+    if(!best)m.c.forEach(function(s){(byStem.get(s)||[]).forEach(function(e){if(!best||e.total>best.total)best=e;});});
+    if(best){best.ct+=a.t;return;}
+    if(m.c.some(function(s){return dv.has(s);}))return;
+    var nv=m.c[0],ph=phongOf(nv);
+    if(phF&&ph!==phF)return;
+    if(q&&(exact?nv.toLowerCase()!==q:nv.toLowerCase().indexOf(q)<0))return;
+    var e={nv:nv,ph:ph,total:0,nonhtkt_tc:0,nonhtkt_ct:0,htkt_tc:0,htkt_ct:0,nonhtkt_tc0:0,nonhtkt_ct0:0,htkt_tc0:0,htkt_ct0:0,nonhtkt_pct:0,htkt_pct:0,nonshd0:0,kpi3:null,ct:a.t};
+    ORDER.forEach(function(g){e[g]=0;});
+    out.push(e);byStem.set(ctStem(nv),[e]);
+  });
+  return out;
+}
+function updateCtInfo(){
+  var el=$('ctInfo');if(!el)return;
+  if(!ctActive()){el.innerHTML='';return;}
+  var h=ctParts().map(function(p){var n=Object.keys(p.rows).length,tot=0;Object.keys(p.rows).forEach(function(k){tot+=p.rows[k].t;});
+    return 'Công trực'+(p.m?' T'+p.m+'/'+p.y:'')+' ('+esc(p.file)+'): '+fnum(n)+' nhân sự, tổng '+fnum(tot)+' công (lũy kế tháng)'+(p.on?'':' – chưa hiển thị vì khoảng ngày đang lọc không bao trùm cả tháng');});
+  var un=CT_STAT.unm;
+  el.innerHTML=h.join('<br>')+(un.length?'<br><span style="color:var(--warn);font-weight:600">Chưa ghép được '+fnum(un.length)+' Mã NV (chưa tính vào bảng): '+un.map(function(u){return esc(u.k)+(u.n?' – '+esc(u.n):'');}).join('; ')+'. Nhập tài khoản ở mục «Ghép Mã NV ↔ tài khoản».</span>':'');
+}
+var _empAgg=empAgg;empAgg=function(){return withCT(_empAgg.apply(this,arguments));};
+var _empCols=empCols;empCols=function(){var c=_empCols.apply(this,arguments);if(ctActive())c.splice(3,0,['ct','Công trực','num','c-ct']);return c;};
+var _renderAll=renderAll;renderAll=function(){_renderAll.apply(this,arguments);updateCtInfo();};
+$('manvApply').onclick=function(){MANV_TXT=$('manvText').value;parseManv();renderAll();setMsg('Đã cập nhật bảng ghép Mã NV ↔ tài khoản.');};
+$('manvReset').onclick=function(){MANV_TXT=MANV_DEF;parseManv();loadManvText();renderAll();};
+/* ---------- Xuất Excel giữ nguyên định dạng bảng (màu, căn lề, độ rộng) ---------- */
+var CRC_T=null;
+function crc32(u){if(!CRC_T){CRC_T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?(0xEDB88320^(c>>>1)):(c>>>1);CRC_T[n]=c>>>0;}}var r=0xFFFFFFFF;for(var i=0;i<u.length;i++)r=CRC_T[(r^u[i])&255]^(r>>>8);return (r^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  function w16(a,v){a.push(v&255,(v>>8)&255);}function w32(a,v){a.push(v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255);}
+  files.forEach(function(f){
+    var nm=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d),h=[];
+    w32(h,0x04034b50);w16(h,20);w16(h,0x0800);w16(h,0);w16(h,0);w16(h,0x21);w32(h,crc);w32(h,d.length);w32(h,d.length);w16(h,nm.length);w16(h,0);
+    parts.push(new Uint8Array(h),nm,d);
+    var c=[];w32(c,0x02014b50);w16(c,20);w16(c,20);w16(c,0x0800);w16(c,0);w16(c,0);w16(c,0x21);w32(c,crc);w32(c,d.length);w32(c,d.length);w16(c,nm.length);w16(c,0);w16(c,0);w16(c,0);w16(c,0);w32(c,0);w32(c,off);
+    cd.push(new Uint8Array(c),nm);off+=h.length+nm.length+d.length;
+  });
+  var cs=0;cd.forEach(function(x){cs+=x.length;});
+  var e=[];w32(e,0x06054b50);w16(e,0);w16(e,0);w16(e,files.length);w16(e,files.length);w32(e,cs);w32(e,off);w16(e,0);
+  return new Blob(parts.concat(cd,[new Uint8Array(e)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlEsc(t){return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function xlCol(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function xlParse(t){
+  t=String(t).trim();
+  if(/^-?\d{1,3}(\.\d{3})*(,\d+)?%$|^-?\d+(,\d+)?%$/.test(t))return {n:Number((parseFloat(t.replace('%','').replace(/\./g,'').replace(',','.'))/100).toFixed(6)),f:'pct'};
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$|^-?\d+(,\d+)?$/.test(t)){var v=parseFloat(t.replace(/\./g,'').replace(',','.'));return {n:v,f:(v%1===0?'int':'dec')};}
+  return null;
+}
+function gridToXlsx(grid,sheet){
+  var fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],xfs=[],fk={},flk={},xk={};
+  function fontId(fg,b,sz){var k=fg+'|'+b+'|'+sz;if(fk[k]===undefined){fk[k]=fonts.length;fonts.push('<font>'+(b?'<b/>':'')+'<sz val="'+sz+'"/><color rgb="FF'+fg+'"/><name val="Segoe UI"/></font>');}return fk[k];}
+  function fillId(bg){if(!bg)return 0;if(flk[bg]===undefined){flk[bg]=fills.length;fills.push('<fill><patternFill patternType="solid"><fgColor rgb="FF'+bg+'"/><bgColor indexed="64"/></patternFill></fill>');}return flk[bg];}
+  var NF={pct:165,int:3,dec:164};
+  function xf(c,fmt){
+    var k=[c.fg,c.b,c.sz,c.bg,c.al,c.wrap,fmt].join('|');
+    if(xk[k]===undefined){xk[k]=xfs.length;xfs.push('<xf numFmtId="'+(fmt?NF[fmt]:0)+'" fontId="'+fontId(c.fg,c.b,c.sz)+'" fillId="'+fillId(c.bg)+'" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+c.al+'" vertical="center"'+(c.wrap?' wrapText="1"':'')+'/></xf>');}
+    return xk[k];
+  }
+  xfs.push('<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>');fonts.push('<font><sz val="10"/><name val="Segoe UI"/></font>');
+  var rowsXml=grid.rows.map(function(r,ri){
+    var cells=r.map(function(c,ci){
+      var ref=xlCol(ci)+(ri+1),p=(c.hdr||c.v==='')?null:xlParse(c.v),s=xf(c,p?p.f:null);
+      if(p)return '<c r="'+ref+'" s="'+s+'"><v>'+p.n+'</v></c>';
+      return '<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+xlEsc(c.v)+'</t></is></c>';
+    }).join('');
+    return '<row r="'+(ri+1)+'"'+(grid.heights[ri]?' ht="'+grid.heights[ri]+'" customHeight="1"':'')+'>'+cells+'</row>';
+  }).join('');
+  var cols='<cols>'+grid.widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols>';
+  var nc=grid.widths.length,last=xlCol(nc-1)+grid.rows.length;
+  var sheetXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/>'+cols+'<sheetData>'+rowsXml+'</sheetData><autoFilter ref="A1:'+xlCol(nc-1)+'1"/></worksheet>';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmtId165/></numFmts><fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD0D5DD"/></left><right style="thin"><color rgb="FFD0D5DD"/></right><top style="thin"><color rgb="FFD0D5DD"/></top><bottom style="thin"><color rgb="FFD0D5DD"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  styles=styles.replace('<numFmtId165/>','<numFmt numFmtId="165" formatCode="0.0%"/>');
+  var X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    {name:'[Content_Types].xml',data:X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+xlEsc(sheet).slice(0,31)+'" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml}
+  ]);
+}
+function xlRgb(str,def){
+  var m=/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+))?/.exec(str||'');if(!m)return def;
+  var a=m[4]===undefined?1:parseFloat(m[4]);if(a===0)return def;
+  var c=[m[1],m[2],m[3]].map(function(x){x=parseFloat(x);return Math.round(a<1?x*a+255*(1-a):x);});
+  return c.map(function(x){x=Math.max(0,Math.min(255,x));return (x<16?'0':'')+x.toString(16);}).join('').toUpperCase();
+}
+function xlBright(hex,f){if(!hex||f===1)return hex;var o='';for(var i=0;i<6;i+=2){var v=Math.min(255,Math.round(parseInt(hex.substr(i,2),16)*f));o+=(v<16?'0':'')+v.toString(16);}return o.toUpperCase();}
+function tableToGrid(tbl){
+  var rows=[],widths=[],heights=[];
+  Array.prototype.forEach.call(tbl.rows,function(tr,ri){
+    var row=[],hdr=tr.parentNode===tbl.tHead||tr.cells[0]&&tr.cells[0].tagName==='TH',maxLn=1;
+    Array.prototype.forEach.call(tr.cells,function(td,ci){
+      var cs=getComputedStyle(td),bf=/brightness\(([\d.]+)\)/.exec(cs.filter||''),bf2=bf?parseFloat(bf[1]):1;
+      var bg=xlBright(xlRgb(cs.backgroundColor,null),bf2),fg=xlRgb(cs.color,'1C2433'),v=(td.innerText||td.textContent||'').replace(/\u00a0/g,' ').replace(/\s*[▲▼]\s*$/,'').trim();
+      if(hdr)v=v.replace(/\s*\n\s*/g,'\n');else v=v.replace(/\s*\n\s*/g,' ');
+      var al=cs.textAlign==='center'?'center':(cs.textAlign==='right'||cs.textAlign==='end'?'right':'left'),px=parseFloat(cs.fontSize)||13;
+      var wt=parseInt(cs.fontWeight,10);
+      row.push({v:v,bg:bg,fg:fg,b:(wt>=600||cs.fontWeight==='bold'),sz:Math.max(9,Math.round(px*0.75*2)/2),al:al,wrap:hdr,hdr:hdr});
+      if(hdr)maxLn=Math.max(maxLn,v.split('\n').length);
+      if(ri===0)widths[ci]=Math.max(8,Math.min(60,Math.round((td.getBoundingClientRect().width||70)/7.2)));
+    });
+    rows.push(row);heights.push(hdr?Math.max(24,maxLn*15+8):0);
+  });
+  if(rows.length&&rows[0].length){rows[0][0].v=rows[0][0].v||'#';}
+  return {rows:rows,widths:widths,heights:heights};
+}
+function exportTable(tblId,base,sheet){
+  var tbl=$(tblId);
+  if(!hasData()||!tbl||!tbl.tBodies[0].rows.length){alert('Chưa có dữ liệu để xuất.');return;}
+  setMsg('Đang tạo file Excel…');
+  setTimeout(function(){
+    try{download(gridToXlsx(tableToGrid(tbl),sheet),outName('xlsx').replace('BaoCao_NSLD',base));$('msg').innerHTML='Đã xuất Excel: '+esc(sheet)+'.'+dlAgainHtml();}
+    catch(e){console.error(e);setMsg('');alert('Không xuất được Excel: '+e.message);}
+  },30);
+}
+$('btnXlEmp').onclick=function(){exportTable('empTable','NSLD_theo_nhan_su','NSLĐ theo nhân sự');};
+$('btnXlKenh').onclick=function(){exportTable('kenhTable','NSLD_theo_kenh','NSLĐ theo loại kênh');};
+
+/* ---------- Báo cáo NSLĐ kết hợp (chưa x hệ số + đã x hệ số + TB/ca + Công trực + KPI 3 + chi tiết nhóm) ---------- */
+var cmpSort={k:'raw',d:-1};
+function cmpAgg(){
+  var base=empAgg(),m=new Map();
+  view.forEach(function(r){
+    var k=r.nv.toLowerCase(),x=m.get(k);
+    if(!x){x={raw:0,hs:0,gtd:0,pa:0,gs:0};m.set(k,x);}
+    x.raw+=r.n1;x.hs+=r.n1*(r.hs||1);
+    if(r.g==='gtd'||r.g==='pa'||r.g==='gs')x[r.g]+=r.n1;
+  });
+  return base.map(function(e){
+    var x=m.get(e.nv.toLowerCase())||{raw:0,hs:0,gtd:0,pa:0,gs:0},o={};
+    Object.keys(e).forEach(function(k){o[k]=e[k];});
+    o.raw=x.raw;o.hs=Math.round(x.hs*100)/100;
+    o.nonhtkt_tc=e.nonhtkt_tc0;o.nonhtkt_ct=e.nonhtkt_ct0;o.nonhtkt=e.nonhtkt_tc0+e.nonhtkt_ct0;
+    o.htkt_tc=e.htkt_tc0;o.htkt_ct=e.htkt_ct0;o.htkt=e.htkt_tc0+e.htkt_ct0;
+    o.nonshd=e.nonshd0;o.gtd=x.gtd;o.pa=x.pa;o.gs=x.gs;
+    o.tb=(e.ct>0)?x.raw/e.ct:null;
+    return o;
+  });
+}
+function cmpCols(){
+  var c=[['ph','Phòng','','c-id'],['nv','Nhân sự','','c-id'],['raw','NSLĐ<br>chưa x hệ số','num','c-total'],['hs','NSLĐ<br>đã x hệ số','num','c-total']];
+  if(ctActive())c.push(['tb','NSLĐ<br>TB/ca','num','c-total'],['ct','Công<br>trực','num','c-ct']);
+  c.push(['kpi3','KPI 3 (%)','num','c-kpi']);
+  activeGroups().forEach(function(g){
+    var k='g-'+g,L=GRP[g];
+    if(g==='nonhtkt'||g==='htkt')c.push([g,L+'<br>Tổng','num',k+' c-sum'],[g+'_tc',L+'<br>TC','num',k+' c-sub'],[g+'_pct',L+'<br>% TC','num',k+' c-sub'],[g+'_ct',L+'<br>KTC','num',k+' c-sub']);
+    else c.push([g,L,'num',k+' c-sum']);
+  });
+  return c;
+}
+function relHeat(v,r){
+  if(v==null)return '';
+  var t=r[1]>r[0]?(v-r[0])/(r[1]-r[0]):1,hue=Math.round(Math.max(0,Math.min(1,t))*115);
+  return 'background:hsl('+hue+',68%,'+(t>0.85?'66%':'82%')+');color:hsl('+hue+',60%,14%)';
+}
+function cmpVal(e,k,rng){
+  if(k==='ph')return esc(e.ph);
+  if(k==='nv')return '<span class="link" data-nv="'+esc(e.nv)+'">'+esc(e.nv)+'</span>';
+  if(k==='tb')return e.tb==null?'<span style="color:#98a2b3">–</span>':fnum(Math.round(e.tb));
+  if(k==='kpi3'||/_pct$/.test(k))return pctCell(e[k]);
+  return fnum(e[k]);
+}
+function renderCmp(){
+  var tbl=$('cmpTable');if(!tbl)return;
+  var all=hasData()?cmpAgg():[],data=all,q=$('empSearch').value.trim().toLowerCase();
+  if(q)data=data.filter(function(e){return e.nv.toLowerCase().indexOf(q)>-1;});
+  var cols=cmpCols();sortBy(data,cmpSort.k,cmpSort.d);
+  var rng={};['raw','hs','tb'].forEach(function(k){var v=data.map(function(e){return e[k];}).filter(function(x){return x!=null;});rng[k]=v.length?[Math.min.apply(null,v),Math.max.apply(null,v)]:[0,0];});
+  $('cmpHint').textContent=hasData()?'('+fnum(data.length)+' nhân sự'+(ctActive()?'':' – chưa có file Công trực nên chưa hiển thị cột Công trực và NSLĐ TB/ca')+')':'';
+  tbl.tHead.innerHTML='<tr><th class="num" style="cursor:default">#</th>'+cols.map(function(c){return '<th class="'+c[2]+' '+c[3]+'" data-k="'+c[0]+'">'+c[1]+(cmpSort.k===c[0]?(cmpSort.d>0?' ▲':' ▼'):'')+'</th>';}).join('')+'</tr>';
+  tbl.tBodies[0].innerHTML=data.length?data.map(function(e,i){
+    return '<tr><td class="num">'+(i+1)+'</td>'+cols.map(function(c){
+      var k=c[0],hs2='';
+      if(k==='raw'||k==='hs'||k==='tb')hs2=relHeat(e[k],rng[k]);
+      else if(k==='kpi3'||/_pct$/.test(k))hs2=heatStyle(e[k]);
+      var dk=(k==='kpi3'||/_pct$/.test(k)||(!HS_ON&&(k==='raw'||GRP[k]||/^(nonhtkt|htkt)_(tc|ct)$/.test(k))))?(k==='raw'?'total':k):'';
+      return '<td class="'+c[2]+' '+c[3]+(hs2?' heat':'')+(dk?' drill':'')+'"'+(dk?' data-dn="'+esc(e.nv)+'" data-dk="'+dk+'"':'')+(hs2?' style="'+hs2+'"':'')+'>'+cmpVal(e,k)+'</td>';
+    }).join('')+'</tr>';
+  }).join(''):'<tr><td colspan="'+(cols.length+1)+'" class="empty">Chưa có dữ liệu</td></tr>';
+  if(data.length&&$('fPh').value)tbl.tBodies[0].innerHTML+=cmpTotalRow(all,cols);
+  Array.prototype.forEach.call(tbl.tHead.querySelectorAll('th[data-k]'),function(th){
+    th.onclick=function(){var k=th.getAttribute('data-k');if(cmpSort.k===k)cmpSort.d*=-1;else{cmpSort.k=k;cmpSort.d=(k==='nv'||k==='ph'?1:-1);}renderCmp();};
+  });
+}
+function cmpTotalRow(all,cols){
+  var ph=$('fPh').value;if(!ph||!all.length)return '';
+  var sum={},avg={},AV={};
+  cols.forEach(function(c){var k=c[0];if(k==='ph'||k==='nv'||k==='tb')return;if(k==='kpi3'||/_pct$/.test(k))AV[k]=1;else sum[k]=0;});
+  all.forEach(function(e){Object.keys(sum).forEach(function(k){sum[k]+=(e[k]||0);});});
+  var sr=0,sc=0;all.forEach(function(e){if(e.ct>0){sr+=e.raw;sc+=e.ct;}});
+  var pool=all.filter(function(e){return !isLead(e.nv)&&e.total>0;});
+  function hasVal(e,k){if(k==='kpi3')return e.kpi3!=null;var g=k.replace(/_pct$/,'');return ((e[g+'_tc0']||0)+(e[g+'_ct0']||0))>0;}
+  Object.keys(AV).forEach(function(k){var v=pool.filter(function(e){return hasVal(e,k);}).map(function(e){return e[k];});avg[k]=v.length?Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10:null;});
+  var tip='Cột số lượng: cộng toàn phòng. Cột %: trung bình, không tính Trưởng/Phó phòng và nhân sự không có số liệu ('+fnum(pool.length)+' nhân sự được tính). NSLĐ TB/ca = tổng NSLĐ chưa x hệ số ÷ tổng công trực của nhân sự có công trực.';
+  return '<tr class="totrow"><td class="num"></td>'+cols.map(function(c){
+    var k=c[0],v,hs='';
+    if(k==='ph')v=esc(ph);
+    else if(k==='nv')v='Tổng ('+fnum(all.length)+' nhân sự)';
+    else if(k==='tb')v=sc>0?fnum(Math.round(sr/sc)):'<span style="color:#98a2b3">–</span>';
+    else if(AV[k]){v=pctCell(avg[k]);hs=heatStyle(avg[k]);}
+    else v=fnum(sum[k]);
+    return '<td class="'+c[2]+' '+c[3]+(hs?' heat':'')+'"'+(hs?' style="'+hs+'"':'')+' title="'+esc(tip)+'">'+v+'</td>';
+  }).join('')+'</tr>';
+}
+(function(){
+  var f=renderCmp;renderCmp=function(){f.apply(this,arguments);applyWidths($('cmpTable'));};
+  var ra=renderAll;renderAll=function(){ra.apply(this,arguments);renderCmp();};
+  $('empSearch').oninput=function(){renderEmp();renderKenh();renderCmp();};
+  $('btnXlCmp').onclick=function(){exportTable('cmpTable','NSLD_ket_hop','NSLĐ kết hợp');};
+  $('cmpTable').addEventListener('click',function(e){
+    var sp=e.target.closest('span.link[data-nv]');if(sp){drillOpen({nv:sp.getAttribute('data-nv'),k:'emp'});return;}
+    var td=e.target.closest('td.drill');if(td)drillOpen({nv:td.getAttribute('data-dn'),k:td.getAttribute('data-dk')});
+  });
+  window.addEventListener('resize',function(){clearTimeout(window.__cmpRz);window.__cmpRz=setTimeout(function(){var t=$('cmpTable');if(t&&t.tBodies[0].rows.length)applyWidths(t);},200);});
+})();
+/* ---------- data.js: đọc dữ liệu dùng chung từ file cạnh index.html ---------- */
+var DATA_STAMP='';
+function fmtStamp(iso){try{var d=new Date(iso);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}catch(e){return iso||'';}}
+function loadDataJs(opt){
+  opt=opt||{};
+  return new Promise(function(resolve){
+    var old=document.getElementById('dataJsTag');if(old)old.remove();
+    try{delete window.NSLD_DATA;}catch(e){window.NSLD_DATA=undefined;}
+    var s=document.createElement('script');s.id='dataJsTag';
+    s.src='data.js?v='+Date.now();
+    s.onload=async function(){
+      var D=window.NSLD_DATA;s.remove();
+      try{
+        if(!D||!D.d)throw new Error('data.js không đúng định dạng');
+        if(opt.onlyIfNewer&&D.updated&&D.updated===DATA_STAMP){resolve('same');return;}
+        var keep={ph:$('fPh').value,emp:$('fEmp').value,from:$('dFrom').value,to:$('dTo').value,hs:HS_ON};
+        var json=D.enc==='gz'?await gunzipB64(D.d):D.d;
+        unpack(JSON.parse(json));initFilters();
+        if(opt.keepFilters){
+          $('fPh').value=keep.ph;refreshEmpList();$('fEmp').value=keep.emp;$('dFrom').value=keep.from;$('dTo').value=keep.to;
+        }
+        DATA_STAMP=D.updated||'';
+        $('dataStamp').textContent=DATA_STAMP?('✔ Dữ liệu cập nhật: '+fmtStamp(DATA_STAMP)):'';
+        resolve('ok');
+      }catch(e){console.error(e);setMsg('Không đọc được data.js: '+e.message);resolve('err');}
+    };
+    s.onerror=function(){s.remove();resolve('missing');};
+    document.head.appendChild(s);
+  });
+}
+$('btnReload').onclick=async function(){
+  setMsg('Đang tải dữ liệu mới…');
+  var r=await loadDataJs({keepFilters:true});
+  if(r==='ok'){renderAll();setMsg('Đã tải dữ liệu mới.');}
+  else if(r==='missing')setMsg('Không tìm thấy data.js cạnh trang này. Anh kiểm tra đã upload data.js chưa.');
+};
+$('btnDataJs').onclick=async function(){
+  if(!needData())return;
+  setMsg('Đang tạo data.js…');await sleep(30);
+  var json=JSON.stringify(pack()),enc='',d=json;
+  if(typeof CompressionStream!=='undefined'){d=await gzipB64(json);enc='gz';}
+  var js='/* Dữ liệu báo cáo NSLĐ – tự tạo bằng nút "Xuất data.js". Upload đè file này, không cần sửa. */\nwindow.NSLD_DATA='+JSON.stringify({v:1,updated:new Date().toISOString(),enc:enc,d:d})+';\n';
+  download(new Blob([js],{type:'text/javascript;charset=utf-8'}),'data.js');
+  var mb=js.length/1048576;
+  $('msg').innerHTML='Đã tạo data.js ('+mb.toFixed(1)+' MB). Upload đè file data.js cũ cạnh index.html.'+(mb>24?' <b style="color:#b42318">⚠ File &gt; 25 MB, GitHub sẽ không nhận upload qua web.</b>':'')+dlAgainHtml();
+};
+/* tự kiểm tra data.js mới mỗi 10 phút (chỉ khi trang được mở từ link, không áp dụng cho bản lưu offline) */
+setInterval(async function(){
+  if(document.hidden)return;
+  var r=await loadDataJs({onlyIfNewer:true,keepFilters:true});
+  if(r==='ok'){renderAll();setMsg('Đã tự cập nhật dữ liệu mới.');}
+},600000);
+
+(async function(){
+  try{var hcs=$('staffhc').textContent.trim();if(hcs)STAFF_HC=JSON.parse(hcs);}catch(e){}
+  try{var sd=$('staffdata').textContent.trim();if(sd){STAFF=JSON.parse(sd);STAFF_META={file:'danh sách nhúng sẵn, '+Object.keys(STAFF_HC).reduce(function(a,k){return a+STAFF_HC[k];},0)+' nhân sự',count:staffCount()};}}catch(e){}
+  try{var ls=$('staffrole').textContent.trim();if(ls){LEAD={};JSON.parse(ls).forEach(function(x){LEAD[x]=1;});}}catch(e){}
+  try{var mvs=$('manvmap').textContent.trim();if(mvs){MANV_DEF=manvText(JSON.parse(mvs));MANV_TXT=MANV_DEF;parseManv();}}catch(e){}
+  var snap=$('snapshot'),raw=snap.textContent.trim(),enc=snap.getAttribute('data-enc');
+  if(raw&&raw!=='null'){
+    try{
+      var json=enc==='gz'?await gunzipB64(raw):raw;
+      unpack(JSON.parse(json));initFilters();
+    }catch(e){console.error(e);setMsg('Không đọc được dữ liệu đã lưu: '+e.message);}
+  }
+  if(!hasData()){
+    var rr=await loadDataJs();
+    if(rr==='missing')$('subtitle').textContent='Chưa có dữ liệu – không thấy data.js cạnh trang này. Bấm "Import file" để nạp thủ công.';
+  }
+  loadExcText();loadKmapText();loadHsText();loadManvText();
+  (function(){var r=quickRange('month');$('dFrom').value=r[0];$('dTo').value=r[1];})();
+  renderAll();
+})();
+</script>
+</body>
+</html>
